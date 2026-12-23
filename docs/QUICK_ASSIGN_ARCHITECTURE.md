@@ -54,11 +54,11 @@ IDs are stable and are not silently reassigned. Each link below opens the corres
 
 **Teacher look-for:** A strong response identifies the actual nearest neighbors, separates selection from aggregation, and explains why classification votes over labels while regression computes a uniform or distance-weighted mean.
 
-### [QA-OVERFIT-01 · Fit the training set, fail the future](https://lmdixon23.github.io/ai-playgrounds/playgrounds/overfitting/index.html?mode=classroom#quick-assign-qa-overfit-01)
+### [QA-OVERFIT-01 · Which model would you keep?](https://lmdixon23.github.io/ai-playgrounds/playgrounds/overfitting/index.html?mode=classroom#quick-assign-qa-overfit-01)
 
-**Objective:** Separate training error from validation/test behavior as model capacity changes.
+**Objective:** Use training and validation errors to choose among three polynomial degrees on the same data.
 
-**Teacher look-for:** A strong response identifies the point where additional capacity continues to improve training fit while held-out performance stops improving or worsens, and does not define overfitting as simply having a complex model.
+**Teacher look-for:** Look for three pairs of errors on unchanged data and a choice supported by validation error. If training error falls while validation error rises, ask why. Accept a run with no such split. Ask what data the student would save for a final test after choosing the degree.
 
 ### [QA-NN-01 · Why nonlinearity changes capacity](https://lmdixon23.github.io/ai-playgrounds/playgrounds/neural-network/index.html?mode=classroom#quick-assign-qa-nn-01)
 

@@ -266,6 +266,7 @@
 
   let mode = 'explore';
   let state = 'inactive';
+  let stateRevision = 0;
   let stateHistory = ['inactive'];
   let lockedPrediction = null;
   let actualSnapshot = '';
@@ -325,6 +326,7 @@
   const explain = q('[data-guided-explanation]');
 
   function setState(next) {
+    stateRevision += 1;
     state = next;
     shell.dataset.guidedState = next;
     stateHistory.push(next);
@@ -623,6 +625,7 @@
       setState('reset');
       requestAnimationFrame(() => { if (state === 'reset') setState('inactive'); });
     } else {
+      stateRevision += 1;
       state = 'inactive'; shell.dataset.guidedState = state; q('.suite-guided-status').textContent = c().states.inactive;
     }
   }
@@ -639,30 +642,36 @@
   }
 
   let knnNative = null, knnCompare = null, knnExplain = null, knnTransfer = null;
+  function clearKnnSurface() {
+    if (knnExplain) {
+      knnExplain.value = '';
+      knnExplain.closest('.suite-guided-explain-wrap').hidden = true;
+    }
+    if (knnTransfer) {
+      knnTransfer.disabled = true;
+      knnTransfer.closest('.suite-guided-transfer-wrap').hidden = true;
+    }
+    if (knnCompare) knnCompare.disabled = true;
+  }
+
   function inferKnnState() {
     if (!knnNative) return;
-    const result = document.querySelector('#guidedResult');
-    const lock = document.querySelector('#guidedLock');
-    const reveal = document.querySelector('#guidedReveal');
-    if (result && !result.hidden && result.textContent.trim()) {
-      if (state !== 'compared') setState('revealed');
-      if (knnCompare) knnCompare.disabled = false;
-    } else if (reveal && !reveal.disabled) {
-      setState('locked');
-    } else if (lock && !lock.disabled) {
-      setState('prediction-complete-unlocked');
+    const next = knnNative.dataset.knnGuidedState;
+    if (next === 'revealed') {
+      if (state !== 'compared' && state !== 'revealed') setState('revealed');
+      if (knnCompare) knnCompare.disabled = state === 'compared';
+    } else if (['inactive','awaiting-prediction','prediction-complete-unlocked','locked'].includes(next)) {
+      clearKnnSurface();
+      if (state !== next && !(state === 'reset' && next === 'inactive')) setState(next);
     }
   }
 
   function resetKnn(recordReset = true) {
     document.querySelector('#guidedReset')?.click();
-    if (knnExplain) knnExplain.value = '';
-    if (knnTransfer) knnTransfer.disabled = true;
-    if (knnCompare) knnCompare.disabled = true;
-    q('.suite-guided-explain-wrap').hidden = true; q('.suite-guided-transfer-wrap').hidden = true;
+    clearKnnSurface();
     if (recordReset) {
       setState('reset'); requestAnimationFrame(() => { if (state === 'reset') setState('inactive'); });
-    } else { state = 'inactive'; shell.dataset.guidedState = state; }
+    } else { stateRevision += 1; state = 'inactive'; shell.dataset.guidedState = state; }
   }
 
   function setupKnn() {
@@ -684,12 +693,11 @@
       knnTransfer.textContent = c().transfer;
     };
     renderKnnCopy(); document.querySelectorAll('button[data-lang]').forEach(button=>button.addEventListener('click',()=>setTimeout(renderKnnCopy,80)));
-    document.querySelector('#guidedStart')?.addEventListener('click', () => setTimeout(() => setState('awaiting-prediction'), 0));
-    document.querySelector('#guidedLock')?.addEventListener('click', () => setTimeout(inferKnnState, 0));
-    document.querySelector('#guidedReveal')?.addEventListener('click', () => setTimeout(inferKnnState, 0));
-    document.querySelector('#guidedReset')?.addEventListener('click', () => setTimeout(() => { if (state !== 'reset') setState('inactive'); }, 0));
+    ['#guidedStart','#guidedReset'].forEach(sel => document.querySelector(sel)?.addEventListener('click', () => {
+      clearKnnSurface(); inferKnnState();
+    }));
     const mo = new MutationObserver(inferKnnState);
-    ['#guidedLock','#guidedReveal','#guidedResult'].forEach(sel => { const el = document.querySelector(sel); if (el) mo.observe(el,{attributes:true,childList:true,subtree:true}); });
+    mo.observe(knnNative,{attributes:true,attributeFilter:['data-knn-guided-state']});
     knnCompare.addEventListener('click', () => {
       if (state !== 'revealed') return; knnCompare.disabled = true;
       extension.querySelector('.suite-guided-explain-wrap').hidden = false; extension.querySelector('.suite-guided-transfer-wrap').hidden = false;
@@ -702,9 +710,7 @@
       const metric = document.querySelector('#metricSel');
       if (metric) { metric.value = metric.value === 'euclidean' ? 'manhattan' : 'euclidean'; metric.dispatchEvent(new Event('change',{bubbles:true})); }
       document.querySelector('#guidedStart')?.click();
-      knnExplain.value = ''; knnTransfer.disabled = true; knnCompare.disabled = true;
-      extension.querySelector('.suite-guided-explain-wrap').hidden = true; extension.querySelector('.suite-guided-transfer-wrap').hidden = true;
-      setState('awaiting-prediction');
+      clearKnnSurface(); inferKnnState();
     });
   }
 
@@ -714,10 +720,18 @@
 
   document.querySelectorAll('button[data-lang]').forEach(button => button.addEventListener('click', () => {
     const stateBeforeLanguageChange = state;
+    const revisionBeforeLanguageChange = stateRevision;
     const predictionBeforeLanguageChange = lockedPrediction ? JSON.parse(JSON.stringify(lockedPrediction)) : null;
     const liveFieldSnapshot = {};
     genericFieldElements().forEach(el => liveFieldSnapshot[el.dataset.guidedField] = el.value);
     setTimeout(() => {
+      // A learner action after the locale click owns the newer state. Repaint
+      // that state instead of resurrecting a reset or replacing a new answer.
+      if (stateRevision !== revisionBeforeLanguageChange) {
+        renderCopy();
+        if (slug === 'knn-classifier') inferKnnState();
+        return;
+      }
       state = stateBeforeLanguageChange;
       shell.dataset.guidedState = stateBeforeLanguageChange;
       if (predictionBeforeLanguageChange) lockedPrediction = predictionBeforeLanguageChange;

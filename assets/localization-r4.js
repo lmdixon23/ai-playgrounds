@@ -9,6 +9,9 @@
   const rootData = window.__AI_PLAYGROUNDS_R4_LOCALES || {};
   rootData.common = rootData.common || {};
   rootData.common.vi = Object.assign({
+    "Keyboard path": "Hướng dẫn bàn phím",
+    "Text state summary": "Tóm tắt trạng thái bằng văn bản",
+    "▾ Hide teacher notes (discussion prompts + curriculum)": "▾ Ẩn ghi chú của giáo viên (lời nhắc thảo luận + chương trình giảng dạy)",
     "↺ Reset all": "↺ Đặt lại",
     "↺ New world": "↺ Thế giới mới",
     "Before you read": "Trước khi đọc",
@@ -68,6 +71,9 @@
     'Wumpus World': 'Thế giới Wumpus'
   }, rootData.common.vi || {});
   rootData.common.es = Object.assign({
+    "Keyboard path": "Uso del teclado",
+    "Text state summary": "Resumen del estado en texto",
+    "▾ Hide teacher notes (discussion prompts + curriculum)": "▾ Ocultar notas del profesor (indicaciones de discusión + plan de estudios)",
     "↺ Reset all": "↺ Restablecer",
     "↺ New world": "↺ Nuevo mundo",
     "Before you read": "Antes de leer",
@@ -250,20 +256,124 @@
     return originalAttrs.get(el);
   }
 
+  // The original labs render these names in English before the VI/ES overlay.
+  // Match complete field names only. A label such as "Loss" can also be input.
+  const summaryLabels = {
+    'Algorithm': ['Thuật toán', 'Algoritmo'],
+    'Status': ['Trạng thái', 'Estado'],
+    'Path length': ['Độ dài đường đi', 'Longitud de la ruta'],
+    'Problem': ['Bài toán', 'Problema'],
+    'Iteration': ['Lần lặp', 'Iteración'],
+    'Current cost': ['Chi phí hiện tại', 'Costo actual'],
+    'Best cost': ['Chi phí tốt nhất', 'Mejor costo'],
+    'Acceptance': ['Chấp nhận', 'Aceptación'],
+    'Strategy': ['Chiến lược', 'Estrategia'],
+    'Score': ['Điểm', 'Puntuación'],
+    'Step': ['Bước', 'Paso'],
+    'Gold': ['Vàng', 'Oro'],
+    'Reasoning': ['Lập luận', 'Razonamiento'],
+    'Input': ['Đầu vào', 'Entrada'],
+    'CNF stage': ['Giai đoạn CNF', 'Etapa de CNF'],
+    'SAT output': ['Kết quả SAT', 'Resultado de SAT'],
+    'DPLL step': ['Bước DPLL', 'Paso de DPLL'],
+    'Resolution output': ['Kết quả hợp giải', 'Resultado de la resolución'],
+    'Prior': ['Xác suất tiên nghiệm', 'Probabilidad a priori'],
+    'Sensitivity': ['Độ nhạy', 'Sensibilidad'],
+    'Specificity': ['Độ đặc hiệu', 'Especificidad'],
+    'Posterior after positive': ['Xác suất sau kết quả dương tính', 'Probabilidad posterior tras un positivo'],
+    'Posterior after negative': ['Xác suất sau kết quả âm tính', 'Probabilidad posterior tras un negativo'],
+    'Network': ['Mạng', 'Red'],
+    'Inference metadata': ['Thông tin suy luận', 'Datos de inferencia'],
+    'Posteriors': ['Xác suất hậu nghiệm', 'Probabilidades posteriores'],
+    'D-separation': ['Phân tách d', 'Separación d'],
+    'Metric': ['Độ đo khoảng cách', 'Métrica de distancia'],
+    'Weighting': ['Cách tính trọng số', 'Ponderación'],
+    'X scale': ['Tỉ lệ trục X', 'Escala del eje X'],
+    'Cross-validation': ['Kiểm định chéo', 'Validación cruzada'],
+    'Degree': ['Bậc đa thức', 'Grado del polinomio'],
+    'Regularization': ['Điều chuẩn', 'Regularización'],
+    'Sample size': ['Cỡ mẫu', 'Tamaño de la muestra'],
+    'Train MSE': ['MSE trên tập huấn luyện', 'MSE de entrenamiento'],
+    'Validation MSE': ['MSE trên tập xác thực', 'MSE de validación'],
+    'Dataset': ['Tập dữ liệu', 'Conjunto de datos'],
+    'Hidden layer 1': ['Lớp ẩn 1', 'Capa oculta 1'],
+    'Hidden layer 2': ['Lớp ẩn 2', 'Capa oculta 2'],
+    'Epoch': ['Vòng huấn luyện', 'Época'],
+    'Loss': ['Giá trị mất mát', 'Pérdida'],
+    'Accuracy': ['Tỉ lệ dự đoán đúng', 'Exactitud'],
+    'Phase': ['Giai đoạn', 'Fase'],
+    'Inertia': ['Quán tính', 'Inercia'],
+    'Silhouette': ['Hệ số silhouette', 'Coeficiente de silueta'],
+    'Layer mode': ['Chế độ lớp', 'Modo de capa'],
+    'Kernel': ['Bộ lọc', 'Núcleo'],
+    'Stride': ['Bước trượt', 'Paso'],
+    'Padding': ['Đệm biên', 'Relleno'],
+    'Window math': ['Phép tính trong cửa sổ', 'Cálculo en la ventana'],
+    'Alpha': ['Tốc độ học (α)', 'Tasa de aprendizaje (α)'],
+    'Gamma': ['Hệ số chiết khấu (γ)', 'Factor de descuento (γ)'],
+    'Epsilon': ['Epsilon (ε)', 'Épsilon (ε)'],
+  };
+  const summaryValues = {
+    'exploring': ['Đang khám phá', 'En exploración'],
+    '🏆 exploring (has gold)': ['🏆 Đang khám phá (đã lấy vàng)', '🏆 En exploración (con el oro)'],
+    '🏆 gold': ['🏆 vàng', '🏆 oro'],
+    '✓ won (climbed out with gold)': ['✓ Thắng (đã ra khỏi hang cùng vàng)', '✓ Victoria (salió con el oro)'],
+    'climbed out empty-handed': ['Đã ra khỏi hang tay không', 'Salió sin oro'],
+    '☠ fell into pit': ['☠ Rơi xuống hố', '☠ Cayó en un pozo'],
+    '☠ eaten by wumpus': ['☠ Bị Wumpus ăn thịt', '☠ El wumpus se comió al agente'],
+    'stuck (no safe move)': ['Bị kẹt (không có bước đi an toàn)', 'Sin salida (ningún movimiento seguro)'],
+    '✗ UNSAT (no satisfying assignment)': ['✗ UNSAT (không có phép gán thỏa mãn)', '✗ UNSAT (ninguna asignación satisface la fórmula)'],
+    'Ready': ['Sẵn sàng', 'Listo'],
+    'Points reassigned': ['Đã gán lại các điểm', 'Puntos reasignados'],
+    'Centroids updated': ['Đã cập nhật các tâm cụm', 'Centroides actualizados'],
+    'Converged ✓': ['Đã hội tụ ✓', 'Convergencia alcanzada ✓'],
+    'Identity': ['Bộ lọc đồng nhất', 'Identidad'],
+  };
+
+  function feedbackText(el, source) {
+    if (!el || (current !== 'vi' && current !== 'es')) return null;
+    const index = current === 'vi' ? 0 : 1;
+    if (el.dataset?.i18n === 'ws-pick' && el.closest('.ws-q')) {
+      return index === 0 ? 'Hãy chọn một đáp án trước.' : 'Primero elige una respuesta.';
+    }
+    if (el.id === 'a11yLiveRegion' && source.startsWith('State summary updated: ')) {
+      // The lab replaces its grid before it announces the same fields. Read those
+      // pairs in order instead of parsing delimiters in a learner's formula.
+      const labels = document.querySelectorAll('#a11yStateSummary dt');
+      if (!labels.length || Array.from(labels).some(label => label.nextElementSibling?.tagName !== 'DD')) return null;
+      const prefix = index === 0 ? 'Đã cập nhật trạng thái: ' : 'Estado actualizado: ';
+      return prefix + Array.from(labels, label =>
+        label.textContent + ': ' + label.nextElementSibling.textContent).join('; ');
+    }
+    if (el.parentElement?.id !== 'a11yStateSummary') return null;
+    if (el.tagName === 'DT') return summaryLabels[source]?.[index] ?? data[current]?.strings?.[source] ?? source;
+    if (el.tagName !== 'DD') return null;
+    const field = el.previousElementSibling?.firstChild;
+    if (field && textSource(field) === 'Input') return source;
+    if (Object.hasOwn(summaryValues, source)) return summaryValues[source][index];
+    if (/^Stage \d+ \/ \d+$/.test(source)) return source.replace('Stage', index === 0 ? 'Giai đoạn' : 'Etapa');
+    if (/^Step \d+ \/ \d+$/.test(source)) return source.replace('Step', index === 0 ? 'Bước' : 'Paso');
+    return null;
+  }
+
   function translateTextNode(node) {
     if (skipNode(node)) return;
     const live = node.nodeValue || '';
     if (!originalText.has(node)) originalText.set(node, live);
     const source = textSource(node);
     const footerKey = node.parentElement?.closest('footer [data-i18n]')?.dataset.i18n;
-    // Match formatted teacher prose only; retain source and outer whitespace.
-    const proseKey = node.parentElement?.closest('.for-teachers')
-      ? source.replace(/\s+/g, ' ').trim() : null;
+    // Normalize lookup whitespace only in owned prose; preserve source bytes.
+    const teacher = node.parentElement?.closest('.for-teachers');
+    const articleBody = node.parentElement?.closest('article.essay')
+      && !node.parentElement?.closest('.essay-primer,details,textarea,input,[contenteditable]');
+    const proseKey = teacher || articleBody ? source.replace(/\s+/g, ' ').trim() : null;
     const proseMap = proseKey === null ? null
-      : Object.assign({}, mapFor(current), data[current]?.teacher || {}, teacherLabels[current] || {});
+      : Object.assign({}, mapFor(current), teacher ? data[current]?.teacher || {} : {},
+        teacher ? teacherLabels[current] || {} : {});
     const prose = proseMap && Object.prototype.hasOwnProperty.call(proseMap, proseKey)
       ? source.replace(/\S(?:[\s\S]*\S)?/, () => proseMap[proseKey]) : null;
-    const translated = footerLabels[current]?.[footerKey] || prose || translateString(source);
+    const translated = feedbackText(node.parentElement, source)
+      ?? (footerLabels[current]?.[footerKey] || prose || translateString(source));
     if (translated !== live) {
       lastAppliedText.set(node, translated);
       applying = true;

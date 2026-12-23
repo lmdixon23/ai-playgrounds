@@ -12,7 +12,7 @@ Supported share links can contain experiment configurations, but not worksheet r
 
 The public website can send coarse usage signals to GoatCounter using a first-party wrapper and image requests. It does not require a third-party runtime script. The wrapper permits measurement only on the canonical public host. Standalone downloads opened offline, localhost, and noncanonical copies send no project analytics.
 
-The project request payload is limited to canonical page paths without arbitrary query strings or fragments, page titles, fixed event categories, and allow-listed campaign categories. Event categories can describe opening a lab or a resource, following a repository link, or the first substantive applet interaction in a tab session.
+The project request payload is limited to canonical page paths without arbitrary query strings or fragments, page titles, fixed event categories, and allow-listed campaign categories. Event categories can describe opening a lab or a resource, following a repository link, or the first eligible button activation in an applet tab. The legacy engaged label covers native clicks and supported keyboard activation, not automatic startup or unrelated programmatic clicks. It is deduplicated while session storage is available and does not cover every possible interaction. The downloads index itself is unmeasured.
 
 The project code excludes learner answers, Quick Assign responses, names, email addresses, school identifiers, free text, grades, experiment values, saved state, arbitrary URL parameters, general referrer URLs, keystrokes, and time-on-task recordings from analytics payloads. It does not set analytics cookies or a project tracking identifier. Analytics image requests use a no-referrer policy.
 
@@ -32,6 +32,6 @@ Use the [homepage privacy controls](https://lmdixon23.github.io/ai-playgrounds/)
 
 ## Evidence and reporting
 
-Page views and interaction events are not unique people, students, classes, completed assignments, or learning outcomes. A first interaction in a browser tab does not establish sustained engagement or learning. Human validation remains a separate evidence requirement; see [Quality](../QUALITY.md).
+Page views and interaction events are not unique people, students, classes, completed assignments, or learning outcomes. A first eligible control activation does not establish sustained engagement or learning, and changes in instrumentation do not retroactively correct earlier event totals. Human validation remains a separate evidence requirement; see [Quality](../QUALITY.md).
 
 For a defect, follow [Contributing](../CONTRIBUTING.md). For a sensitive disclosure, follow [Security](../SECURITY.md). Do not include raw student records or credentials.

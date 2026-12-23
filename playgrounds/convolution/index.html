@@ -54,6 +54,7 @@
   .interactive { background: var(--card); padding: 24px; border-bottom: 1px solid var(--border); }
   .interactive-inner { max-width: min(1280px, 100%); margin: 0 auto;
                          font-family: -apple-system, system-ui, sans-serif; }
+  #learnControls { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
   .control-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
                   margin-bottom: 14px; font-size: 0.88rem; }
   .control-row label { color: var(--muted); }
@@ -102,12 +103,12 @@
   .essay h2 { font-size: 1.5rem; margin-top: 36px; margin-bottom: 12px; color: var(--accent); }
   .essay h3 { font-size: 1.15rem; margin-top: 24px; margin-bottom: 8px; }
   .essay .lede { font-size: 1.15rem; color: #374151; }
-  .essay .aha { background: #cffafe; border-left: 4px solid #0891b2;
+  .essay .aha { overflow-wrap: anywhere; background: #cffafe; border-left: 4px solid #0891b2;
                  padding: 12px 18px; margin: 18px 0; border-radius: 0 6px 6px 0;
                  font-style: italic; color: #155e75; }
   .essay code { background: var(--soft); padding: 1px 6px; border-radius: 4px;
                  font-family: 'SF Mono', Consolas, monospace; font-size: 0.92em; }
-  .essay ul li { margin-bottom: 6px; }
+  .essay ul li { margin-bottom: 6px; overflow-wrap: anywhere; }
   .essay .for-teachers { background: var(--soft); border: 1px solid var(--border);
                           border-radius: 8px; padding: 20px 24px; margin-top: 36px;
                           font-family: -apple-system, system-ui, sans-serif; font-size: 0.95rem; }
@@ -502,12 +503,13 @@
   }
   .a11y-state-grid {
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-columns: fit-content(45%) minmax(0, 1fr);
     gap: 6px 10px;
     margin: 0;
     font-size: 0.84rem;
   }
   .a11y-state-grid dt {
+    overflow-wrap: anywhere;
     color: var(--muted);
     font-weight: 700;
   }
@@ -578,13 +580,15 @@
 </style>
 <style id="learner-interface-style">
 /* Learner-facing terminology, compact glossary, and consistent action hierarchy. */
-.header-actions{align-items:center}.header-more{position:relative}.header-more>summary{list-style:none;cursor:pointer;user-select:none}.header-more>summary::-webkit-details-marker{display:none}.header-more-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:50;min-width:220px;padding:7px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 16px 35px rgba(15,23,42,.18);display:grid;gap:5px}.header-more-menu button{width:100%;text-align:left;justify-content:flex-start;white-space:normal}.key-terms-panel{padding:14px;background:var(--card);border:1px solid var(--border);border-top:0;border-radius:0 0 10px 10px}.key-terms-intro{margin:0 0 10px;color:var(--muted)}.key-terms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.key-term{padding:10px 11px;border:1px solid var(--border);border-radius:9px;background:color-mix(in srgb,var(--card) 97%,var(--accent))}.key-term dt{font-weight:800;color:var(--fg);margin:0 0 3px}.key-term dd{margin:0;color:var(--muted);font-size:.84rem;line-height:1.45}.essay-primer{margin:0 0 22px;padding:15px 17px;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--card) 96%,var(--accent));border-radius:10px}.essay-primer h2{margin:0 0 6px!important;font-size:1.05rem!important}.essay-primer p{margin:0 0 10px!important}.essay-primer h3{margin:12px 0 7px;font-size:.92rem}.essay-primer-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}.essay-primer-terms>div{padding:8px 9px;border:1px solid var(--border);border-radius:8px;background:var(--card)}.essay-primer-terms dt{font-weight:800}.essay-primer-terms dd{margin:2px 0 0;color:var(--muted);font-size:.82rem;line-height:1.4}.scenario-card .scenario-meta{line-height:1.5}.scenario-card .scenario-meta strong{display:block;margin-bottom:2px}.header-actions>.header-png,.header-actions>.header-theme,.header-actions>.header-reset,.header-more>summary{min-height:38px;display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:8px}
+.header-actions{align-items:center;position:relative}.header-more>summary{list-style:none;cursor:pointer;user-select:none}.header-more>summary::-webkit-details-marker{display:none}.header-more-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:50;min-width:220px;padding:7px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 16px 35px rgba(15,23,42,.18);display:grid;gap:5px}.header-more-menu button{width:100%;text-align:left;justify-content:flex-start;white-space:normal}.key-terms-panel{padding:14px;background:var(--card);border:1px solid var(--border);border-top:0;border-radius:0 0 10px 10px}.key-terms-intro{margin:0 0 10px;color:var(--muted)}.key-terms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.key-term{padding:10px 11px;border:1px solid var(--border);border-radius:9px;background:color-mix(in srgb,var(--card) 97%,var(--accent))}.key-term dt{font-weight:800;color:var(--fg);margin:0 0 3px}.key-term dd{margin:0;color:var(--muted);font-size:.84rem;line-height:1.45}.essay-primer{margin:0 0 22px;padding:15px 17px;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--card) 96%,var(--accent));border-radius:10px}.essay-primer h2{margin:0 0 6px!important;font-size:1.05rem!important}.essay-primer p{margin:0 0 10px!important}.essay-primer h3{margin:12px 0 7px;font-size:.92rem}.essay-primer-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}.essay-primer-terms>div{padding:8px 9px;border:1px solid var(--border);border-radius:8px;background:var(--card)}.essay-primer-terms dt{font-weight:800}.essay-primer-terms dd{margin:2px 0 0;color:var(--muted);font-size:.82rem;line-height:1.4}.scenario-card .scenario-meta{line-height:1.5}.scenario-card .scenario-meta strong{display:block;margin-bottom:2px}.header-actions>.header-png,.header-actions>.header-theme,.header-actions>.header-reset,.header-more>summary{min-height:38px;display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:8px}
 @media(max-width:720px){.essay-primer-terms{grid-template-columns:1fr}.header-actions{width:100%;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}.header-actions>button,.header-actions>.header-more,.header-more>summary{width:100%;justify-content:center}.header-more-menu{right:auto;left:0;max-width:min(290px,90vw)}.key-terms-grid{grid-template-columns:1fr}}
 /* Accessible text keeps the lab hue without changing filled controls or plots. */
 body.dark-mode{--accent-text:color-mix(in srgb,var(--fg) 80%,var(--accent))}
-body.dark-mode :is(.page-header .back,.scenario-card h3,.classroom-lab .lab-field label,.essay h2,.essay h3,.essay h4,.visual-card h4,.visual-live strong,.signature-challenge-panel strong,footer a){color:var(--accent-text)}
+body.dark-mode :is(.page-header .back,.scenario-card h3,.classroom-lab .lab-field label,.essay h2,.essay h3,.essay h4,.visual-card h4,.visual-live strong,.signature-challenge-panel strong,footer a,.for-teachers-expander>summary,.accessibility-card h3){color:var(--accent-text)}
 body.dark-mode footer a{color:var(--accent-text)!important}
-.essay h2,.key-terms-intro,.worksheet{overflow-wrap:anywhere}
+body.dark-mode .essay .aha code{background:transparent}
+.signature-challenge-panel>strong{overflow-wrap:anywhere}
+.essay h2,.key-terms-intro,.worksheet,.for-teachers{overflow-wrap:anywhere}
 #tourName{min-width:0;overflow-wrap:anywhere}
 div:has(>#tourName),div:has(>#tourNext){flex-wrap:wrap}
 .slider-block,.mode-tabs,#modeGroup,#initGroup{flex-wrap:wrap;max-width:100%}
@@ -594,7 +598,10 @@ select{min-width:0;max-width:100%}
 h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-child{min-width:0;overflow-wrap:anywhere}
 .stats-strip,div:has(>#ngViewW){flex-wrap:wrap;max-width:100%}
 @media(max-width:360px){.visual-live{box-sizing:border-box;min-width:0;white-space:normal;flex-wrap:wrap}.visual-live>span{min-width:0;overflow-wrap:anywhere}}
+body.dark-mode .learning-mode-tab[aria-selected="true"],body[data-ap-modern-parity]:not(.ap-standard-dark) .learning-mode-tab[aria-selected="false"]{color:var(--fg)}
+.learning-mode-tabs .learning-mode-tab[aria-selected="true"]{text-decoration:underline;text-underline-offset:.2em}
 </style>
+
 <style id="learning-modes-style">
 /* Product information architecture and restrained visual hierarchy. */
 .learning-deck{display:contents!important}.learning-mode-shell{margin-top:16px;border-top:1px solid var(--border);padding-top:15px}.learning-mode-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}.learning-mode-head h2{margin:0;font-size:1rem;color:var(--fg)}.learning-mode-head p{margin:2px 0 0;color:var(--muted);font-size:.82rem}.learning-mode-tools{display:flex;gap:8px;flex-wrap:wrap}.learning-mode-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:5px;background:var(--soft);border:1px solid var(--border);border-radius:14px}.learning-mode-tab{min-height:42px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:750;padding:8px 10px}.learning-mode-tab[aria-selected="true"]{background:var(--card);color:var(--accent);box-shadow:0 3px 12px rgba(15,23,42,.08)}.learning-mode-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;align-items:start}.learning-mode-panel[hidden]{display:none}.learning-mode-panel>details{margin:0!important;min-width:0}.learning-mode-panel>details.mode-wide{grid-column:1/-1}.learning-mode-panel>details>summary{background:var(--card)!important;border:1px solid var(--border)!important;border-left:4px solid color-mix(in srgb,var(--accent) 62%,var(--border))!important;border-radius:10px!important;color:var(--fg)!important;font-weight:750!important;padding:10px 12px!important}.learning-mode-panel>details[open]>summary{border-color:color-mix(in srgb,var(--accent) 55%,var(--border))!important}.learning-mode-panel .scenario-gallery-panel,.learning-mode-panel .accessibility-panel,.learning-mode-panel .classroom-lab .lab-panel{background:var(--card)!important}.scenario-card,.accessibility-card{background:color-mix(in srgb,var(--card) 97%,var(--accent))!important;box-shadow:none!important}.scenario-card.applied{background:linear-gradient(145deg,color-mix(in srgb,var(--card) 78%,var(--accent)),color-mix(in srgb,var(--card) 88%,var(--accent-2,#6366f1)))!important;border-color:var(--accent)!important;box-shadow:0 12px 28px rgba(15,23,42,.10)!important}.signature-challenge>div,.signature-challenge .signature-challenge-panel{background:linear-gradient(145deg,color-mix(in srgb,var(--card) 80%,var(--accent)),color-mix(in srgb,var(--card) 90%,var(--accent-2,#6366f1)))!important;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border))!important}.visual-card{background:linear-gradient(180deg,color-mix(in srgb,var(--card) 92%,var(--accent)),var(--card))!important}.featured-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.scenario-card button,.featured-actions button{border:0!important;border-radius:8px!important;background:var(--accent)!important;color:#fff!important;font-weight:750!important;padding:8px 11px!important}.scenario-card button:hover,.featured-actions button:hover{filter:brightness(1.05)}.copy-experiment{font-size:.82rem}.experiment-status{color:var(--muted);font-size:.78rem;min-height:1.2em;margin-top:6px}.mode-intro{grid-column:1/-1;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;color:var(--muted);font-size:.86rem}.mode-intro strong{color:var(--fg)}
@@ -603,7 +610,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 @media(max-width:820px){.learning-mode-head{align-items:flex-start;flex-direction:column}.learning-mode-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.learning-mode-panel{grid-template-columns:1fr}.learning-mode-panel>details{grid-column:1!important}.copy-experiment{width:100%}}
 </style>
 <link href="../../assets/localization-r4.css" rel="stylesheet"/>
-<meta name="ai-playgrounds-version" content="1.9.6">
+<meta name="ai-playgrounds-version" content="1.9.7">
 
 <style id="v14-version-provenance-style">
 .v14-version-provenance{max-width:1180px;margin:22px auto 10px;padding:12px 18px;border-top:1px solid var(--border,#dbe4ee);color:var(--muted,#64748b);font:12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center}
@@ -611,7 +618,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 </style>
 
 </head>
-<body>
+<body id="top">
 <a class="skip-link" href="#main">Skip to applet controls</a>
 <!--
   ============================================================================
@@ -1009,44 +1016,44 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 </summary>
 <div style="margin-top:8px; padding:12px 14px; background:var(--card); border:1px solid var(--border); border-radius:6px; font-size:0.88rem; line-height:1.5;">
 <div class="ws-q" id="ws1">
-<p style="margin:0 0 4px;"><strong>Q1.</strong> <span data-i18n="ws1q">Cross image, Identity kernel. The output image is:</span></p>
+<p style="margin:0 0 4px;"><strong>Q1.</strong> <span data-i18n="ws1q">With the Identity kernel, which value do you get at the center of a 3×3 patch before any other operation?</span></p>
 <div class="ws-opts" style="display:flex; flex-direction:column; gap:4px; margin:4px 0;">
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="0"/> <span data-i18n="ws1o0">Exactly the same as the input: the center weight is 1 and the rest are 0.</span></label>
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="1"/> <span data-i18n="ws1o1">Inverted: black and white are swapped.</span></label>
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="2"/> <span data-i18n="ws1o2">Blank: multiplying by the identity zeroes everything out.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="0"/> <span data-i18n="ws1o0">The original center pixel.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="1"/> <span data-i18n="ws1o1">The negative of the center pixel.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="2"/> <span data-i18n="ws1o2">The average of the nine pixels.</span></label>
 </div>
 <button class="step-btn" data-i18n="ws-check" id="ws1btn">Check</button>
-<span id="ws1fb" style="margin-left:6px; font-family:ui-monospace,monospace; font-size:0.85rem;"></span>
+<span id="ws1fb" role="status" aria-atomic="true" style="display:block; color:var(--fg); line-height:1.5; overflow-wrap:anywhere;"></span>
 </div>
 <div class="ws-q" id="ws2" style="margin-top:10px;">
-<p style="margin:0 0 4px;"><strong>Q2.</strong> <span data-i18n="ws2q">Cross image, Sobel-X kernel. Which part of the cross lights up brightest?</span></p>
+<p style="margin:0 0 4px;"><strong>Q2.</strong> <span data-i18n="ws2q">On the cross image, which straight edges give a large absolute Sobel-X response?</span></p>
 <div class="ws-opts" style="display:flex; flex-direction:column; gap:4px; margin:4px 0;">
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="0"/> <span data-i18n="ws2o0">The vertical bar: Sobel-X responds to horizontal intensity changes, which occur at vertical edges.</span></label>
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="1"/> <span data-i18n="ws2o1">The horizontal bar: Sobel-X lines up with edges running the same direction as its name.</span></label>
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="2"/> <span data-i18n="ws2o2">The center: the two bars overlap there, so the response is always largest.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="0"/> <span data-i18n="ws2o0">The vertical edges of the upright bar.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="1"/> <span data-i18n="ws2o1">The horizontal edges of the horizontal bar.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="2"/> <span data-i18n="ws2o2">Every edge responds equally.</span></label>
 </div>
 <button class="step-btn" data-i18n="ws-check" id="ws2btn">Check</button>
-<span id="ws2fb" style="margin-left:6px; font-family:ui-monospace,monospace; font-size:0.85rem;"></span>
+<span id="ws2fb" role="status" aria-atomic="true" style="display:block; color:var(--fg); line-height:1.5; overflow-wrap:anywhere;"></span>
 </div>
 <div class="ws-q" id="ws3" style="margin-top:10px;">
-<p style="margin:0 0 4px;"><strong>Q3.</strong> <span data-i18n="ws3q">Switch to "Conv → conv" mode (two stacked 3×3 kernels). The effective receptive field becomes:</span></p>
+<p style="margin:0 0 4px;"><strong>Q3.</strong> <span data-i18n="ws3q">Stack two 3×3 layers with stride 1 and no dilation. How wide is the theoretical receptive field at an interior output?</span></p>
 <div class="ws-opts" style="display:flex; flex-direction:column; gap:4px; margin:4px 0;">
 <label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws3" type="radio" value="0"/> <span data-i18n="ws3o0">3×3: stacking kernels doesn't change how far each output pixel can see.</span></label>
 <label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws3" type="radio" value="1"/> <span data-i18n="ws3o1">5×5: each 3×3 layer adds one cell on every side, so two layers reach 5×5.</span></label>
 <label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws3" type="radio" value="2"/> <span data-i18n="ws3o2">9×9: two 3×3 kernels multiply to a 9×9 window.</span></label>
 </div>
 <button class="step-btn" data-i18n="ws-check" id="ws3btn">Check</button>
-<span id="ws3fb" style="margin-left:6px; font-family:ui-monospace,monospace; font-size:0.85rem;"></span>
+<span id="ws3fb" role="status" aria-atomic="true" style="display:block; color:var(--fg); line-height:1.5; overflow-wrap:anywhere;"></span>
 </div>
 <div class="ws-q" id="ws4" style="margin-top:10px;">
-<p style="margin:0 0 4px;"><strong>Q4.</strong> <span data-i18n="ws4q">Turn on 🎯 Learn the filter, set the target to Sobel-X, and click Train. Starting from a random kernel, what happens to the 9 numbers as the loss falls?</span></p>
+<p style="margin:0 0 4px;"><strong>Q4.</strong> <span data-i18n="ws4q">In Learn the filter, choose Sobel-X as the target. What is training trying to do?</span></p>
 <div class="ws-opts" style="display:flex; flex-direction:column; gap:4px; margin:4px 0;">
 <label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws4" type="radio" value="0"/> <span data-i18n="ws4o0">They stay random: gradient descent only changes the output, never the kernel weights.</span></label>
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws4" type="radio" value="1"/> <span data-i18n="ws4o1">They converge toward the Sobel-X weights: the random kernel learns to become the edge detector.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws4" type="radio" value="1"/> <span data-i18n="ws4o1">Adjust the weights to reduce the difference from the target output.</span></label>
 <label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws4" type="radio" value="2"/> <span data-i18n="ws4o2">They grow without bound: lowering the loss pushes every weight toward infinity.</span></label>
 </div>
 <button class="step-btn" data-i18n="ws-check" id="ws4btn">Check</button>
-<span id="ws4fb" style="margin-left:6px; font-family:ui-monospace,monospace; font-size:0.85rem;"></span>
+<span id="ws4fb" role="status" aria-atomic="true" style="display:block; color:var(--fg); line-height:1.5; overflow-wrap:anywhere;"></span>
 </div>
 </div>
 </details>
@@ -1060,7 +1067,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 <div class="lab-grid">
 <div class="lab-field">
 <label for="lab-predict"><span data-lab-en="Predict" data-lab-zh="预测">Predict</span></label>
-<textarea data-lab-answer="predict" data-lab-en="Before revealing it, will this output-cell value be positive, negative, or near zero? Explain using the patch and kernel." data-lab-zh="揭示结果前，这个输出单元的数值会是正数、负数还是接近零？用图像区域和卷积核解释。" id="lab-predict" placeholder="Before revealing it, will this output-cell value be positive, negative, or near zero? Explain using the patch and kernel."></textarea>
+<textarea data-lab-answer="predict" data-lab-en="Before revealing the output, match the patch to the kernel. Will the products add up to a positive number, a negative number, or zero? Why?" data-lab-zh="查看输出前，先把图像块和卷积核中的数一一对应。各项乘积之和是正数、负数，还是零？为什么？" id="lab-predict" placeholder="Before revealing the output, match the patch to the kernel. Will the products add up to a positive number, a negative number, or zero? Why?"></textarea>
 </div>
 <div class="lab-field">
 <label for="lab-observe"><span data-lab-en="Observe" data-lab-zh="观察">Observe</span></label>
@@ -1068,7 +1075,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 </div>
 <div class="lab-field">
 <label for="lab-explain"><span data-lab-en="Explain" data-lab-zh="解释">Explain</span></label>
-<textarea data-lab-answer="explain" data-lab-en="Why is the same kernel applied repeatedly at different positions in the image?" data-lab-zh="为什么要在图像的不同位置重复应用同一个卷积核？" id="lab-explain" placeholder="Why is the same kernel applied repeatedly at different positions in the image?"></textarea>
+<textarea data-lab-answer="explain" data-lab-en="Which products contributed most to the sum? What does a large response tell you about this patch? Why is that insufficient to identify an object?" data-lab-zh="哪些乘积对总和的贡献最大？较大的响应说明这个图像块有什么特征？为什么仅凭它无法识别物体？" id="lab-explain" placeholder="Which products contributed most to the sum? What does a large response tell you about this patch? Why is that insufficient to identify an object?"></textarea>
 </div>
 <div class="lab-field">
 <label for="lab-transfer"><span data-lab-en="Transfer" data-lab-zh="迁移">Transfer</span></label>
@@ -1323,22 +1330,22 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       'ws-summary': '📝 Worksheet (4 questions)',
       'ws-check': 'Check',
       'ws-pick': 'Pick an answer first.',
-      'ws1q': 'Cross image, Identity kernel. The output image is:',
-      'ws2q': 'Cross image, Sobel-X kernel. Which part of the cross lights up brightest?',
-      'ws3q': 'Switch to "Conv → conv" mode (two stacked 3×3 kernels). The effective receptive field becomes:',
-      'ws4q': 'Turn on 🎯 Learn the filter, set the target to Sobel-X, and click Train. Starting from a random kernel, what happens to the 9 numbers as the loss falls?',
+      'ws1q': "With the Identity kernel, which value do you get at the center of a 3×3 patch before any other operation?",
+      'ws2q': "On the cross image, which straight edges give a large absolute Sobel-X response?",
+      'ws3q': "Stack two 3×3 layers with stride 1 and no dilation. How wide is the theoretical receptive field at an interior output?",
+      'ws4q': "In Learn the filter, choose Sobel-X as the target. What is training trying to do?",
       // --- MCQ: worksheet option labels (ws{n}o{i}) ---
-      'ws1o0': 'Exactly the same as the input: the center weight is 1 and the rest are 0.',
-      'ws1o1': 'Inverted: black and white are swapped.',
-      'ws1o2': 'Blank: multiplying by the identity zeroes everything out.',
-      'ws2o0': 'The vertical bar: Sobel-X responds to horizontal intensity changes, which occur at vertical edges.',
-      'ws2o1': 'The horizontal bar: Sobel-X lines up with edges running the same direction as its name.',
-      'ws2o2': 'The center: the two bars overlap there, so the response is always largest.',
+      'ws1o0': "The original center pixel.",
+      'ws1o1': "The negative of the center pixel.",
+      'ws1o2': "The average of the nine pixels.",
+      'ws2o0': "The vertical edges of the upright bar.",
+      'ws2o1': "The horizontal edges of the horizontal bar.",
+      'ws2o2': "Every edge responds equally.",
       'ws3o0': '3×3: stacking kernels doesn\'t change how far each output pixel can see.',
       'ws3o1': '5×5: each 3×3 layer adds one cell on every side, so two layers reach 5×5.',
       'ws3o2': '9×9: two 3×3 kernels multiply to a 9×9 window.',
       'ws4o0': 'They stay random: gradient descent only changes the output, never the kernel weights.',
-      'ws4o1': 'They converge toward the Sobel-X weights: the random kernel learns to become the edge detector.',
+      'ws4o1': "Adjust the weights to reduce the difference from the target output.",
       'ws4o2': 'They grow without bound: lowering the loss pushes every weight toward infinity.',
       // lesson-tour scenarios (0-based index: tour{i}name / tour{i}desc) ---
       'tour0name': 'Identity kernel = no change',
@@ -1352,14 +1359,14 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       'tour4name': 'Stacked convs grow receptive field',
       'tour4desc': "Switch to 'Conv → conv'. Two 3×3 kernels stacked = a 5×5 effective receptive field. Try the default (Sobel-X then Sobel-Y): this can produce a response associated with changes in both directions; interpreting it as a corner detector requires additional context and nonlinear processing. Real CNNs stack dozens of layers.",
       // worksheet answer-feedback (ws{n}ok / ws{n}no) ---
-      'ws1ok': 'Correct. The Identity kernel [[0,0,0],[0,1,0],[0,0,0]] multiplies the center pixel by 1 and everyone else by 0. The output is exactly the input: a useful sanity check.',
-      'ws1no': "Try 'same as input'. Identity kernel preserves the center pixel and zeros out the rest of the neighborhood: output = input.",
-      'ws2ok': 'Correct. Sobel-X detects horizontal *changes* in intensity: which happen at the edges of vertical lines. The vertical bar of the cross lights up because that\'s where pixel values change horizontally.',
-      'ws2no': "Try 'vertical bar'. Sobel-X kernel = [[-1,0,1],[-2,0,2],[-1,0,1]] computes ∂I/∂x: large where pixels change horizontally, which is at vertical edges.",
-      'ws3ok': 'Correct. Stacked 3×3 convolutions grow the theoretical receptive field by 2 cells per layer: 3 → 5 → 7. In this single-channel toy case, two 3×3 kernels use 18 weights versus 25 for one 5×5 kernel; parameter efficiency is one reason architectures stack small kernels.',
-      'ws3no': 'Try 5×5. Each 3×3 conv adds 2 to the receptive field width (1 on each side). Stacking two 3×3s sees 5×5.',
-      'ws4ok': 'Correct for this toy target-matching task. Gradient descent moves the 9 kernel values toward a filter that reproduces the Sobel-X target output. Real CNNs also use gradient-based optimization, but learn many filters jointly from a task loss rather than by copying a named kernel.',
-      'ws4no': "Try 'they converge toward Sobel-X' or 'they learn the edge detector'. Gradient descent computes how each of the 9 weights should change to reduce the loss, then updates them: step by step the random kernel becomes the target.",
+      'ws1ok': "The center weight is 1 and all eight others are 0. Only the center product contributes to the sum.",
+      'ws1no': "Circle the nonzero weight. Which pixel does it multiply?",
+      'ws2ok': "Sobel-X compares the left and right sides of the patch. A vertical edge can give a large positive or negative response.",
+      'ws2no': "Slide the patch from left to right. Where does the brightness change sharply?",
+      'ws3ok': "One output uses three adjacent intermediate columns. Their input windows overlap, covering five distinct columns and likewise five rows.",
+      'ws3no': "Mark the three adjacent intermediate cells in one row. How many distinct input columns do they cover together?",
+      'ws4ok': "The loss gradient guides each update. Matching one image does not guarantee identical weights. Try a second image. A convolutional network can learn many filters together from a task loss.",
+      'ws4no': "Compare the output and target images. What difference does the loss measure?",
       // Learn-the-filter mode.
       'learn-toggle': '🎯 Learn the filter',
       'learn-target-label': 'Target:',
@@ -1471,22 +1478,22 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       'ws-summary': '📝 练习题(4 题)',
       'ws-check': '核对',
       'ws-pick': '请先选择一个答案。',
-      'ws1q': '十字图像,单位(Identity)卷积核。输出图像是:',
-      'ws2q': '十字图像,Sobel-X 卷积核。十字的哪一部分最亮?',
-      'ws3q': '切换到 "Conv → conv" 模式(两个堆叠的 3×3 卷积核)。有效感受野变为:',
-      'ws4q': '打开 🎯 Learn the filter(学习卷积核),把目标设为 Sobel-X,点击 Train。从随机卷积核开始,随着损失下降,这 9 个数字会怎样?',
+      'ws1q': "使用恒等卷积核时，在其他操作之前，3×3 图像块中心的输出是什么？",
+      'ws2q': "在十字图像上，哪些直边会产生较大的 Sobel-X 响应绝对值？",
+      'ws3q': "叠加两个步幅为 1、无空洞的 3×3 层。内部输出位置的理论感受野有多大？",
+      'ws4q': "在学习滤波器中，选择 Sobel-X 为目标。训练要实现什么？",
       // --- MCQ:练习题选项(ws{n}o{i})---
-      'ws1o0': '与输入完全相同--中心权重为 1,其余都为 0。',
-      'ws1o1': '颜色反转--黑白互换。',
-      'ws1o2': '全空白--乘以单位卷积核会把一切都置零。',
-      'ws2o0': '竖直条--Sobel-X 对水平方向的强度变化作出响应,而这发生在竖直边缘处。',
-      'ws2o1': '水平条--Sobel-X 与和它名字方向相同的边缘对齐。',
-      'ws2o2': '中心--两条在那里交叠,所以响应总是最大。',
+      'ws1o0': "原来的中心像素值。",
+      'ws1o1': "中心像素值的相反数。",
+      'ws1o2': "九个像素的平均值。",
+      'ws2o0': "竖条的垂直边缘。",
+      'ws2o1': "横条的水平边缘。",
+      'ws2o2': "所有边缘的响应相同。",
       'ws3o0': '3×3--堆叠卷积核不会改变每个输出像素能看多远。',
       'ws3o1': '5×5--每个 3×3 层在每一边各加一格,因此两层可达 5×5。',
       'ws3o2': '9×9--两个 3×3 卷积核相乘得到 9×9 的窗口。',
       'ws4o0': '保持随机--梯度下降只改变输出,从不改变卷积核权重。',
-      'ws4o1': '逐渐收敛到 Sobel-X 的权重--随机卷积核学会变成边缘检测器。',
+      'ws4o1': "调整权重以减小输出与目标输出的差异。",
       'ws4o2': '无限增大--降低损失会把每个权重推向无穷大。',
       // 课程导览场景(0 起始索引:tour{i}name / tour{i}desc)---
       'tour0name': '恒等卷积核 = 不改变',
@@ -1500,14 +1507,14 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       'tour4name': '堆叠卷积扩大感受野',
       'tour4desc': '切换到"卷积 → 卷积"。两个 3×3 卷积核堆叠形成 5×5 的理论感受野。默认的 Sobel-X 再 Sobel-Y 会对两个方向的变化产生响应;把它解释为角点检测仍需要更多上下文和非线性处理。',
       // 练习题答案反馈(ws{n}ok / ws{n}no)---
-      'ws1ok': '正确。恒等卷积核 [[0,0,0],[0,1,0],[0,0,0]] 把中心像素乘以 1,其余全部乘以 0。输出恰好等于输入--一个有用的完整性检查。',
-      'ws1no': '试试"same as input"。恒等卷积核保留中心像素,把邻域其余部分置零--输出 = 输入。',
-      'ws2ok': '正确。Sobel-X 检测强度沿水平方向的*变化*--这发生在竖直线条的边缘处。十字的竖直条亮起,因为那里像素值沿水平方向变化。',
-      'ws2no': '试试"vertical bar"。Sobel-X 卷积核 = [[-1,0,1],[-2,0,2],[-1,0,1]] 计算 ∂I/∂x--在像素沿水平方向变化处取值大,也就是竖直边缘处。',
-      'ws3ok': '正确。堆叠的 3×3 卷积每层让理论感受野扩大 2 格:3 → 5 → 7。在这个单通道玩具示例中,两个 3×3 核共有 18 个权重,一个 5×5 核有 25 个;参数效率是架构堆叠小卷积核的原因之一。',
-      'ws3no': '试试 5×5。每个 3×3 卷积让感受野宽度加 2(每侧各 1)。堆叠两个 3×3 就能看到 5×5。',
-      'ws4ok': '对这个玩具目标匹配任务而言是这样。梯度下降让 9 个卷积核值逐步得到能复现 Sobel-X 目标输出的滤波器。真实 CNN 也使用基于梯度的优化,但会从任务损失中联合学习许多滤波器,而不是复制一个指定卷积核。',
-      'ws4no': '试试"they converge toward Sobel-X"或"they learn the edge detector"。梯度下降计算这 9 个权重各自应如何改变以降低损失,然后更新它们--随机卷积核一步步变成目标。',
+      'ws1ok': "中心权重为 1，其余八个权重均为 0。只有中心乘积对和有贡献。",
+      'ws1no': "圈出非零权重。它与哪个像素相乘？",
+      'ws2ok': "Sobel-X 比较图像块的左右两侧。垂直边缘可能产生较大的正响应或负响应。",
+      'ws2no': "从左向右移动图像块。哪里亮度变化最明显？",
+      'ws3ok': "一个输出用到相邻的三个中间列。它们的输入窗口重叠，共覆盖五列。同理也覆盖五行。",
+      'ws3no': "标出一行中相邻的三个中间单元。它们合起来覆盖多少个不同的输入列？",
+      'ws4ok': "损失梯度指导每次更新。在一张图像上得到相同输出，不能保证权重相同。换一张图像试试。卷积神经网络可以从任务损失中联合学习许多滤波器。",
+      'ws4no': "比较输出图像与目标图像。损失衡量什么差异？",
       // 学习卷积核模式。
       'learn-toggle': '🎯 学习卷积核',
       'learn-target-label': '目标:',
@@ -1623,12 +1630,30 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       });
       const saved = (() => { try { return localStorage.getItem('teacher-notes-open'); } catch (_) { return null; } })();
       const shouldOpen = tp === '1' || saved === '1';
-      document.querySelectorAll('details.for-teachers-expander').forEach(d => {
-        d.open = shouldOpen;
-        d.addEventListener('toggle', () => {
-          try { localStorage.setItem('teacher-notes-open', d.open ? '1' : '0'); } catch (_) {}
-        });
+      const teacherNotes = [...document.querySelectorAll('details.for-teachers-expander')];
+      const teacherLabels = new WeakMap();
+      const labelTeacher = d => {
+        const zh = d.closest('[data-essay-lang="zh"]');
+        const text = zh
+          ? (d.open ? '▾ 收起教师说明（讨论提示与课程联系）' : '▸ 展开教师说明（讨论提示与课程联系）')
+          : (d.open ? '▾ Hide teacher notes (discussion prompts + curriculum)' : '▸ Show teacher notes (discussion prompts + curriculum)');
+        const summary = d.querySelector('summary');
+        if (teacherLabels.get(summary) !== text) {
+          summary.textContent = text;
+          teacherLabels.set(summary, text);
+        }
+      };
+      teacherNotes.forEach(d => { d.open = shouldOpen; labelTeacher(d); });
+      const saveTeacher = open => {
+        try { localStorage.setItem('teacher-notes-open', open ? '1' : '0'); } catch (_) {}
+      };
+      const syncTeacher = new MutationObserver(records => {
+        const open = records[records.length - 1].target.open;
+        teacherNotes.forEach(d => { if (d.open !== open) d.open = open; labelTeacher(d); });
+        saveTeacher(open);
       });
+      teacherNotes.forEach(d => syncTeacher.observe(d, {attributes:true, attributeFilter:['open']}));
+      if (shouldOpen) saveTeacher(true);
     }
   } catch (_) {}
   document.getElementById('exportPng').addEventListener('click', () => {
@@ -2219,7 +2244,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       params.set('learn', '1');
       if ($('learnTargetSel')) params.set('ltarget', $('learnTargetSel').value);
     }
-    const url = `${location.origin}${location.pathname}?${params.toString()}`;
+    const url = `${location.origin}${location.pathname}?lang=${document.documentElement.lang.slice(0, 2)}&${params.toString()}`;
     try {
       await navigator.clipboard.writeText(url);
       const btn = document.getElementById('shareLink');
@@ -2409,6 +2434,8 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 
   // Lesson tour. Five canonical scenarios for an in-class walkthrough.
   function applyPreset(layer, preset, kernel) {
+    if (learnActive) setLearnActive(false);
+    $('convStride').value = '1'; $('convPad').value = 'same'; $('poolSize').value = '2';
     $('layerSel').value = layer; $('layerSel').dispatchEvent(new Event('change'));
     $('presetSel').value = preset; $('presetSel').dispatchEvent(new Event('change'));
     $('kernelSel').value = kernel; $('kernelSel').dispatchEvent(new Event('change'));
@@ -2508,43 +2535,35 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   }
   renderScenarioGallery();
 
-  // Worksheet/lab mode: 3 questions with instant ✓/✗ feedback.
-  // Bilingual feedback helper: ws{n}ok / ws{n}no with English inline fallback.
-  function wsMsg(key, en) {
-    const L = (document.documentElement.lang || 'en');
-    return (STRINGS[L] && STRINGS[L][key]) || en;
-  }
-  // MCQ: each question is graded by the selected radio's index, not typed text.
-  // `correct` is the index of the right option (language-agnostic). ok/no are the
-  // existing bilingual feedback keys, with an English inline fallback via wsMsg.
-  const WORKSHEET = [
-    { correct: 0,
-      ok:  ['ws1ok', "Correct. The Identity kernel [[0,0,0],[0,1,0],[0,0,0]] multiplies the center pixel by 1 and everyone else by 0. The output is exactly the input: a useful sanity check."],
-      no:  ['ws1no', "Try 'same as input'. Identity kernel preserves the center pixel and zeros out the rest of the neighborhood: output = input."] },
-    { correct: 0,
-      ok:  ['ws2ok', "Correct. Sobel-X detects horizontal *changes* in intensity: which happen at the edges of vertical lines. The vertical bar of the cross lights up because that's where pixel values change horizontally."],
-      no:  ['ws2no', "Try 'vertical bar'. Sobel-X kernel = [[-1,0,1],[-2,0,2],[-1,0,1]] computes ∂I/∂x: large where pixels change horizontally, which is at vertical edges."] },
-    { correct: 1,
-      ok:  ['ws3ok', "Correct. Stacked 3×3 convs grow the receptive field by 2 cells per layer: 3 → 5 → 7. Two 3×3 layers see a 5×5 input patch with FEWER parameters than one 5×5 kernel (18 vs 25). This is why CNN architectures stack small kernels."],
-      no:  ['ws3no', "Try 5×5. Each 3×3 conv adds 2 to the receptive field width (1 on each side). Stacking two 3×3s sees 5×5."] },
-    { correct: 1,
-      ok:  ['ws4ok', "Correct. Gradient descent nudges all 9 kernel values toward the Sobel-X target. As the MSE loss falls, the random kernel converges to the edge-detector: a toy analogue of gradient-based filter learning; real CNNs learn many filters jointly from a task loss."],
-      no:  ['ws4no', "Try 'they converge toward Sobel-X' or 'they learn the edge detector'. Gradient descent computes how each of the 9 weights should change to reduce the loss, then updates them: step by step the random kernel becomes the target."] },
-  ];
-  WORKSHEET.forEach((q, i) => {
-    const n = i + 1;
-    $(`ws${n}btn`).addEventListener('click', () => {
-      const fb = $(`ws${n}fb`);
-      const picked = document.querySelector(`input[name="ws${n}"]:checked`);
-      if (!picked) {
-        fb.textContent = wsMsg('ws-pick', 'Pick an answer first.');
-        fb.style.color = 'var(--muted)';
-        return;
-      }
-      const ok = Number(picked.value) === q.correct;
-      const [key, en] = ok ? q.ok : q.no;
-      fb.textContent = (ok ? '✓ ' : '✗ ') + wsMsg(key, en);
-      fb.style.color = ok ? '#16a34a' : '#dc2626';
+  // Compare the option value, then render the localized feedback for that choice.
+  const worksheetAnswers = [0, 0, 1, 1];
+  worksheetAnswers.forEach((answer, i) => {
+    const id = 'ws' + (i + 1);
+    const feedback = $(id + 'fb');
+    const nameVerdict = () => {
+      const mark = feedback.querySelector('[role=img]');
+      if (!mark) return;
+      const labels = {en:['Correct','Try again'], zh:['正确','请再试一次'],
+        vi:['Đúng','Hãy thử lại'], es:['Correcto','Inténtalo de nuevo']};
+      const lang = document.documentElement.lang.split('-')[0];
+      mark.setAttribute('aria-label', (labels[lang] || labels.en)[mark.textContent === '✓' ? 0 : 1]);
+    };
+    new MutationObserver(nameVerdict).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+    $(id).addEventListener('change', () => feedback.replaceChildren());
+    $(id + 'btn').addEventListener('click', () => {
+      const choice = $(id).querySelector('input:checked');
+      const correct = choice && Number(choice.value) === answer;
+      const key = choice ? id + (correct ? 'ok' : 'no') : 'ws-pick';
+      const message = document.createElement('span');
+      message.dataset.i18n = key;
+      const lang = document.documentElement.lang.split('-')[0];
+      message.textContent = (STRINGS[lang] || STRINGS.en)[key];
+      if (!choice) return feedback.replaceChildren(message);
+      const mark = document.createElement('span');
+      mark.setAttribute('role', 'img');
+      mark.textContent = correct ? '✓' : '✗';
+      feedback.replaceChildren(mark, ' ', message);
+      nameVerdict();
     });
   });
 
@@ -3533,8 +3552,8 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   }
   function restore(){
     const p=new URL(location.href).searchParams;restoring=true;
-    // Native links precede explicit scenarios and saved controls.
-    const nativeState=slug==='cnf-sat'&&p.has('f')||slug==='knn-classifier'&&['k','ds','task','metric','weight','scale','target'].some(k=>p.has(k));
+    // Keep native links.
+    const nativeState=({__proto__:null,'bayes-classifier':'prior,sens,spec,pop','cnf-sat':'f','knn-classifier':'k,ds,task,metric,weight,scale,target','neural-network':'ds,act,h1,h2,lr,feat',convolution:'layer,preset,kernel,learn,ltarget','q-learning-gridworld':'s,algo'}[slug])?.split(',').some(k=>p.has(k));
     const n=Number(p.get('scenario'));if(Number.isInteger(n)&&(p.has('scenario')||!nativeState))panels.explore.querySelector(`.scenario-card[data-scenario-index="${n}"] button`)?.click();
     applyState(decode(p.get('state')||''));
     if(p.get('featured')==='1')sig?.setAttribute('open','');
@@ -3550,7 +3569,16 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     if(!hasContent){details.filter(d=>modeFor(d)==='explore').forEach(d=>panels.explore.appendChild(d))}
   }
   setMode(active,false);ensureExploreContent();
-  setTimeout(()=>{refineCards();window.renderAppletKeyTerms?.();restore();renderModeChrome()},250);
+  setTimeout(()=>{
+    const fragment=location.hash;
+    let anchor=null;
+    try{anchor=fragment?document.getElementById(decodeURIComponent(fragment.slice(1))):null}catch{}
+    const aligned=anchor?.getClientRects().length&&Math.abs(anchor.getBoundingClientRect().top)<=1;
+    refineCards();window.renderAppletKeyTerms?.();restore();renderModeChrome();
+    // Keep an already-aligned fragment through this layout update, without
+    // redirecting a learner who has scrolled away or changing keyboard focus.
+    if(aligned&&anchor.isConnected&&location.hash===fragment)anchor.scrollIntoView({block:'start',behavior:'instant'});
+  },250);
   document.querySelectorAll('button[data-lang]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{setMode(active,false);refineCards();window.refreshLearnerContent?.();renderModeChrome();const u=new URL(location.href);u.searchParams.set('lang',routeLocale());history.replaceState(null,'',u)},25)));
 })();
 </script>
@@ -3603,11 +3631,11 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 <script defer src="../../assets/guided-challenges.js"></script>
 <!-- suite-guided-challenge-v2:end -->
 <script src="../../assets/locales/convolution-r4.js"></script>
-<script data-quick-assign-locales="1">(function(){var root=window.__AI_PLAYGROUNDS_R4_LOCALES=window.__AI_PLAYGROUNDS_R4_LOCALES||{};var row=root["convolution"];if(!row)return;Object.assign(row.vi.strings,{"Level 1 · 10–15 min": "Cấp độ 1 · 10–15 phút", "🧪 Quick Assign · QA-CNN-01 · 10–15 min": "🧪 Bài tập nhanh · QA-CNN-01 · 10–15 phút", "One convolution cell": "Một ô tích chập", "Choose an image patch and kernel, predict one output-cell multiply-and-sum, then check the feature-map value.": "Chọn một vùng ảnh và kernel, dự đoán phép nhân-và-cộng cho một ô đầu ra rồi kiểm tra giá trị feature map.", "Before revealing it, will this output-cell value be positive, negative, or near zero? Explain using the patch and kernel.": "Trước khi tiết lộ, giá trị ô đầu ra này sẽ dương, âm hay gần 0? Giải thích từ patch và kernel.", "Record the patch, kernel, important products, and output sum at one position.": "Ghi lại patch, kernel, các tích quan trọng và tổng đầu ra cho một vị trí.", "Why is the same kernel applied repeatedly at different positions in the image?": "Vì sao cùng một kernel được áp dụng lặp lại ở các vị trí khác nhau của ảnh?", "How would a kernel detecting edges in another direction change the response to the same patch?": "Một kernel phát hiện cạnh theo hướng khác sẽ thay đổi phản hồi với cùng patch như thế nào?", "State snapshot": "Ảnh chụp trạng thái", "Predict": "Dự đoán", "Observe": "Quan sát", "Explain": "Giải thích", "Transfer": "Vận dụng", "State snapshot appears here.": "Ảnh chụp trạng thái xuất hiện ở đây.", "↻ Refresh state": "↻ Cập nhật trạng thái", "📋 Copy packet": "📋 Sao chép bài làm", "🖨 Print packet": "🖨 In bài làm", "Clear local draft": "Xóa bản nháp cục bộ"});Object.assign(row.es.strings,{"Level 1 · 10–15 min": "Nivel 1 · 10–15 min", "🧪 Quick Assign · QA-CNN-01 · 10–15 min": "🧪 Tarea rápida · QA-CNN-01 · 10–15 min", "One convolution cell": "Una celda de convolución", "Choose an image patch and kernel, predict one output-cell multiply-and-sum, then check the feature-map value.": "Elige un parche y un kernel, predice la multiplicación-y-suma de una celda y comprueba el valor del mapa de características.", "Before revealing it, will this output-cell value be positive, negative, or near zero? Explain using the patch and kernel.": "Antes de revelar, ¿será el valor de esta celda positivo, negativo o cercano a 0? Razona con el parche y el kernel.", "Record the patch, kernel, important products, and output sum at one position.": "Registra el parche, el kernel, los productos importantes y la suma de salida para una posición.", "Why is the same kernel applied repeatedly at different positions in the image?": "¿Por qué se aplica el mismo kernel repetidamente en distintas posiciones de la imagen?", "How would a kernel detecting edges in another direction change the response to the same patch?": "¿Cómo cambiaría la respuesta del mismo parche con un kernel que detectara bordes en otra dirección?", "State snapshot": "Instantánea del estado", "Predict": "Predice", "Observe": "Observa", "Explain": "Explica", "Transfer": "Transfiere", "State snapshot appears here.": "La instantánea del estado aparece aquí.", "↻ Refresh state": "↻ Actualizar estado", "📋 Copy packet": "📋 Copiar respuestas", "🖨 Print packet": "🖨 Imprimir respuestas", "Clear local draft": "Borrar borrador local"});})();</script><script src="../../assets/localization-r4.js"></script>
-<div class="v14-version-provenance" data-v14-version-provenance="true" role="contentinfo">AI Playgrounds · v1.9.6</div>
+<script data-quick-assign-locales="1">(function(){var root=window.__AI_PLAYGROUNDS_R4_LOCALES=window.__AI_PLAYGROUNDS_R4_LOCALES||{};var row=root["convolution"];if(!row)return;Object.assign(row.vi.strings,{"Level 1 · 10–15 min": "Cấp độ 1 · 10–15 phút", "🧪 Quick Assign · QA-CNN-01 · 10–15 min": "🧪 Bài tập nhanh · QA-CNN-01 · 10–15 phút", "One convolution cell": "Một ô tích chập", "Choose an image patch and kernel, predict one output-cell multiply-and-sum, then check the feature-map value.": "Chọn một vùng ảnh và kernel, dự đoán phép nhân-và-cộng cho một ô đầu ra rồi kiểm tra giá trị feature map.", "Before revealing the output, match the patch to the kernel. Will the products add up to a positive number, a negative number, or zero? Why?": "Trước khi xem kết quả, ghép từng giá trị của vùng ảnh với hệ số tương ứng trong bộ lọc. Tổng các tích sẽ dương, âm hay bằng 0? Vì sao?", "Record the patch, kernel, important products, and output sum at one position.": "Ghi lại patch, kernel, các tích quan trọng và tổng đầu ra cho một vị trí.", "Which products contributed most to the sum? What does a large response tell you about this patch? Why is that insufficient to identify an object?": "Những tích nào đóng góp nhiều nhất vào tổng? Đáp ứng lớn cho biết gì về vùng ảnh? Vì sao như vậy chưa đủ để nhận diện vật thể?", "How would a kernel detecting edges in another direction change the response to the same patch?": "Một kernel phát hiện cạnh theo hướng khác sẽ thay đổi phản hồi với cùng patch như thế nào?", "State snapshot": "Ảnh chụp trạng thái", "Predict": "Dự đoán", "Observe": "Quan sát", "Explain": "Giải thích", "Transfer": "Vận dụng", "State snapshot appears here.": "Ảnh chụp trạng thái xuất hiện ở đây.", "↻ Refresh state": "↻ Cập nhật trạng thái", "📋 Copy packet": "📋 Sao chép bài làm", "🖨 Print packet": "🖨 In bài làm", "Clear local draft": "Xóa bản nháp cục bộ"});Object.assign(row.es.strings,{"Level 1 · 10–15 min": "Nivel 1 · 10–15 min", "🧪 Quick Assign · QA-CNN-01 · 10–15 min": "🧪 Tarea rápida · QA-CNN-01 · 10–15 min", "One convolution cell": "Una celda de convolución", "Choose an image patch and kernel, predict one output-cell multiply-and-sum, then check the feature-map value.": "Elige un parche y un kernel, predice la multiplicación-y-suma de una celda y comprueba el valor del mapa de características.", "Before revealing the output, match the patch to the kernel. Will the products add up to a positive number, a negative number, or zero? Why?": "Antes de ver el resultado, empareja los valores de la región con los del núcleo. ¿La suma de los productos será positiva, negativa o cero? ¿Por qué?", "Record the patch, kernel, important products, and output sum at one position.": "Registra el parche, el kernel, los productos importantes y la suma de salida para una posición.", "Which products contributed most to the sum? What does a large response tell you about this patch? Why is that insufficient to identify an object?": "¿Qué productos contribuyeron más a la suma? ¿Qué indica una respuesta grande sobre esta región? ¿Por qué no basta para identificar un objeto?", "How would a kernel detecting edges in another direction change the response to the same patch?": "¿Cómo cambiaría la respuesta del mismo parche con un kernel que detectara bordes en otra dirección?", "State snapshot": "Instantánea del estado", "Predict": "Predice", "Observe": "Observa", "Explain": "Explica", "Transfer": "Transfiere", "State snapshot appears here.": "La instantánea del estado aparece aquí.", "↻ Refresh state": "↻ Actualizar estado", "📋 Copy packet": "📋 Copiar respuestas", "🖨 Print packet": "🖨 Imprimir respuestas", "Clear local draft": "Borrar borrador local"});})();</script><script src="../../assets/localization-r4.js"></script>
+<div class="v14-version-provenance" data-v14-version-provenance="true" role="contentinfo">AI Playgrounds · v1.9.7</div>
 
 <!-- AI Playgrounds aggregate analytics: canonical host only; no cookies; no third-party script; DNT/GPC and opt-out respected. -->
-<script data-ai-playgrounds-analytics="v1.9.6">
+<script data-ai-playgrounds-analytics="v1.9.7">
 (function () {
   'use strict';
   var CANONICAL_HOST = 'lmdixon23.github.io';
@@ -3691,14 +3719,14 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     count: function (name, title) { sendEvent(name, title); }
   };
 
-  document.addEventListener('click', function (event) {
-    var out = event.target.closest('#analytics-opt-out');
-    var inn = event.target.closest('#analytics-opt-in');
-    if (out) { event.preventDefault(); window.aiPlaygroundsAnalytics.optOut(); return; }
-    if (inn) { event.preventDefault(); window.aiPlaygroundsAnalytics.optIn(); return; }
+  document.addEventListener('click', function (e) {
+    var out = e.target.closest('#analytics-opt-out');
+    var inn = e.target.closest('#analytics-opt-in');
+    if (out) { e.preventDefault(); window.aiPlaygroundsAnalytics.optOut(); return; }
+    if (inn) { e.preventDefault(); window.aiPlaygroundsAnalytics.optIn(); return; }
     if (!enabled) return;
 
-    var link = event.target.closest('a[href]');
+    var link = e.target.closest('a[href]');
     if (link) {
       var href = link.getAttribute('href') || '';
       var app = href.match(/playgrounds\/([^/?#]+)\/?/i);
@@ -3708,11 +3736,11 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     }
 
     if (PAGE_KIND === 'applet') {
-      var control = event.target.closest('main button, main [role="button"], .workspace button, .controls button');
-      if (control && !control.closest('header, nav, footer, .toolbar')) {
-        var key = 'ai-playgrounds-engaged-' + PAGE_SLUG;
-        if (storageGet(sessionStorage, key) !== '1') {
-          storageSet(sessionStorage, key, '1');
+      var c = e.target.closest('main button, main [role="button"], .workspace button, .controls button');
+      if(c && (e.isTrusted||c.__apKey) && !c.closest('header, nav, footer, .toolbar')) {
+        var k = 'ai-playgrounds-engaged-' + PAGE_SLUG;
+        if (storageGet(sessionStorage, k) !== '1') {
+          storageSet(sessionStorage, k, '1');
           sendEvent('engaged/' + clean(PAGE_SLUG), 'First substantive applet interaction: ' + clean(PAGE_SLUG));
         }
       }
@@ -3722,6 +3750,54 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   if (!enabled) return;
   sendPage();
 })();
+</script>
+<!--
+Offline recovery is limited to a trusted reload of the same file entry.
+Restoration fills the form only. The next edit merges against storage. An intact removal
+marker rules it out, even if getItem hides the key. A concurrent Clear
+invalidates a pending transfer. Always allow deletion at quota.
+One owner merges pending edits into the latest packet before legacy
+handlers. An intentionally empty capture stays empty.
+-->
+<script type="application/json" id="classroom-draft-messages">
+{
+  "en": {
+    "localClear": "Cleared here. Storage is full. Check any other open tabs for copies.",
+    "recovered": "Recovered on this page only. Edit an answer to save again, or copy or print your work now.",
+    "confirm": "Clear this lab’s saved answers and captured evidence? This cannot be undone.",
+    "failed": "Your draft could not be saved in this browser. Copy or print it before closing this page.",
+    "cleared": "Local answers and captured evidence cleared.",
+    "removeFailed": "The saved draft could not be cleared. Your answers are still here.",
+    "restoreFailed": "The saved draft could not be read. Copy or print your work before reloading; clear the draft only if you want to discard it."
+  },
+  "zh": {
+    "localClear": "已清除此处的内容。存储空间已满，请检查其他打开的标签页中是否有副本。",
+    "recovered": "仅在本页恢复了作答。修改答案即可重新保存，也可以立即复制或打印。",
+    "confirm": "清除此实验已保存的答案和状态记录？此操作无法撤销。",
+    "failed": "无法在此浏览器中保存草稿。关闭页面前请复制或打印。",
+    "cleared": "已清除本地答案和状态记录。",
+    "removeFailed": "无法清除已保存的草稿。你的答案仍保留在这里。",
+    "restoreFailed": "无法读取已保存的草稿。重新加载前请复制或打印你的内容；只有确认要丢弃草稿时才清除它。"
+  },
+  "vi": {
+    "localClear": "Đã xóa ở đây. Bộ nhớ đã đầy. Hãy kiểm tra xem các thẻ khác đang mở có bản sao hay không.",
+    "recovered": "Bài làm chỉ được khôi phục trên trang này. Hãy sửa một câu trả lời để lưu lại, hoặc sao chép hay in bài ngay.",
+    "confirm": "Xóa câu trả lời đã lưu và bằng chứng đã chụp của bài này? Không thể hoàn tác.",
+    "failed": "Không thể lưu bản nháp trong trình duyệt này. Hãy sao chép hoặc in trước khi đóng trang.",
+    "cleared": "Đã xóa câu trả lời cục bộ và bằng chứng đã chụp.",
+    "removeFailed": "Không thể xóa bản nháp đã lưu. Câu trả lời của bạn vẫn còn ở đây.",
+    "restoreFailed": "Không thể đọc bản nháp đã lưu. Hãy sao chép hoặc in bài trước khi tải lại; chỉ xóa bản nháp nếu muốn bỏ nó."
+  },
+  "es": {
+    "localClear": "Se borró aquí. El almacenamiento está lleno. Comprueba si hay copias en otras pestañas abiertas.",
+    "recovered": "Tu trabajo se recuperó solo en esta página. Edita una respuesta para volver a guardarlo, o copia o imprime tu trabajo ahora.",
+    "confirm": "¿Borrar las respuestas guardadas y la evidencia capturada de este laboratorio? No se puede deshacer.",
+    "failed": "No se pudo guardar el borrador en este navegador. Cópialo o imprímelo antes de cerrar esta página.",
+    "cleared": "Se borraron las respuestas locales y la evidencia capturada.",
+    "removeFailed": "No se pudo borrar el borrador guardado. Tus respuestas siguen aquí.",
+    "restoreFailed": "No se pudo leer el borrador guardado. Copia o imprime tu trabajo antes de recargar; bórralo solo si deseas descartarlo."
+  }
+}
 </script>
 <script id="classroom-draft-runtime">
 (() => {
@@ -3735,14 +3811,9 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   const slug = window.APPLET_LEARNER_PROFILE?.slug;
   const key = original ? 'ai-playgrounds-lab-' + slug : 'ai-playgrounds-quick-assign:' + root.dataset.quickAssignId;
   const locale = () => document.documentElement.lang.toLowerCase().split('-')[0];
-  const COPY = {
-    en: {confirm:'Clear this lab’s saved answers and captured evidence? This cannot be undone.', failed:'Your draft could not be saved in this browser. Copy or print it before closing this page.', cleared:'Local answers and captured evidence cleared.', removeFailed:'The saved draft could not be cleared. Your answers are still here.', restoreFailed:'The saved draft could not be read. Copy or print your work before reloading; clear the draft only if you want to discard it.'},
-    zh: {confirm:'清除此实验已保存的答案和状态记录？此操作无法撤销。', failed:'无法在此浏览器中保存草稿。关闭页面前请复制或打印。', cleared:'已清除本地答案和状态记录。', removeFailed:'无法清除已保存的草稿。你的答案仍保留在这里。', restoreFailed:'无法读取已保存的草稿。重新加载前请复制或打印你的内容；只有确认要丢弃草稿时才清除它。'},
-    vi: {confirm:'Xóa câu trả lời đã lưu và bằng chứng đã chụp của bài này? Không thể hoàn tác.', failed:'Không thể lưu bản nháp trong trình duyệt này. Hãy sao chép hoặc in trước khi đóng trang.', cleared:'Đã xóa câu trả lời cục bộ và bằng chứng đã chụp.', removeFailed:'Không thể xóa bản nháp đã lưu. Câu trả lời của bạn vẫn còn ở đây.', restoreFailed:'Không thể đọc bản nháp đã lưu. Hãy sao chép hoặc in bài trước khi tải lại; chỉ xóa bản nháp nếu muốn bỏ nó.'},
-    es: {confirm:'¿Borrar las respuestas guardadas y la evidencia capturada de este laboratorio? No se puede deshacer.', failed:'No se pudo guardar el borrador en este navegador. Cópialo o imprímelo antes de cerrar esta página.', cleared:'Se borraron las respuestas locales y la evidencia capturada.', removeFailed:'No se pudo borrar el borrador guardado. Tus respuestas siguen aquí.', restoreFailed:'No se pudo leer el borrador guardado. Copia o imprime tu trabajo antes de recargar; bórralo solo si deseas descartarlo.'}
-  };
+  const COPY = JSON.parse(document.getElementById('classroom-draft-messages').textContent);
   const copy = () => COPY[locale()] || COPY.en;
-  const message = name => { if (status) { status.textContent = copy()[name]; status.dataset.draftError = ['failed','removeFailed','restoreFailed'].includes(name) ? name : ''; } };
+  const message = name => { if (status) { status.textContent = copy()[name]; status.dataset.draftError = ['failed','removeFailed','restoreFailed','recovered','localClear'].includes(name) ? name : ''; } };
   new MutationObserver(() => { if (status?.dataset.draftError) message(status.dataset.draftError); }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   const captured = () => !!state && !!state.textContent.trim() && (state.hasAttribute('data-r4-no-translate') || state.dataset.qaStateReady === '1');
   function retainCapture(text, lang) {
@@ -3757,17 +3828,85 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   const fieldName = field => field.dataset.labAnswer || field.dataset.qaAnswer;
   const dirty = new Set();
   let captureDirty = false, unreadable = false;
-  function readDraft() {
-    const data = JSON.parse(localStorage.getItem(key) || '{}');
+  let expected = false, stored = false, transfer, recovered;
+  const marker = 'ap-reload:' + key;
+  if (location.protocol === 'file:') {
+    try {
+      const entry = window.navigation?.currentEntry;
+      if (entry?.key) {
+        const handoff = entry.getState();
+        if (handoff?.labDraft === key) navigation.updateCurrentEntry({state: null});
+        expected = sessionStorage.getItem(marker) === entry.key &&
+          performance.getEntriesByType('navigation')[0]?.type === 'reload';
+        sessionStorage.removeItem(marker);
+        if (expected && handoff?.labDraft === key && handoff.entry === entry.key &&
+            handoff.path === location.pathname) transfer = handoff;
+        if (!('onpageswap' in window)) window.addEventListener('pagehide', () => {
+          try {
+            if (expected || stored) sessionStorage.setItem(marker, navigation.currentEntry.key);
+          } catch {}
+        });
+        window.addEventListener('pageswap', event => {
+          try {
+            const current = navigation.currentEntry;
+            if (!event.isTrusted || event.activation?.navigationType !== 'reload' ||
+                event.activation.entry?.key !== current.key) return;
+            if (expected || stored) sessionStorage.setItem(marker, current.key);
+            else sessionStorage.removeItem(marker);
+            if (!stored || dirty.size || captureDirty || unreadable ||
+                current.getState() != null) return;
+            const packet = localStorage.getItem(key);
+            if (!packet) return;
+            localStorage.setItem(marker, '1');
+            navigation.updateCurrentEntry({state: {labDraft:key, packet,
+              entry:current.key, path:location.pathname, time:Date.now()}});
+          } catch {}
+        });
+      }
+    } catch {}
+  }
+  function recover() {
+    const handoff = transfer;
+    transfer = undefined;
+    if (localStorage[marker] === 'clear' && !(key in localStorage)) {
+      expected = false;
+      return true;
+    }
+    if (!handoff || dirty.size || captureDirty || unreadable || !Number.isFinite(handoff.time)) return false;
+    const age = Date.now() - handoff.time;
+    if (!(age >= 0 && age < 15000) || typeof handoff.packet !== 'string' ||
+        marker in localStorage || key in localStorage) return false;
+    recovered = parsePacket(handoff.packet);
+    applyDraft(recovered, true);
+    expected = false;
+    message('recovered');
+    return true;
+  }
+
+  function restoreFailed() { unreadable = true; message('restoreFailed'); }
+  function parsePacket(raw) {
+    const data = JSON.parse(raw || '{}');
     if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid draft');
     for (const field of fields) if (data[fieldName(field)] !== undefined && typeof data[fieldName(field)] !== 'string') throw new Error('Invalid answer');
     if (data.__capture !== undefined && typeof data.__capture?.text !== 'string') throw new Error('Invalid capture');
+    return data;
+  }
+  function readDraft(merging = false) {
+    const raw = localStorage.getItem(key);
+    if (merging && recovered && raw === null && !(marker in localStorage) && !(key in localStorage)) return recovered;
+    if (merging && raw === null && (expected || fields.some(field => !dirty.has(fieldName(field)) && field.value) || (!captureDirty && captured()))) throw new Error('Missing draft while merging');
+    const data = parsePacket(raw);
+    if (raw !== null) expected = false;
+    stored = raw !== null;
     unreadable = false;
     return data;
   }
-  function applyDraft(data) {
-    for (const field of fields) if (!dirty.has(fieldName(field))) field.value = data[fieldName(field)] || '';
-    if (!captureDirty) {
+  function applyDraft(data, fillGaps = false) {
+    for (const field of fields) {
+      const name = fieldName(field);
+      if (!dirty.has(name) && (!fillGaps || !field.value)) field.value = data[name] || '';
+    }
+    if (!captureDirty && (!fillGaps || !captured())) {
       if (data.__capture) retainCapture(data.__capture.text, data.__capture.lang);
       else if (captured()) retainCapture('', locale());
     }
@@ -3776,31 +3915,59 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     if (field) dirty.add(fieldName(field));
     captureDirty ||= refresh;
     try {
-      // Merge only this tab's edits into the latest stored packet. A stale tab
-      // must not replace another tab's different answer or explicit capture.
-      const latest = readDraft();
+      const latest = readDraft(true);
       const data = Object.fromEntries(fields.map(field => {
         const name = fieldName(field);
         return [name, dirty.has(name) ? field.value : latest[name] || ''];
       }));
       if (captureDirty && captured()) data.__capture = {text:state.textContent, lang:state.lang};
       else if (!captureDirty && latest.__capture) data.__capture = latest.__capture;
-      localStorage.setItem(key, JSON.stringify(data));
+      const raw = JSON.stringify(data);
+      try { localStorage.setItem(key, raw); }
+      catch (err) {
+        if (err.name !== 'QuotaExceededError' || location.protocol !== 'file:' ||
+            !(marker in localStorage)) throw err;
+        const mark = localStorage[marker];
+        localStorage.removeItem(marker);
+        try { localStorage.setItem(key, raw); }
+        catch (e) { localStorage.setItem(marker, mark); throw e; }
+      }
+      stored = true;
+      applyDraft(data, !recovered);
+      recovered = undefined;
       dirty.clear(); captureDirty = false;
       if (status?.dataset.draftError || Object.values(COPY).some(value => status?.textContent === value.cleared)) { status.textContent=''; delete status.dataset.draftError; }
-    } catch (_) { message('failed'); }
+    } catch { message('failed'); }
   }
-  try { applyDraft(readDraft()); }
-  catch (_) { unreadable = true; message('restoreFailed'); }
+  const captureSave = new MutationObserver(() => {
+    captureSave.disconnect();
+    save(null, true);
+  });
+  try {
+    const initial = readDraft();
+    applyDraft(initial);
+    if (!expected) transfer = undefined;
+    if (!Object.keys(initial).length) {
+      window.addEventListener('pageshow', () => {
+        try {
+          applyDraft(readDraft(), true);
+          if (expected && !recover()) { restoreFailed(); }
+        }
+        catch { restoreFailed(); }
+      }, {once:true});
+    }
+  } catch { restoreFailed(); }
   window.addEventListener('storage', event => {
-    if (event.key !== key && event.key !== null) return;
+    const cleared = event.key === marker && event.newValue === 'clear';
+    if (!cleared && event.key !== key && event.key !== null) return;
     try {
       if (event.storageArea !== localStorage) return;
-      // Read the latest value, not a possibly superseded queued storage event.
+      if (cleared || event.newValue === null) expected = false;
+      transfer = recovered = undefined;
+      if (status?.dataset.draftError === 'recovered') { status.textContent=''; delete status.dataset.draftError; }
       applyDraft(readDraft());
-    } catch (_) { unreadable = true; message('restoreFailed'); }
+    } catch { restoreFailed(); }
   });
-  // One owner saves the complete packet before legacy answer-only handlers run.
   document.addEventListener('input', event => {
     if (!fields.includes(event.target)) return;
     event.stopImmediatePropagation();
@@ -3811,24 +3978,29 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     if (!button || !root.contains(button)) return;
     const action = button.dataset.labAction || button.dataset.qaAction;
     if (action === 'refresh' || action === 'refresh-state') {
-      // Capture is synchronous in each native packet; persist its finished result.
-      queueMicrotask(() => save(null, true));
+      if (state) captureSave.observe(state,{childList:true});
       return;
     }
     if (action !== 'clear') return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    if (!fields.some(field => field.value) && !captured() && !unreadable) return;
+    if (!fields.some(field => field.value) && !captured() && !unreadable && !transfer) return;
     if (!window.confirm(copy().confirm)) return;
-    try { localStorage.removeItem(key); }
-    catch (_) { message('removeFailed'); return; }
-    dirty.clear(); captureDirty = false; unreadable = false;
-    for (const field of fields) field.value = '';
-    if (state) {
-      // An empty capture is intentional; do not restore or recapture live results.
-      retainCapture('', locale());
+    let retry = false;
+    try {
+      if (location.protocol === 'file:') {
+        try { localStorage.setItem(marker, 'clear'); } catch { retry = true; }
+      }
+      localStorage.removeItem(key);
+      if (retry) try { localStorage.setItem(marker, 'clear'); retry = false; } catch {}
+      transfer = recovered = undefined;
     }
-    message('cleared');
+    catch { message('removeFailed'); return; }
+    captureSave.disconnect();
+    dirty.clear(); captureDirty = false; unreadable = expected = stored = false;
+    for (const field of fields) field.value = '';
+    if (state) retainCapture('', locale());
+    message(retry ? 'localClear' : 'cleared');
     fields[0]?.focus();
   }, true);
 })();

@@ -421,12 +421,13 @@
   }
   .a11y-state-grid {
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-columns: fit-content(45%) minmax(0, 1fr);
     gap: 6px 10px;
     margin: 0;
     font-size: 0.84rem;
   }
   .a11y-state-grid dt {
+    overflow-wrap: anywhere;
     color: var(--muted);
     font-weight: 700;
   }
@@ -497,13 +498,15 @@
 </style>
 <style id="learner-interface-style">
 /* Learner-facing terminology, compact glossary, and consistent action hierarchy. */
-.header-actions{align-items:center}.header-more{position:relative}.header-more>summary{list-style:none;cursor:pointer;user-select:none}.header-more>summary::-webkit-details-marker{display:none}.header-more-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:50;min-width:220px;padding:7px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 16px 35px rgba(15,23,42,.18);display:grid;gap:5px}.header-more-menu button{width:100%;text-align:left;justify-content:flex-start;white-space:normal}.key-terms-panel{padding:14px;background:var(--card);border:1px solid var(--border);border-top:0;border-radius:0 0 10px 10px}.key-terms-intro{margin:0 0 10px;color:var(--muted)}.key-terms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.key-term{padding:10px 11px;border:1px solid var(--border);border-radius:9px;background:color-mix(in srgb,var(--card) 97%,var(--accent))}.key-term dt{font-weight:800;color:var(--fg);margin:0 0 3px}.key-term dd{margin:0;color:var(--muted);font-size:.84rem;line-height:1.45}.essay-primer{margin:0 0 22px;padding:15px 17px;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--card) 96%,var(--accent));border-radius:10px}.essay-primer h2{margin:0 0 6px!important;font-size:1.05rem!important}.essay-primer p{margin:0 0 10px!important}.essay-primer h3{margin:12px 0 7px;font-size:.92rem}.essay-primer-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}.essay-primer-terms>div{padding:8px 9px;border:1px solid var(--border);border-radius:8px;background:var(--card)}.essay-primer-terms dt{font-weight:800}.essay-primer-terms dd{margin:2px 0 0;color:var(--muted);font-size:.82rem;line-height:1.4}.scenario-card .scenario-meta{line-height:1.5}.scenario-card .scenario-meta strong{display:block;margin-bottom:2px}.header-actions>.header-png,.header-actions>.header-theme,.header-actions>.header-reset,.header-more>summary{min-height:38px;display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:8px}
+.header-actions{align-items:center;position:relative}.header-more>summary{list-style:none;cursor:pointer;user-select:none}.header-more>summary::-webkit-details-marker{display:none}.header-more-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:50;min-width:220px;padding:7px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 16px 35px rgba(15,23,42,.18);display:grid;gap:5px}.header-more-menu button{width:100%;text-align:left;justify-content:flex-start;white-space:normal}.key-terms-panel{padding:14px;background:var(--card);border:1px solid var(--border);border-top:0;border-radius:0 0 10px 10px}.key-terms-intro{margin:0 0 10px;color:var(--muted)}.key-terms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.key-term{padding:10px 11px;border:1px solid var(--border);border-radius:9px;background:color-mix(in srgb,var(--card) 97%,var(--accent))}.key-term dt{font-weight:800;color:var(--fg);margin:0 0 3px}.key-term dd{margin:0;color:var(--muted);font-size:.84rem;line-height:1.45}.essay-primer{margin:0 0 22px;padding:15px 17px;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--card) 96%,var(--accent));border-radius:10px}.essay-primer h2{margin:0 0 6px!important;font-size:1.05rem!important}.essay-primer p{margin:0 0 10px!important}.essay-primer h3{margin:12px 0 7px;font-size:.92rem}.essay-primer-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}.essay-primer-terms>div{padding:8px 9px;border:1px solid var(--border);border-radius:8px;background:var(--card)}.essay-primer-terms dt{font-weight:800}.essay-primer-terms dd{margin:2px 0 0;color:var(--muted);font-size:.82rem;line-height:1.4}.scenario-card .scenario-meta{line-height:1.5}.scenario-card .scenario-meta strong{display:block;margin-bottom:2px}.header-actions>.header-png,.header-actions>.header-theme,.header-actions>.header-reset,.header-more>summary{min-height:38px;display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:8px}
 @media(max-width:720px){.essay-primer-terms{grid-template-columns:1fr}.header-actions{width:100%;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}.header-actions>button,.header-actions>.header-more,.header-more>summary{width:100%;justify-content:center}.header-more-menu{right:auto;left:0;max-width:min(290px,90vw)}.key-terms-grid{grid-template-columns:1fr}}
 /* Accessible text keeps the lab hue without changing filled controls or plots. */
 body.dark-mode{--accent-text:color-mix(in srgb,var(--fg) 80%,var(--accent))}
-body.dark-mode :is(.page-header .back,.scenario-card h3,.classroom-lab .lab-field label,.essay h2,.essay h3,.essay h4,.visual-card h4,.visual-live strong,.signature-challenge-panel strong,footer a){color:var(--accent-text)}
+body.dark-mode :is(.page-header .back,.scenario-card h3,.classroom-lab .lab-field label,.essay h2,.essay h3,.essay h4,.visual-card h4,.visual-live strong,.signature-challenge-panel strong,footer a,.for-teachers-expander>summary,.accessibility-card h3){color:var(--accent-text)}
 body.dark-mode footer a{color:var(--accent-text)!important}
-.essay h2,.key-terms-intro,.worksheet{overflow-wrap:anywhere}
+body.dark-mode .essay .aha code{background:transparent}
+.signature-challenge-panel>strong{overflow-wrap:anywhere}
+.essay h2,.key-terms-intro,.worksheet,.for-teachers{overflow-wrap:anywhere}
 #tourName{min-width:0;overflow-wrap:anywhere}
 div:has(>#tourName),div:has(>#tourNext){flex-wrap:wrap}
 .slider-block,.mode-tabs,#modeGroup,#initGroup{flex-wrap:wrap;max-width:100%}
@@ -513,7 +516,10 @@ select{min-width:0;max-width:100%}
 h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-child{min-width:0;overflow-wrap:anywhere}
 .stats-strip,div:has(>#ngViewW){flex-wrap:wrap;max-width:100%}
 @media(max-width:360px){.visual-live{box-sizing:border-box;min-width:0;white-space:normal;flex-wrap:wrap}.visual-live>span{min-width:0;overflow-wrap:anywhere}}
+body.dark-mode .learning-mode-tab[aria-selected="true"],body[data-ap-modern-parity]:not(.ap-standard-dark) .learning-mode-tab[aria-selected="false"]{color:var(--fg)}
+.learning-mode-tabs .learning-mode-tab[aria-selected="true"]{text-decoration:underline;text-underline-offset:.2em}
 </style>
+
 <style id="learning-modes-style">
 /* Product information architecture and restrained visual hierarchy. */
 .learning-deck{display:contents!important}.learning-mode-shell{margin-top:16px;border-top:1px solid var(--border);padding-top:15px}.learning-mode-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}.learning-mode-head h2{margin:0;font-size:1rem;color:var(--fg)}.learning-mode-head p{margin:2px 0 0;color:var(--muted);font-size:.82rem}.learning-mode-tools{display:flex;gap:8px;flex-wrap:wrap}.learning-mode-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:5px;background:var(--soft);border:1px solid var(--border);border-radius:14px}.learning-mode-tab{min-height:42px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:750;padding:8px 10px}.learning-mode-tab[aria-selected="true"]{background:var(--card);color:var(--accent);box-shadow:0 3px 12px rgba(15,23,42,.08)}.learning-mode-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;align-items:start}.learning-mode-panel[hidden]{display:none}.learning-mode-panel>details{margin:0!important;min-width:0}.learning-mode-panel>details.mode-wide{grid-column:1/-1}.learning-mode-panel>details>summary{background:var(--card)!important;border:1px solid var(--border)!important;border-left:4px solid color-mix(in srgb,var(--accent) 62%,var(--border))!important;border-radius:10px!important;color:var(--fg)!important;font-weight:750!important;padding:10px 12px!important}.learning-mode-panel>details[open]>summary{border-color:color-mix(in srgb,var(--accent) 55%,var(--border))!important}.learning-mode-panel .scenario-gallery-panel,.learning-mode-panel .accessibility-panel,.learning-mode-panel .classroom-lab .lab-panel{background:var(--card)!important}.scenario-card,.accessibility-card{background:color-mix(in srgb,var(--card) 97%,var(--accent))!important;box-shadow:none!important}.scenario-card.applied{background:linear-gradient(145deg,color-mix(in srgb,var(--card) 78%,var(--accent)),color-mix(in srgb,var(--card) 88%,var(--accent-2,#6366f1)))!important;border-color:var(--accent)!important;box-shadow:0 12px 28px rgba(15,23,42,.10)!important}.signature-challenge>div,.signature-challenge .signature-challenge-panel{background:linear-gradient(145deg,color-mix(in srgb,var(--card) 80%,var(--accent)),color-mix(in srgb,var(--card) 90%,var(--accent-2,#6366f1)))!important;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border))!important}.visual-card{background:linear-gradient(180deg,color-mix(in srgb,var(--card) 92%,var(--accent)),var(--card))!important}.featured-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.scenario-card button,.featured-actions button{border:0!important;border-radius:8px!important;background:var(--accent)!important;color:#fff!important;font-weight:750!important;padding:8px 11px!important}.scenario-card button:hover,.featured-actions button:hover{filter:brightness(1.05)}.copy-experiment{font-size:.82rem}.experiment-status{color:var(--muted);font-size:.78rem;min-height:1.2em;margin-top:6px}.mode-intro{grid-column:1/-1;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;color:var(--muted);font-size:.86rem}.mode-intro strong{color:var(--fg)}
@@ -523,7 +529,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 @media(max-width:820px){.learning-mode-head{align-items:flex-start;flex-direction:column}.learning-mode-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.learning-mode-panel{grid-template-columns:1fr}.learning-mode-panel>details{grid-column:1!important}.copy-experiment{width:100%}}
 </style>
 <link href="../../assets/localization-r4.css" rel="stylesheet"/>
-<meta name="ai-playgrounds-version" content="1.9.6">
+<meta name="ai-playgrounds-version" content="1.9.7">
 
 <style id="v14-version-provenance-style">
 .v14-version-provenance{max-width:1180px;margin:22px auto 10px;padding:12px 18px;border-top:1px solid var(--border,#dbe4ee);color:var(--muted,#64748b);font:12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center}
@@ -531,7 +537,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 </style>
 
 </head>
-<body>
+<body id="top">
 <a class="skip-link" href="#main">Skip to applet controls</a>
 <header class="page-header">
 <div class="header-utility">
@@ -625,23 +631,25 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 </div><!-- /.bento-side -->
 <div class="bento-main"><!-- bento-main -->
 <div class="bento-cell">
-<div style="position:relative;">
-<canvas aria-label="K-nearest-neighbors classifier visualization. Click to add training points." height="480" id="cv" role="img" style="width: 100%; max-width: 640px; height: auto; aspect-ratio: 640 / 480;" width="640"></canvas>
+<div style="position:relative; max-width:640px; margin-inline:auto;">
+<canvas aria-describedby="queryKeys" aria-label="K-nearest-neighbors classifier visualization. Click to add training points." height="480" id="cv" role="img" style="width: 100%; max-width: 640px; height: auto; aspect-ratio: 640 / 480;" width="640"></canvas>
 <!-- D3/SVG hybrid: a11y overlay; canvas keeps the boundary heatmap. -->
 <svg id="cvOverlay" preserveaspectratio="none" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;" viewbox="0 0 640 480"></svg>
 </div>
+<div data-r4-no-translate="" hidden="" id="queryKeys"></div>
 <div class="legend-strip">
 <span id="classLegend"><span><span class="sw" style="background:var(--classA)"></span><span data-i18n="legend-a">Class A</span></span> <span><span class="sw" style="background:var(--classB)"></span><span data-i18n="legend-b">Class B</span></span></span>
 <span hidden="" id="regressionLegend"><span class="target-swatch"></span> <span data-i18n="legend-target">Low → high continuous target</span></span>
 <span data-i18n="legend-hint" id="legendHint" style="color:var(--muted)">Hover anywhere to see how k neighbors vote.</span>
+<strong data-r4-no-translate="" hidden="" id="hoverPrediction" style="overflow-wrap:anywhere"></strong>
 </div>
 <div aria-live="polite" class="regression-inspector" hidden="" id="regressionInspector">
-<strong data-i18n="reg-inspector-title">Regression neighbor calculation</strong>
+<strong id="neighborCalculation" data-i18n="reg-inspector-title">Regression neighbor calculation</strong>
 <p data-i18n="reg-explainer" style="margin:5px 0;">Classification combines categorical labels by voting. Regression combines continuous targets: uniform mode takes their arithmetic mean, while distance weighting takes a weighted mean.</p>
 <p style="margin:5px 0;color:var(--muted);"><strong data-i18n="reg-misread-label">Misread to avoid:</strong> <span data-i18n="reg-misread">The colored surface is a field of local averages, not a fitted straight line or evidence that nearby targets cause the query value.</span></p>
 <p data-i18n="reg-fidelity" style="margin:5px 0;color:var(--muted);">Fidelity boundary: this two-feature teaching view scans stored points directly. Production regression still needs validation, scaling, missing-value handling, and an appropriate neighbor index.</p>
 <div data-i18n="reg-inspector-empty" id="regressionEquation">Hover over the canvas to inspect the selected targets and their mean.</div>
-<div id="regressionNeighborTable"></div>
+<div id="regressionNeighborTable" style="overflow-x:auto;" role="region" tabindex="-1" aria-labelledby="neighborCalculation"></div>
 </div>
 </div><!-- /.bento-cell canvas -->
 <details class="guided-challenge" id="knnGuided">
@@ -663,7 +671,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 <button data-i18n="guided-lock" disabled="" id="guidedLock" type="button">Lock prediction</button>
 <button class="primary" data-i18n="guided-reveal" disabled="" id="guidedReveal" type="button">Reveal actual neighbors</button>
 </div>
-<div aria-live="polite" class="guided-result" hidden="" id="guidedResult"></div>
+<div aria-live="polite" class="guided-result" data-r4-no-translate="" hidden="" id="guidedResult"></div>
 </div>
 </details>
 <div class="bento-cell">
@@ -682,12 +690,12 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 <input id="cvFolds" max="10" min="2" style="width:140px;" type="range" value="5"/>
 <span id="cvFoldsV" style="font-family:ui-monospace,monospace; color:var(--accent); font-weight:700;">5</span>
 <label data-i18n="cv-kmax-label" for="cvKmax" style="margin-left:10px;">k_max:</label>
-<input id="cvKmax" max="30" min="5" style="width:120px;" type="range" value="20"/>
+<input id="cvKmax" max="25" min="5" style="width:120px;" type="range" value="20"/>
 <span id="cvKmaxV" style="font-family:ui-monospace,monospace; color:var(--accent); font-weight:700;">20</span>
 <button class="step-btn" data-i18n="cv-run" id="cvRunBtn">▶ Run CV</button>
 </div>
 <canvas height="200" id="cvCv" style="border:1px solid var(--border); width:100%; height:auto; background:white; image-rendering:auto;" width="560"></canvas>
-<div id="cvStats" style="font-family:ui-monospace,monospace; font-size:0.82rem; color:var(--muted); margin-top:6px; min-height:1.4em;">
+<div id="cvStats" role="status" style="font-family:ui-monospace,monospace; font-size:0.82rem; color:var(--muted); margin-top:6px; min-height:1.4em;">
 <span data-i18n="cv-empty" style="font-style:italic;">(click "Run CV": needs at least 10 training points)</span>
 </div>
 </div>
@@ -802,24 +810,24 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 </summary>
 <div style="margin-top:8px; padding:12px 14px; background:var(--card); border:1px solid var(--border); border-radius:6px; font-size:0.88rem; line-height:1.5;">
 <div class="ws-q" id="ws1">
-<p style="margin:0 0 4px;"><strong>Q1.</strong> <span data-i18n="ws1q">Load <em>two blobs</em>, k=1. Add a test point right in the middle, between the blobs. Which class does k=1 assign?</span></p>
+<p style="margin:0 0 4px;"><strong>Q1.</strong> <span data-i18n="ws1q">In classification mode with k = 1, the query has one closest point. Which class wins?</span></p>
 <div class="ws-opts" style="display:flex; flex-direction:column; gap:4px; margin:4px 0;">
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="0"/> <span data-i18n="ws1o0">Always blue: ties are always broken toward the first class.</span></label>
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="1"/> <span data-i18n="ws1o1">Whichever class most nearby points are: k=1 averages the neighborhood.</span></label>
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="2"/> <span data-i18n="ws1o2">Whichever class the single nearest training point is: k=1 just copies that one label.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="0"/> <span data-i18n="ws1o0">Blue always wins.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="1"/> <span data-i18n="ws1o1">The majority class in the full training set.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="2"/> <span data-i18n="ws1o2">The label of that nearest point.</span></label>
 </div>
 <button class="step-btn" data-i18n="ws-check" id="ws1btn">Check</button>
-<span id="ws1fb" style="margin-left:6px; font-family:ui-monospace,monospace; font-size:0.85rem;"></span>
+<span id="ws1fb" role="status" aria-atomic="true" style="display:block; color:var(--fg); line-height:1.5; overflow-wrap:anywhere;"></span>
 </div>
 <div class="ws-q" id="ws2" style="margin-top:10px;">
-<p style="margin:0 0 4px;"><strong>Q2.</strong> <span data-i18n="ws2q">Same dataset, switch to k=25. Compared to k=1, the decision boundary becomes:</span></p>
+<p style="margin:0 0 4px;"><strong>Q2.</strong> <span data-i18n="ws2q">Keep the query fixed and use uniform voting. Among the 25 nearest neighbors, 13 are blue and 12 are red. What does k = 25 predict?</span></p>
 <div class="ws-opts" style="display:flex; flex-direction:column; gap:4px; margin:4px 0;">
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="0"/> <span data-i18n="ws2o0">Smoother: averaging 25 neighbors washes out individual noise.</span></label>
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="1"/> <span data-i18n="ws2o1">Wigglier: more neighbors create a more complex boundary.</span></label>
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="2"/> <span data-i18n="ws2o2">Unchanged: k does not affect the shape of the boundary.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="0"/> <span data-i18n="ws2o0">Blue, by one vote.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="1"/> <span data-i18n="ws2o1">Red, because a smaller class gets extra votes.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="2"/> <span data-i18n="ws2o2">It depends on the color of the closest point alone.</span></label>
 </div>
 <button class="step-btn" data-i18n="ws-check" id="ws2btn">Check</button>
-<span id="ws2fb" style="margin-left:6px; font-family:ui-monospace,monospace; font-size:0.85rem;"></span>
+<span id="ws2fb" role="status" aria-atomic="true" style="display:block; color:var(--fg); line-height:1.5; overflow-wrap:anywhere;"></span>
 </div>
 <div class="ws-q" id="ws3" style="margin-top:10px;">
 <p style="margin:0 0 4px;"><strong>Q3.</strong> <span data-i18n="ws3q">Switch the closeness rule to Manhattan. Which statement is mathematically accurate?</span></p>
@@ -829,7 +837,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 <label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws3" type="radio" value="2"/> <span data-i18n="ws3o2">The class boundary must be an axis-aligned square because Chebyshev neighborhoods are square.</span></label>
 </div>
 <button class="step-btn" data-i18n="ws-check" id="ws3btn">Check</button>
-<span id="ws3fb" style="margin-left:6px; font-family:ui-monospace,monospace; font-size:0.85rem;"></span>
+<span id="ws3fb" role="status" aria-atomic="true" style="display:block; color:var(--fg); line-height:1.5; overflow-wrap:anywhere;"></span>
 </div>
 </div>
 </details>
@@ -839,11 +847,11 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 <span data-lab-en="🧪 Quick Assign · QA-KNN-01 · 10–15 min" data-lab-zh="🧪 快速任务 · QA-KNN-01 · 10–15 分钟">🧪 Quick Assign · QA-KNN-01 · 10–15 min</span>
 </summary>
 <div class="lab-panel"><div class="quick-assign-meta" style="margin:0 0 10px;padding:9px 11px;border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;"><strong data-r4-no-translate="1">QA-KNN-01</strong> · <span data-lab-en="Level 1 · 10–15 min" data-lab-zh="级别 1 · 10–15 分钟">Level 1 · 10–15 min</span><br><span data-lab-en="Which neighbors vote—or get averaged?" data-lab-zh="哪些邻居参与投票或取平均？">Which neighbors vote—or get averaged?</span></div>
-<p class="lab-intro" data-lab-en="Compare classification voting with regression averaging while keeping the same k, metric, weighting, and selected neighbors." data-lab-zh="在保持相同 k、距离度量、加权方式和所选邻居的情况下，比较分类投票与回归平均。">Compare classification voting with regression averaging while keeping the same k, metric, weighting, and selected neighbors.</p>
+<p class="lab-intro" data-lab-en="First change k. Then keep k, the query, metric, and weighting fixed. Switch between classification and regression. How does each use the same neighbors?" data-lab-zh="先改变 k。然后固定 k、查询点、距离度量和加权方式，在分类与回归之间切换。两种任务如何使用同一组邻居？">First change k. Then keep k, the query, metric, and weighting fixed. Switch between classification and regression. How does each use the same neighbors?</p>
 <div class="lab-grid">
 <div class="lab-field">
 <label for="lab-predict"><span data-lab-en="Predict" data-lab-zh="预测">Predict</span></label>
-<textarea data-lab-answer="predict" data-lab-en="Before changing k, predict how the categorical vote or continuous average will change. Why?" data-lab-zh="改变 k 之前，预测类别投票或连续平均值会如何变化。为什么？" id="lab-predict" placeholder="Before changing k, predict how the categorical vote or continuous average will change. Why?"></textarea>
+<textarea data-lab-answer="predict" data-lab-en="Keep the query point fixed. If you increase k, which neighbors will join the group? How might they change the predicted class or number?" data-lab-zh="固定查询点。增大 k 时，哪些邻居会加入？它们可能怎样改变预测的类别或数值？" id="lab-predict" placeholder="Keep the query point fixed. If you increase k, which neighbors will join the group? How might they change the predicted class or number?"></textarea>
 </div>
 <div class="lab-field">
 <label for="lab-observe"><span data-lab-en="Observe" data-lab-zh="观察">Observe</span></label>
@@ -851,7 +859,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 </div>
 <div class="lab-field">
 <label for="lab-explain"><span data-lab-en="Explain" data-lab-zh="解释">Explain</span></label>
-<textarea data-lab-answer="explain" data-lab-en="Why does classification vote over labels while regression averages continuous targets, even though both select neighbors the same way?" data-lab-zh="为什么分类对标签投票，而回归对连续目标值取平均，即使两者选择邻居的方式相同？" id="lab-explain" placeholder="Why does classification vote over labels while regression averages continuous targets, even though both select neighbors the same way?"></textarea>
+<textarea data-lab-answer="explain" data-lab-en="Use the same neighbors. How would you combine their labels for classification and their numbers for regression? Show one vote count or average." data-lab-zh="使用相同的邻居。分类时怎样汇总标签，回归时怎样汇总数值？展示一次计票或平均值计算。" id="lab-explain" placeholder="Use the same neighbors. How would you combine their labels for classification and their numbers for regression? Show one vote count or average."></textarea>
 </div>
 <div class="lab-field">
 <label for="lab-transfer"><span data-lab-en="Transfer" data-lab-zh="迁移">Transfer</span></label>
@@ -1038,14 +1046,14 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       'ws-pick': 'Pick an answer first.',
       'tour-step': 'Step',
       // worksheet question prompts (data-i18n spans) ---
-      'ws1q': 'Load two blobs, k=1. Add a test point right in the middle, between the blobs. Which class does k=1 assign?',
-      'ws1o0': 'Always blue: ties are always broken toward the first class.',
-      'ws1o1': 'Whichever class most nearby points are: k=1 averages the neighborhood.',
-      'ws1o2': 'Whichever class the single nearest training point is: k=1 just copies that one label.',
-      'ws2q': 'Same dataset, switch to k=25. Compared to k=1, the decision boundary becomes:',
-      'ws2o0': 'Smoother: averaging 25 neighbors washes out individual noise.',
-      'ws2o1': 'Wigglier: more neighbors create a more complex boundary.',
-      'ws2o2': 'Unchanged: k does not affect the shape of the boundary.',
+      'ws1q': "In classification mode with k = 1, the query has one closest point. Which class wins?",
+      'ws1o0': "Blue always wins.",
+      'ws1o1': "The majority class in the full training set.",
+      'ws1o2': "The label of that nearest point.",
+      'ws2q': "Keep the query fixed and use uniform voting. Among the 25 nearest neighbors, 13 are blue and 12 are red. What does k = 25 predict?",
+      'ws2o0': "Blue, by one vote.",
+      'ws2o1': "Red, because a smaller class gets extra votes.",
+      'ws2o2': "It depends on the color of the closest point alone.",
       'ws3q': 'Switch the closeness rule to Manhattan. Which statement is mathematically accurate?',
       'ws3o0': 'Manhattan equal-distance contours are circles, and the class boundary must therefore be circular.',
       'ws3o1': "Manhattan equal-distance contours are diamonds with diagonal sides; the KNN class boundary may change, but it is not generally the same shape as one contour.",
@@ -1062,12 +1070,12 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       'tour4name': 'Uniform votes vs distance weighting',
       'tour4desc': 'Noisy overlap, k=9. Compare uniform voting with distance weighting. Nearby evidence should count more, so isolated distant neighbors have less influence.',
       // worksheet answer-feedback (ws{n}ok / ws{n}no) ---
-      'ws1ok': "Correct concept. k=1 picks the single closest training point: whichever class it is wins, even if all the other neighbors disagree. That's the high-variance failure mode.",
-      'ws1no': "Hint: k=1 just copies the label of the single nearest training point: it doesn't average over the neighborhood.",
-      'ws2ok': 'Right for this dataset comparison. Moving from k=1 to k=25 averages more votes and produces a smoother boundary here. Larger k often reduces variance, but boundary shape is data-dependent and excessive k can increase bias.',
-      'ws2no': "Try 'smoother' for this dataset. Moving from k=1 to k=25 averages more neighboring labels and smooths much of the local variation here; that is not a universal monotonic boundary rule for every dataset.",
-      'ws3ok': "Correct. Manhattan equal-distance contours are diamonds whose sides are diagonal to the coordinate axes. Those contours change neighbor rankings, but the resulting KNN class boundary is not generally identical to one diamond.",
-      'ws3no': "Hint: Manhattan = |Δx| + |Δy|. Its unit ball is a diamond, but do not confuse a metric ball with the classifier's full decision boundary.",
+      'ws1ok': "With one neighbor, one label decides the prediction. A single mislabeled point can change the result nearby.",
+      'ws1no': "Sort the points by distance. How many labels count when k = 1?",
+      'ws2ok': "Each neighbor has one vote. Blue wins 13 to 12. With distance weighting, the distances could change the winner.",
+      'ws2no': "Are you counting votes or weighting them by distance? Check the voting rule before you use the nearest point.",
+      'ws3ok': "At distance 2, the outline is a diamond. Compare that metric ball with the classifier's full decision boundary. The boundary depends on which neighbors vote and on their labels.",
+      'ws3no': "Plot points whose horizontal and vertical distances add to 2. What shape do they trace?",
       // tooltip translations for the main controls.
       'class-a-title': 'Future clicks on the canvas add Class A points (blue circles).',
       'class-b-title': 'Future clicks on the canvas add Class B points (orange triangles).',
@@ -1142,14 +1150,14 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       'ws-pick': '请先选择一个答案。',
       'tour-step': '步骤',
       // 练习题题干(data-i18n span)---
-      'ws1q': '加载"两团数据",k=1。在两团之间正中央添加一个测试点。k=1 会把它判为哪一类?',
-      'ws1o0': '总是蓝色--平局时总是偏向第一类。',
-      'ws1o1': '哪类邻近点最多就判哪类--k=1 会对邻域取平均。',
-      'ws1o2': '唯一最近训练点是哪一类就判哪一类--k=1 只是照搬那一个标签。',
-      'ws2q': '同一数据集,切换到 k=25。与 k=1 相比,决策边界会变得:',
-      'ws2o0': '更平滑--对 25 个邻居取平均会抹平个别噪声。',
-      'ws2o1': '更曲折--邻居越多,边界越复杂。',
-      'ws2o2': '不变--k 不影响边界的形状。',
+      'ws1q': "在分类模式下，k = 1，且离查询点最近的点只有一个。哪个类别胜出？",
+      'ws1o0': "蓝色总会胜出。",
+      'ws1o1': "整个训练集中占多数的类别。",
+      'ws1o2': "最近点的标签。",
+      'ws2q': "固定查询点并使用等权投票。最近的 25 个邻居中，13 个是蓝色，12 个是红色。k = 25 时预测什么？",
+      'ws2o0': "蓝色，多一票。",
+      'ws2o1': "红色，因为少数类会获得额外票数。",
+      'ws2o2': "只取决于最近点的颜色。",
       'ws3q': '把接近规则切换为曼哈顿。下面哪一项在数学上正确？',
       'ws3o0': '曼哈顿等距轮廓是圆形，所以分类边界必然是圆形。',
       'ws3o1': '曼哈顿等距轮廓是边与坐标轴成斜角的菱形；KNN 分类边界可能改变，但通常不等同于某一个菱形轮廓。',
@@ -1164,12 +1172,12 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       'tour3name': '什么时候特征缩放会影响“最近”?',
       'tour3desc': '螺旋数据集。把 X 轴尺度滑块拉到 3×--观察边界倾斜。KNN 对哪个特征数值更大很敏感。当原始单位会扭曲预期的“接近”含义时，基于距离的机器学习流程通常会标准化或以其他方式缩放特征。',
       // 练习题答案反馈(ws{n}ok / ws{n}no)---
-      'ws1ok': '概念正确。k=1 选取唯一最近的训练点--无论它是哪一类都获胜,即使其他所有邻居都不同意。这正是高方差的失败模式。',
-      'ws1no': '提示:k=1 只是照搬唯一最近训练点的标签--它不会对邻域取平均。',
-      'ws2ok': '对这个数据集的比较而言是这样。从 k=1 到 k=25 会汇总更多票,这里的边界因此更平滑。较大的 k 往往降低方差,但边界形状仍取决于数据,k 过大还可能增加偏差。',
-      'ws2no': '在这个数据集上试试"smoother"。从 k=1 到 k=25 会汇总更多邻居标签,这里的大部分局部抖动因此被平滑;这不是对所有数据都成立的单调边界规律。',
-      'ws3ok': '正确。曼哈顿等距轮廓是菱形，其边相对坐标轴呈斜向。它会改变邻居排序，但完整的 KNN 分类边界通常不等同于某一个菱形。',
-      'ws3no': '提示：曼哈顿 = |Δx| + |Δy|。它的单位球是菱形，但距离球与分类器的完整决策边界不是同一个对象。',
+      'ws1ok': "只有一个邻居时，它的标签就决定预测。一个标错的点也可能改变附近的预测结果。",
+      'ws1no': "按距离给点排序。k = 1 时，有几个标签参与投票？",
+      'ws2ok': "每个邻居一票。蓝色以 13 比 12 胜出。若按距离加权，距离可能改变结果。",
+      'ws2no': "是按票数统计还是按距离加权？先检查投票规则，再考虑最近的点。",
+      'ws3ok': "距离为 2 的等距线是菱形。把这个距离球与分类器的完整决策边界比较一下。边界还取决于哪些邻居参与投票及其标签。",
+      'ws3no': "标出水平距离与垂直距离之和为 2 的点。它们组成什么形状？",
       // 主要控件的提示翻译。
       'class-a-title': '后续点击画布将添加 A 类点(蓝色圆圈)。',
       'class-b-title': '后续点击画布将添加 B 类点(橙色三角形)。',
@@ -1248,12 +1256,6 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   let initialLang = 'en';
   try { initialLang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('ai-playgrounds-lang') || localStorage.getItem('lang') || 'en'; } catch (_) {}
   setLang(initialLang);
-  // worksheet/feedback i18n helper: returns the localized string for `key`,
-  // falling back to the supplied English `en` when the key is missing in a language.
-  function wsMsg(key, en) {
-    const lang = document.documentElement.lang || 'en';
-    return (STRINGS[lang] && STRINGS[lang][key]) || en;
-  }
 
   function setTheme(t) {
     document.body.classList.toggle('dark-mode', t === 'dark');
@@ -1293,12 +1295,30 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       });
       const saved = (() => { try { return localStorage.getItem('teacher-notes-open'); } catch (_) { return null; } })();
       const shouldOpen = tp === '1' || saved === '1';
-      document.querySelectorAll('details.for-teachers-expander').forEach(d => {
-        d.open = shouldOpen;
-        d.addEventListener('toggle', () => {
-          try { localStorage.setItem('teacher-notes-open', d.open ? '1' : '0'); } catch (_) {}
-        });
+      const teacherNotes = [...document.querySelectorAll('details.for-teachers-expander')];
+      const teacherLabels = new WeakMap();
+      const labelTeacher = d => {
+        const zh = d.closest('[data-essay-lang="zh"]');
+        const text = zh
+          ? (d.open ? '▾ 收起教师说明（讨论提示与课程联系）' : '▸ 展开教师说明（讨论提示与课程联系）')
+          : (d.open ? '▾ Hide teacher notes (discussion prompts + curriculum)' : '▸ Show teacher notes (discussion prompts + curriculum)');
+        const summary = d.querySelector('summary');
+        if (teacherLabels.get(summary) !== text) {
+          summary.textContent = text;
+          teacherLabels.set(summary, text);
+        }
+      };
+      teacherNotes.forEach(d => { d.open = shouldOpen; labelTeacher(d); });
+      const saveTeacher = open => {
+        try { localStorage.setItem('teacher-notes-open', open ? '1' : '0'); } catch (_) {}
+      };
+      const syncTeacher = new MutationObserver(records => {
+        const open = records[records.length - 1].target.open;
+        teacherNotes.forEach(d => { if (d.open !== open) d.open = open; labelTeacher(d); });
+        saveTeacher(open);
       });
+      teacherNotes.forEach(d => syncTeacher.observe(d, {attributes:true, attributeFilter:['open']}));
+      if (shouldOpen) saveTeacher(true);
     }
   } catch (_) {}
   document.getElementById('exportPng').addEventListener('click', () => {
@@ -1331,11 +1351,25 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   let points = [];
   let addClass = 'A';
   let hover = null;
+  let keyboardQuery = false;
+  const tableKeys = {
+    en: 'Press Enter after moving to inspect the table. Escape returns to the plot.',
+    zh: '移动查询点后按 Enter 查看表格。按 Esc 返回图中。',
+    vi: 'Sau khi di chuyển điểm, nhấn Enter để xem bảng. Nhấn Esc để quay lại biểu đồ.',
+    es: 'Tras mover el punto, pulsa Intro para consultar la tabla. Pulsa Esc para volver al gráfico.',
+  };
+  const queryKeys = {
+    en: 'Use the arrow keys to move the query. Home returns to the center. Escape clears the query.',
+    zh: '按方向键移动查询点。按 Home 回到中心。按 Esc 清除查询点。',
+    vi: 'Dùng các phím mũi tên để di chuyển điểm truy vấn. Nhấn Home để về tâm hoặc Esc để xóa điểm truy vấn.',
+    es: 'Usa las flechas para mover el punto de consulta. Pulsa Inicio para centrarlo o Esc para quitarlo.',
+  };
+  let cvResult = null;
   const modeCopy = {
-    en: {weightClass:'Voting rule:', weightReg:'Averaging rule:', hintClass:'Hover anywhere to see how k neighbors vote.', hintReg:'Hover anywhere to inspect the k selected targets and their average.', prediction:'Predicted value', distance:'distance', targetHeader:'target y', weightHeader:'weight', taskTitle:'Switch between categorical voting and continuous-target averaging without reloading the applet.', targetAria:'Continuous target for a newly added point', pointDescription:(i,target,x,y)=>`Training point ${i}: target ${target} at coordinates ${x}, ${y}.`, tldrClass:'KNN first defines which training points count as nearest under the selected distance rule and feature scaling. Then k selects the voters, and the voting rule determines how strongly they count.', tldrReg:'KNN regression selects the k nearest examples, then predicts a continuous value by averaging their targets. Distance weighting gives closer targets more influence.'},
-    zh: {weightClass:'投票规则：', weightReg:'平均规则：', hintClass:'悬停画布查看 k 个邻居如何投票。', hintReg:'悬停画布查看选中的 k 个目标值及其平均值。', prediction:'预测值', distance:'距离', targetHeader:'目标 y', weightHeader:'权重', taskTitle:'无需重新加载即可在类别投票与连续目标平均之间切换。', targetAria:'新添加点的连续目标值', pointDescription:(i,target,x,y)=>`训练点 ${i}：目标值 ${target}，坐标 ${x}, ${y}。`, tldrClass:'K-近邻先依据所选距离规则和特征缩放定义哪些训练点算最近，再由 k 选出投票者，并由投票规则决定它们各自的影响。', tldrReg:'KNN 回归选择 k 个最近样本，再通过平均其连续目标值进行预测。距离加权让更近目标值的影响更大。'},
-    vi: {weightClass:'Quy tắc bỏ phiếu:', weightReg:'Quy tắc lấy trung bình:', hintClass:'Di chuột để xem k láng giềng bỏ phiếu.', hintReg:'Di chuột để xem k giá trị mục tiêu đã chọn và giá trị trung bình.', prediction:'Giá trị dự đoán', distance:'khoảng cách', targetHeader:'mục tiêu y', weightHeader:'trọng số', taskTitle:'Chuyển giữa bỏ phiếu phân loại và lấy trung bình mục tiêu liên tục mà không tải lại applet.', targetAria:'Mục tiêu liên tục cho điểm mới thêm', pointDescription:(i,target,x,y)=>`Điểm huấn luyện ${i}: mục tiêu ${target} tại tọa độ ${x}, ${y}.`, tldrClass:'KNN xác định các điểm gần nhất, chọn k láng giềng rồi kết hợp phiếu của chúng.', tldrReg:'Hồi quy KNN chọn k ví dụ gần nhất rồi dự đoán giá trị liên tục bằng cách lấy trung bình các mục tiêu; trọng số khoảng cách tăng ảnh hưởng của mục tiêu gần.'},
-    es: {weightClass:'Regla de votación:', weightReg:'Regla de promedio:', hintClass:'Pase el cursor para ver cómo votan k vecinos.', hintReg:'Pase el cursor para inspeccionar los k objetivos seleccionados y su promedio.', prediction:'Valor predicho', distance:'distancia', targetHeader:'objetivo y', weightHeader:'peso', taskTitle:'Cambia entre votación categórica y promedio de objetivos continuos sin recargar el applet.', targetAria:'Objetivo continuo para un punto nuevo', pointDescription:(i,target,x,y)=>`Punto de entrenamiento ${i}: objetivo ${target} en las coordenadas ${x}, ${y}.`, tldrClass:'KNN define qué puntos son más cercanos, selecciona k vecinos y combina sus votos.', tldrReg:'La regresión KNN selecciona los k ejemplos más cercanos y predice un valor continuo promediando sus objetivos; la ponderación por distancia da más influencia a los cercanos.'},
+    en: {predictedClass:'Predicted class', weightClass:'Voting rule:', weightReg:'Averaging rule:', hintClass:'Hover anywhere to see how k neighbors vote.', hintReg:'Hover anywhere to inspect the k selected targets and their average.', prediction:'Predicted value', distance:'distance', targetHeader:'target y', weightHeader:'weight', taskTitle:'Switch between categorical voting and continuous-target averaging without reloading the applet.', targetAria:'Continuous target for a newly added point', pointDescription:(i,target,x,y)=>`Training point ${i}: target ${target} at coordinates ${x}, ${y}.`, tldrClass:'KNN first defines which training points count as nearest under the selected distance rule and feature scaling. Then k selects the voters, and the voting rule determines how strongly they count.', tldrReg:'KNN regression selects the k nearest examples, then predicts a continuous value by averaging their targets. Distance weighting gives closer targets more influence.'},
+    zh: {predictedClass:'预测类别', weightClass:'投票规则：', weightReg:'平均规则：', hintClass:'悬停画布查看 k 个邻居如何投票。', hintReg:'悬停画布查看选中的 k 个目标值及其平均值。', prediction:'预测值', distance:'距离', targetHeader:'目标 y', weightHeader:'权重', taskTitle:'无需重新加载即可在类别投票与连续目标平均之间切换。', targetAria:'新添加点的连续目标值', pointDescription:(i,target,x,y)=>`训练点 ${i}：目标值 ${target}，坐标 ${x}, ${y}。`, tldrClass:'K-近邻先依据所选距离规则和特征缩放定义哪些训练点算最近，再由 k 选出投票者，并由投票规则决定它们各自的影响。', tldrReg:'KNN 回归选择 k 个最近样本，再通过平均其连续目标值进行预测。距离加权让更近目标值的影响更大。'},
+    vi: {predictedClass:'Lớp dự đoán', weightClass:'Quy tắc bỏ phiếu:', weightReg:'Quy tắc lấy trung bình:', hintClass:'Di chuột để xem k láng giềng bỏ phiếu.', hintReg:'Di chuột để xem k giá trị mục tiêu đã chọn và giá trị trung bình.', prediction:'Giá trị dự đoán', distance:'khoảng cách', targetHeader:'mục tiêu y', weightHeader:'trọng số', taskTitle:'Chuyển giữa bỏ phiếu phân loại và lấy trung bình mục tiêu liên tục mà không tải lại applet.', targetAria:'Mục tiêu liên tục cho điểm mới thêm', pointDescription:(i,target,x,y)=>`Điểm huấn luyện ${i}: mục tiêu ${target} tại tọa độ ${x}, ${y}.`, tldrClass:'KNN xác định các điểm gần nhất, chọn k láng giềng rồi kết hợp phiếu của chúng.', tldrReg:'Hồi quy KNN chọn k ví dụ gần nhất rồi dự đoán giá trị liên tục bằng cách lấy trung bình các mục tiêu; trọng số khoảng cách tăng ảnh hưởng của mục tiêu gần.'},
+    es: {predictedClass:'Clase predicha', weightClass:'Regla de votación:', weightReg:'Regla de promedio:', hintClass:'Pase el cursor para ver cómo votan k vecinos.', hintReg:'Pase el cursor para inspeccionar los k objetivos seleccionados y su promedio.', prediction:'Valor predicho', distance:'distancia', targetHeader:'objetivo y', weightHeader:'peso', taskTitle:'Cambia entre votación categórica y promedio de objetivos continuos sin recargar el applet.', targetAria:'Objetivo continuo para un punto nuevo', pointDescription:(i,target,x,y)=>`Punto de entrenamiento ${i}: objetivo ${target} en las coordenadas ${x}, ${y}.`, tldrClass:'KNN define qué puntos son más cercanos, selecciona k vecinos y combina sus votos.', tldrReg:'La regresión KNN selecciona los k ejemplos más cercanos y predice un valor continuo promediando sus objetivos; la ponderación por distancia da más influencia a los cercanos.'},
   };
   function taskMode() { return $('taskMode') && $('taskMode').value === 'regression' ? 'regression' : 'classification'; }
   function activeCopy() {
@@ -1373,6 +1407,31 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   function guidedLang() { return (document.documentElement.lang || 'en').startsWith('zh') ? 'zh' : 'en'; }
   function guidedText(en, zh) { return guidedLang() === 'zh' ? zh : en; }
   function guidedNeed() { return Math.min(+$('k').value, points.length); }
+  // Keep reveal-time feedback values; a locale change must not re-score later controls.
+  let guidedResultSnapshot = null;
+  function formatGuidedResult({overlap, need, predictedClass, actualClass, classMatch}, locale) {
+    const messages = {
+      en: `You identified ${overlap}/${need} actual neighbors. Predicted class ${predictedClass}; actual class ${actualClass}${classMatch ? ' (matched)' : ' (did not match)'}. Compare which point rankings changed under the current closeness rule and scaling.`,
+      zh: `你选中了 ${overlap}/${need} 个实际邻居。预测类别为 ${predictedClass}，实际类别为 ${actualClass}${classMatch ? '（一致）' : '（不一致）'}。比较在当前接近规则和缩放下，哪些点的距离排序与你预期不同。`,
+      vi: `Bạn đã chọn đúng ${overlap}/${need} láng giềng thực tế. Lớp dự đoán: ${predictedClass}; lớp thực tế: ${actualClass}${classMatch ? ' (khớp)' : ' (không khớp)'}. Hãy so sánh xem thứ hạng của những điểm nào đã thay đổi theo quy tắc đo độ gần và cách điều chỉnh thang đo hiện tại.`,
+      es: `Identificaste ${overlap}/${need} vecinos reales. Clase predicha: ${predictedClass}; clase real: ${actualClass}${classMatch ? ' (coincide)' : ' (no coincide)'}. Compara qué posiciones de los puntos en el orden de cercanía cambiaron con la regla de distancia y la escala actuales.`
+    };
+    return messages[locale] || messages.en;
+  }
+  function renderGuidedResult() {
+    if (!guided.active || !guided.revealed || !guided.actual) {
+      guidedResultSnapshot = null;
+      return;
+    }
+    if (!guidedResultSnapshot) return;
+    // Native EN/ZH updates the document before R4's own language-button listener.
+    const lang = (document.documentElement.lang || 'en').toLowerCase();
+    const locale = lang.startsWith('zh') ? 'zh' : lang.startsWith('vi') ? 'vi' : lang.startsWith('es') ? 'es' : 'en';
+    const result = $('guidedResult');
+    const text = formatGuidedResult(guidedResultSnapshot, locale);
+    if (result.textContent !== text) result.textContent = text;
+    if (result.lang !== locale) result.lang = locale;
+  }
   function updateGuidedUI() {
     const status = $('guidedStatus'), lock = $('guidedLock'), reveal = $('guidedReveal'), result = $('guidedResult');
     if (!status) return;
@@ -1393,6 +1452,9 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     lock.disabled = !(guided.active && guided.query && !guided.locked && guided.predictedClass && guided.predictedNeighbors.size === guidedNeed());
     reveal.disabled = !(guided.active && guided.locked && !guided.revealed);
     result.hidden = !guided.revealed;
+    renderGuidedResult();
+    const state=!guided.active?'inactive':guided.revealed?'revealed':guided.locked?'locked':!lock.disabled?'prediction-complete-unlocked':'awaiting-prediction',host=$('knnGuided');
+    if(host.dataset.knnGuidedState!==state)host.dataset.knnGuidedState=state;
   }
   function resetGuided() {
     guided.active = false; guided.locked = false; guided.revealed = false; guided.query = null;
@@ -1453,8 +1515,50 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     points.push({x, y, c: addClass, target: +$('targetValue').value});
     render();
   });
-  cv.addEventListener('mousemove', e => { hover = canvasCoords(e); render(); });
-  cv.addEventListener('mouseleave', () => { hover = null; render(); });
+  cv.addEventListener('mousemove', e => {
+    keyboardQuery = false;
+    hover = canvasCoords(e);
+    render();
+  });
+  cv.addEventListener('mouseleave', () => {
+    if (!keyboardQuery) { hover = null; render(); }
+  });
+  cv.addEventListener('focus', render);
+  const queryPanel = cv.closest('.bento-cell');
+  const neighborTable = $('regressionNeighborTable');
+  queryPanel.addEventListener('focusout', e => {
+    if (e.target === cv) $('queryKeys').hidden = true;
+    if (!keyboardQuery || queryPanel.contains(e.relatedTarget)) return;
+    hover = null;
+    keyboardQuery = false;
+    render();
+  });
+  neighborTable.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      cv.focus();
+    }
+  });
+  cv.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || guided.active || !$('showNeighbors').checked || !points.length) return;
+    if (e.key === 'Enter' && keyboardQuery && taskMode() === 'regression') {
+      e.preventDefault();
+      neighborTable.focus();
+      return;
+    }
+    const moves = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]};
+    if (e.key === 'Escape') {
+      hover = null;
+      keyboardQuery = false;
+    } else if (e.key === 'Home' || Object.hasOwn(moves, e.key)) {
+      const [dx, dy] = moves[e.key] || [0, 0];
+      const q = keyboardQuery && e.key !== 'Home' ? hover : {x: W / 2, y: H / 2};
+      hover = {x: Math.max(0, Math.min(W, q.x + dx * 8)), y: Math.max(0, Math.min(H, q.y + dy * 8))};
+      keyboardQuery = true;
+    } else return;
+    e.preventDefault();
+    render();
+  });
 
   function canvasCoords(e) {
     const rect = cv.getBoundingClientRect();
@@ -1530,12 +1634,14 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
              neighbors: sorted };
   }
   function render() {
+    refreshCV();
     const k = +$('k').value;
     $('kV').textContent = k;
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = document.body.classList.contains('dark-mode') ? '#1e293b' : 'white'; ctx.fillRect(0, 0, W, H);
 
-    if ($('showBoundary').checked && points.length > 0) {
+    const concealAnswer = guided.active && !guided.revealed;
+    if (!concealAnswer && $('showBoundary').checked && points.length > 0) {
       const STEP = 8;
       for (let x = 0; x < W; x += STEP) {
         for (let y = 0; y < H; y += STEP) {
@@ -1552,7 +1658,8 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
         }
       }
     }
-    if (hover && points.length > 0 && $('showNeighbors').checked) {
+    let predictionText;
+    if (!concealAnswer && hover && points.length > 0 && $('showNeighbors').checked) {
       const pred = knnPredict(hover, k);
       ctx.strokeStyle = taskMode() === 'regression'
         ? regressionColor(pred.prediction)
@@ -1564,11 +1671,9 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       ctx.setLineDash([]);
       ctx.beginPath(); ctx.arc(hover.x, hover.y, 8, 0, Math.PI * 2);
       ctx.strokeStyle = '#333'; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = document.body.classList.contains('dark-mode') ? '#e2e8f0' : '#333'; ctx.font = 'bold 13px system-ui';
-      const predictionText = taskMode() === 'regression'
+      predictionText = taskMode() === 'regression'
         ? `${activeCopy().prediction}: ${pred.prediction.toFixed(2)}`
-        : `Predicted: ${pred.label} (${Math.round(pred.confidence * 100)}%)`;
-      ctx.fillText(predictionText, hover.x + 14, hover.y - 10);
+        : `${activeCopy().predictedClass}: ${pred.label} (${Math.round(pred.confidence * 100)}%)`;
       renderRegressionInspector(pred);
     } else if (taskMode() === 'regression') {
       renderRegressionInspector(null);
@@ -1605,6 +1710,20 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       ctx.moveTo(guided.query.x, guided.query.y - 12); ctx.lineTo(guided.query.x, guided.query.y + 12); ctx.stroke();
       ctx.restore();
     }
+    // Keep the prediction beside the key so it never covers a training point.
+    const keys = $('queryKeys');
+    const locale = (document.documentElement.lang || 'en').split('-')[0];
+    const help = (queryKeys[locale] || queryKeys.en) +
+      (taskMode() === 'regression' ? ' ' + (tableKeys[locale] || tableKeys.en) : '');
+    const hint = guided.active || !points.length || !$('showNeighbors').checked ? '' : help;
+    if (keys.textContent !== hint) keys.textContent = hint;
+    keys.hidden = document.activeElement !== cv || !hint;
+    const label = $('hoverPrediction');
+    if (keyboardQuery && predictionText) predictionText = '(' + hover.x + ', ' + hover.y + ') ' + predictionText;
+    label.setAttribute('aria-live', keyboardQuery ? 'polite' : 'off');
+    label.hidden = !predictionText;
+    if (label.textContent !== (predictionText || '')) label.textContent = predictionText || '';
+    $('legendHint').hidden = concealAnswer || !!predictionText || !$('showNeighbors').checked;
     // D3/SVG hybrid: rebuild a11y overlay (one tabbable hit-target per training point).
     updateOverlay();
   }
@@ -1619,6 +1738,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       delete equation.dataset.querySignature;
       equation.textContent = activeCopy().hintReg;
       table.innerHTML = '';
+      table.tabIndex = -1;
       return;
     }
     equation.dataset.querySignature = signature;
@@ -1628,6 +1748,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       : `ŷ = (${values.join(' + ')}) / ${values.length} = ${pred.prediction.toFixed(2)}`;
     const rows = pred.neighbors.map((q, i) => `<tr><td>${i + 1}</td><td>${distActual(hover, q).toFixed(2)}</td><td>${q.target.toFixed(2)}</td><td>${pred.weighted ? q._weight.toFixed(4) : '1'}</td></tr>`).join('');
     const copy=activeCopy();
+    table.tabIndex = 0;
     table.innerHTML = `<table><thead><tr><th>#</th><th>${copy.distance}</th><th>${copy.targetHeader}</th><th>${copy.weightHeader}</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
   // D3-style enter/update/exit overlay. Preserves SVG element identity
@@ -1754,9 +1875,9 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     const actualIds = new Set(guided.actual.neighbors.map(n => n._idx));
     const overlap = [...guided.predictedNeighbors].filter(i => actualIds.has(i)).length;
     const classMatch = guided.predictedClass === guided.actual.label;
-    $('guidedResult').textContent = guidedText(
-      `You identified ${overlap}/${guidedNeed()} actual neighbors. Predicted class ${guided.predictedClass}; actual class ${guided.actual.label}${classMatch ? ' (matched)' : ' (did not match)'}. Compare which point rankings changed under the current closeness rule and scaling.`,
-      `你选中了 ${overlap}/${guidedNeed()} 个实际邻居。预测类别为 ${guided.predictedClass}，实际类别为 ${guided.actual.label}${classMatch ? '（一致）' : '（不一致）'}。比较在当前接近规则和缩放下，哪些点的距离排序与你预期不同。`);
+    guidedResultSnapshot = {overlap, need: guidedNeed(), predictedClass: guided.predictedClass,
+      actualClass: guided.actual.label, classMatch};
+    renderGuidedResult();
     updateGuidedUI(); render();
   });
   ['k', 'metricSel', 'weightSel', 'xScale', 'taskMode'].forEach(id => $(id).addEventListener('change', () => {
@@ -1852,7 +1973,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     params.set('weight', $('weightSel').value);
     params.set('scale', $('xScale').value);
     params.set('target', $('targetValue').value);
-    const url = `${location.origin}${location.pathname}?${params.toString()}`;
+    const url = `${location.origin}${location.pathname}?lang=${document.documentElement.lang.slice(0, 2)}&${params.toString()}`;
     try {
       await navigator.clipboard.writeText(url);
       const btn = document.getElementById('shareLink');
@@ -1982,48 +2103,45 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   }
   renderScenarioGallery();
 
-  // Worksheet mode. 3 instant-check questions. Each check() receives
-  // the user's lowercased trimmed answer and returns {ok, msg}. Pedagogy: pick
-  // questions whose answers force the student to interact with the applet.
-  // MCQ: each question is graded by the selected radio's index, not typed text.
-  // `correct` is the index of the right option (language-agnostic). ok/no are the
-  // existing bilingual feedback keys, with an English inline fallback via wsMsg.
-  const WORKSHEET = [
-    { correct: 2,
-      ok:  ['ws1ok', "Correct concept. k=1 picks the single closest training point: whichever class it is wins, even if all the other neighbors disagree. That's the high-variance failure mode."],
-      no:  ['ws1no', "Hint: k=1 just copies the label of the single nearest training point: it doesn't average over the neighborhood."] },
-    { correct: 0,
-      ok:  ['ws2ok', "Right. Higher k = more votes averaged = smoother boundary. This is bias-variance: lower variance, but higher bias if k is too large."],
-      no:  ['ws2no', "Try 'smoother'. Averaging 25 neighbors washes out individual noise; k=1's wiggle disappears."] },
-    { correct: 1,
-      ok:  ['ws3ok', "Correct. Manhattan equal-distance contours are diamonds whose sides are diagonal to the coordinate axes. Those contours change neighbor rankings, but the resulting KNN class boundary is not generally identical to one diamond."],
-      no:  ['ws3no', "Hint: Manhattan = |Δx| + |Δy|. Its unit ball is a diamond, but do not confuse a metric ball with the classifier's full decision boundary."] },
-  ];
-  WORKSHEET.forEach((q, i) => {
-    const n = i + 1;
-    $(`ws${n}btn`).addEventListener('click', () => {
-      const fb = $(`ws${n}fb`);
-      const picked = document.querySelector(`input[name="ws${n}"]:checked`);
-      if (!picked) {
-        fb.textContent = wsMsg('ws-pick', 'Pick an answer first.');
-        fb.style.color = 'var(--muted)';
-        return;
-      }
-      const ok = Number(picked.value) === q.correct;
-      const [key, en] = ok ? q.ok : q.no;
-      fb.textContent = (ok ? '✓ ' : '✗ ') + wsMsg(key, en);
-      fb.style.color = ok ? '#16a34a' : '#dc2626';
+  // Compare the option value, then render the localized feedback for that choice.
+  const worksheetAnswers = [2, 0, 1];
+  worksheetAnswers.forEach((answer, i) => {
+    const id = 'ws' + (i + 1);
+    const feedback = $(id + 'fb');
+    const nameVerdict = () => {
+      const mark = feedback.querySelector('[role=img]');
+      if (!mark) return;
+      const labels = {en:['Correct','Try again'], zh:['正确','请再试一次'],
+        vi:['Đúng','Hãy thử lại'], es:['Correcto','Inténtalo de nuevo']};
+      const lang = document.documentElement.lang.split('-')[0];
+      mark.setAttribute('aria-label', (labels[lang] || labels.en)[mark.textContent === '✓' ? 0 : 1]);
+    };
+    new MutationObserver(nameVerdict).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+    $(id).addEventListener('change', () => feedback.replaceChildren());
+    $(id + 'btn').addEventListener('click', () => {
+      const choice = $(id).querySelector('input:checked');
+      const correct = choice && Number(choice.value) === answer;
+      const key = choice ? id + (correct ? 'ok' : 'no') : 'ws-pick';
+      const message = document.createElement('span');
+      message.dataset.i18n = key;
+      const lang = document.documentElement.lang.split('-')[0];
+      message.textContent = (STRINGS[lang] || STRINGS.en)[key];
+      if (!choice) return feedback.replaceChildren(message);
+      const mark = document.createElement('span');
+      mark.setAttribute('role', 'img');
+      mark.textContent = correct ? '✓' : '✗';
+      feedback.replaceChildren(mark, ' ', message);
+      nameVerdict();
     });
   });
 
   // k-fold cross-validation.
   // Shuffle points, split into f folds, sweep k=1..k_max, score each (f, k) combination.
-  // For each k: average accuracy across all f rotations = CV accuracy. Plot CV accuracy
-  // vs k. The peak identifies the best k for THIS data: and reliably it's NOT k=1.
+  // Score every held-out point once for each k using accuracy or RMSE.
   // KNN-on-folds: temporarily replace `points` global with the training fold so the
   // existing knnPredict() can be reused unchanged. Restore at the end.
-  $('cvFolds').addEventListener('input', () => { $('cvFoldsV').textContent = $('cvFolds').value; });
-  $('cvKmax').addEventListener('input', () => { $('cvKmaxV').textContent = $('cvKmax').value; });
+  $('cvFolds').addEventListener('input', () => { $('cvFoldsV').textContent = $('cvFolds').value; refreshCV(); });
+  $('cvKmax').addEventListener('input', () => { $('cvKmaxV').textContent = $('cvKmax').value; refreshCV(); });
   function shuffleCopy(arr) {
     const out = arr.slice();
     for (let i = out.length - 1; i > 0; i--) {
@@ -2032,15 +2150,61 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     }
     return out;
   }
+  // A sweep tests many k values. Changing the main k alone keeps the comparison valid.
+  function cvInputs() {
+    return JSON.stringify([points, taskMode(), $('metricSel').value, $('weightSel').value,
+      $('xScale').value, $('cvFolds').value, $('cvKmax').value]);
+  }
+  function refreshCV() {
+    if (!cvResult) return;
+    const lang = document.documentElement.lang.split('-')[0];
+    const frame = $('cvCv'), stats = $('cvStats');
+    if (cvResult.inputs !== cvInputs()) {
+      frame.getContext('2d').clearRect(0, 0, frame.width, frame.height);
+      cvResult = {inputs: cvInputs()};
+    } else if (cvResult.lang === lang) return;
+    cvResult.lang = lang;
+    const {bestK, scores, score, regression, folds, count, minimum} = cvResult;
+    const words = {
+      en: ['Run CV again for these settings.', 'Training points needed', 'Best k in this run', 'folds', 'points', 'CV accuracy', 'CV RMSE', 'Apply best k'],
+      zh: ['请按当前设置重新运行 CV。', '所需训练点数下限', '本次最佳 k', '折', '个点', 'CV 准确率', 'CV 均方根误差', '应用最佳 k'],
+      vi: ['Chạy lại CV với các thiết lập này.', 'Số điểm huấn luyện tối thiểu', 'k tốt nhất lần này', 'phần', 'điểm', 'Độ chính xác CV', 'RMSE của CV', 'Áp dụng k tốt nhất'],
+      es: ['Vuelve a ejecutar CV con estos ajustes.', 'Mínimo de puntos de entrenamiento', 'Mejor k de esta prueba', 'pliegues', 'puntos', 'Exactitud de CV', 'RMSE de CV', 'Aplicar el mejor k']
+    };
+    const w = words[lang] || words.en;
+    stats.setAttribute('data-r4-no-translate', '');
+    if (!scores) {
+      stats.textContent = minimum ? w[1] + ': ' + minimum : w[0];
+      return;
+    }
+    const metric = w[regression ? 6 : 5];
+    drawCvChart(scores, regression, metric);
+    const value = regression ? score.toFixed(2) : (score * 100).toFixed(1) + '%';
+    stats.textContent = w[2] + ' = ' + bestK + ' · ' + metric + ' = ' + value +
+      ' · k = 1–' + scores.length + ' · ' + folds + ' ' + w[3] + ' · ' + count + ' ' + w[4] + ' ';
+    const apply = document.createElement('button');
+    apply.id = 'cvApplyBtn';
+    apply.className = 'step-btn';
+    apply.textContent = w[7];
+    apply.addEventListener('click', () => {
+      refreshCV();
+      if (!apply.isConnected) return;
+      $('k').value = bestK;
+      $('k').dispatchEvent(new Event('input', {bubbles: true}));
+      $('k').dispatchEvent(new Event('change', {bubbles: true}));
+    });
+    stats.append(apply);
+  }
   function runKnnCV() {
     const f = +$('cvFolds').value, kMax = +$('cvKmax').value;
     const regression = taskMode() === 'regression';
-    const stats = $('cvStats');
-    if (points.length < Math.max(10, f * 2)) {
-      stats.innerHTML = `<span style="color:#dc2626;">Need at least ${Math.max(10, f * 2)} points for ${f}-fold CV.</span>`;
+    const minimum = Math.max(10, f * 2);
+    if (points.length < minimum) {
+      cvResult = {inputs: cvInputs(), minimum};
+      refreshCV();
       return;
     }
-    // Stash global state and use a deterministic shuffle of points.
+    // Keep the same random partition throughout this sweep.
     const originalPoints = points.slice();
     const shuffled = shuffleCopy(originalPoints);
     const scoreByK = []; // classification accuracy or regression RMSE.
@@ -2053,7 +2217,9 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       folds.push(shuffled.slice(start, end));
     }
     try {
-      for (let k = 1; k <= kMax; k++) {
+      // The last fold is the largest. Every fitted model needs k training points.
+      const limit = Math.min(kMax, (f - 1) * foldSize);
+      for (let k = 1; k <= limit; k++) {
         let correct = 0, squaredError = 0, total = 0;
         for (let valIdx = 0; valIdx < f; valIdx++) {
           // Train on all OTHER folds; validate on fold[valIdx].
@@ -2077,7 +2243,6 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       points.length = 0; points.push(...originalPoints);
       render();
     }
-    drawCvChart(scoreByK, regression);
     // Find best k. Break exact ties toward larger k (less variance).
     let bestK = 1, bestScore = scoreByK[0];
     for (let i = 1; i < scoreByK.length; i++) {
@@ -2085,18 +2250,11 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
         bestScore = scoreByK[i]; bestK = i + 1;
       }
     }
-    const scoreText = regression ? `CV RMSE = <strong>${bestScore.toFixed(2)}</strong>` : `CV accuracy = <strong>${(bestScore * 100).toFixed(1)}%</strong>`;
-    stats.innerHTML =
-      `<span>Best k = <strong style="color:var(--accent);">${bestK}</strong> ` +
-      `(${scoreText}, ` +
-      `${f}-fold, ${originalPoints.length} points). ` +
-      `Click "Apply best k" to update the main viz: ` +
-      `<button class="step-btn" id="cvApplyBtn" style="padding:2px 8px; font-size:0.8rem;">Apply best k</button></span>`;
-    // Wire the just-rendered button.
-    const ab = document.getElementById('cvApplyBtn');
-    if (ab) ab.addEventListener('click', () => { $('k').value = bestK; render(); });
+    cvResult = {inputs: cvInputs(), bestK, scores: scoreByK, score: bestScore,
+      regression, folds: f, count: originalPoints.length};
+    refreshCV();
   }
-  function drawCvChart(accByK, regression = false) {
+  function drawCvChart(accByK, regression, metric) {
     const cv = $('cvCv');
     const W = cv.width, H = cv.height;
     const ctx = cv.getContext('2d');
@@ -2150,7 +2308,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     ctx.fillText('k', W / 2, H - 1);
     ctx.save();
     ctx.translate(10, H / 2); ctx.rotate(-Math.PI / 2);
-    ctx.textAlign = 'center'; ctx.fillText(regression ? 'CV RMSE' : 'CV accuracy', 0, 0);
+    ctx.textAlign = 'center'; ctx.fillText(metric, 0, 0, innerH);
     ctx.restore();
   }
   $('cvRunBtn').addEventListener('click', runKnnCV);
@@ -2740,8 +2898,8 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   }
   function restore(){
     const p=new URL(location.href).searchParams;restoring=true;
-    // Native links precede explicit scenarios and saved controls.
-    const nativeState=slug==='cnf-sat'&&p.has('f')||slug==='knn-classifier'&&['k','ds','task','metric','weight','scale','target'].some(k=>p.has(k));
+    // Keep native links.
+    const nativeState=({__proto__:null,'bayes-classifier':'prior,sens,spec,pop','cnf-sat':'f','knn-classifier':'k,ds,task,metric,weight,scale,target','neural-network':'ds,act,h1,h2,lr,feat',convolution:'layer,preset,kernel,learn,ltarget','q-learning-gridworld':'s,algo'}[slug])?.split(',').some(k=>p.has(k));
     const n=Number(p.get('scenario'));if(Number.isInteger(n)&&(p.has('scenario')||!nativeState))panels.explore.querySelector(`.scenario-card[data-scenario-index="${n}"] button`)?.click();
     applyState(decode(p.get('state')||''));
     if(p.get('featured')==='1')sig?.setAttribute('open','');
@@ -2757,7 +2915,16 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     if(!hasContent){details.filter(d=>modeFor(d)==='explore').forEach(d=>panels.explore.appendChild(d))}
   }
   setMode(active,false);ensureExploreContent();
-  setTimeout(()=>{refineCards();window.renderAppletKeyTerms?.();restore();renderModeChrome()},250);
+  setTimeout(()=>{
+    const fragment=location.hash;
+    let anchor=null;
+    try{anchor=fragment?document.getElementById(decodeURIComponent(fragment.slice(1))):null}catch{}
+    const aligned=anchor?.getClientRects().length&&Math.abs(anchor.getBoundingClientRect().top)<=1;
+    refineCards();window.renderAppletKeyTerms?.();restore();renderModeChrome();
+    // Keep an already-aligned fragment through this layout update, without
+    // redirecting a learner who has scrolled away or changing keyboard focus.
+    if(aligned&&anchor.isConnected&&location.hash===fragment)anchor.scrollIntoView({block:'start',behavior:'instant'});
+  },250);
   document.querySelectorAll('button[data-lang]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{setMode(active,false);refineCards();window.refreshLearnerContent?.();renderModeChrome();const u=new URL(location.href);u.searchParams.set('lang',routeLocale());history.replaceState(null,'',u)},25)));
 })();
 </script>
@@ -2810,11 +2977,11 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 <script defer src="../../assets/guided-challenges.js"></script>
 <!-- suite-guided-challenge-v2:end -->
 <script src="../../assets/locales/knn-classifier-r4.js"></script>
-<script data-quick-assign-locales="1">(function(){var root=window.__AI_PLAYGROUNDS_R4_LOCALES=window.__AI_PLAYGROUNDS_R4_LOCALES||{};var row=root["knn-classifier"];if(!row)return;Object.assign(row.vi.strings,{"Level 1 · 10–15 min": "Cấp độ 1 · 10–15 phút", "🧪 Quick Assign · QA-KNN-01 · 10–15 min": "🧪 Bài tập nhanh · QA-KNN-01 · 10–15 phút", "Which neighbors vote—or get averaged?": "Những láng giềng nào bỏ phiếu hoặc được lấy trung bình?", "Compare classification voting with regression averaging while keeping the same k, metric, weighting, and selected neighbors.": "So sánh bỏ phiếu phân loại với lấy trung bình hồi quy trong khi giữ nguyên k, thước đo, trọng số và các láng giềng được chọn.", "Before changing k, predict how the categorical vote or continuous average will change. Why?": "Trước khi thay đổi k, hãy dự đoán phiếu phân loại hoặc trung bình liên tục sẽ thay đổi thế nào. Vì sao?", "Run at least two settings. Record task mode, k, distance metric, weighting, selected neighbors, and the resulting class or continuous prediction.": "Chạy ít nhất hai cấu hình. Ghi lại chế độ tác vụ, k, thước đo khoảng cách, trọng số, các láng giềng được chọn và dự đoán lớp hoặc giá trị liên tục.", "Why does classification vote over labels while regression averages continuous targets, even though both select neighbors the same way?": "Vì sao phân loại bỏ phiếu trên nhãn còn hồi quy lấy trung bình mục tiêu liên tục, dù cả hai chọn láng giềng theo cùng một cách?", "When would KNN struggle because of noise, scaling, or irrelevant features?": "Khi nào KNN gặp khó khăn vì nhiễu, thang đo hoặc đặc trưng không liên quan?", "State snapshot": "Ảnh chụp trạng thái", "Predict": "Dự đoán", "Observe": "Quan sát", "Explain": "Giải thích", "Transfer": "Vận dụng", "State snapshot appears here.": "Ảnh chụp trạng thái xuất hiện ở đây.", "↻ Refresh state": "↻ Cập nhật trạng thái", "📋 Copy packet": "📋 Sao chép bài làm", "🖨 Print packet": "🖨 In bài làm", "Clear local draft": "Xóa bản nháp cục bộ"});Object.assign(row.es.strings,{"Level 1 · 10–15 min": "Nivel 1 · 10–15 min", "🧪 Quick Assign · QA-KNN-01 · 10–15 min": "🧪 Tarea rápida · QA-KNN-01 · 10–15 min", "Which neighbors vote—or get averaged?": "¿Qué vecinos votan o se promedian?", "Compare classification voting with regression averaging while keeping the same k, metric, weighting, and selected neighbors.": "Compara la votación de clasificación con el promedio de regresión manteniendo el mismo k, métrica, ponderación y vecinos seleccionados.", "Before changing k, predict how the categorical vote or continuous average will change. Why?": "Antes de cambiar k, predice cómo cambiará el voto categórico o el promedio continuo. ¿Por qué?", "Run at least two settings. Record task mode, k, distance metric, weighting, selected neighbors, and the resulting class or continuous prediction.": "Ejecuta al menos dos configuraciones. Registra el modo de tarea, k, la métrica de distancia, la ponderación, los vecinos seleccionados y la clase o predicción continua resultante.", "Why does classification vote over labels while regression averages continuous targets, even though both select neighbors the same way?": "¿Por qué la clasificación vota sobre etiquetas mientras la regresión promedia objetivos continuos, aunque ambas seleccionen vecinos de la misma manera?", "When would KNN struggle because of noise, scaling, or irrelevant features?": "¿Cuándo tendría dificultades KNN por ruido, escalado o características irrelevantes?", "State snapshot": "Instantánea del estado", "Predict": "Predice", "Observe": "Observa", "Explain": "Explica", "Transfer": "Transfiere", "State snapshot appears here.": "La instantánea del estado aparece aquí.", "↻ Refresh state": "↻ Actualizar estado", "📋 Copy packet": "📋 Copiar respuestas", "🖨 Print packet": "🖨 Imprimir respuestas", "Clear local draft": "Borrar borrador local"});})();</script><script src="../../assets/localization-r4.js"></script>
-<div class="v14-version-provenance" data-v14-version-provenance="true" role="contentinfo">AI Playgrounds · v1.9.6</div>
+<script data-quick-assign-locales="1">(function(){var root=window.__AI_PLAYGROUNDS_R4_LOCALES=window.__AI_PLAYGROUNDS_R4_LOCALES||{};var row=root["knn-classifier"];if(!row)return;Object.assign(row.vi.strings,{"Level 1 · 10–15 min": "Cấp độ 1 · 10–15 phút", "🧪 Quick Assign · QA-KNN-01 · 10–15 min": "🧪 Bài tập nhanh · QA-KNN-01 · 10–15 phút", "Which neighbors vote—or get averaged?": "Những láng giềng nào bỏ phiếu hoặc được lấy trung bình?", "First change k. Then keep k, the query, metric, and weighting fixed. Switch between classification and regression. How does each use the same neighbors?": "Đầu tiên, thay đổi k. Sau đó, giữ nguyên k, điểm truy vấn, thước đo và cách gán trọng số. Chuyển giữa phân loại và hồi quy. Mỗi cách dùng cùng nhóm láng giềng như thế nào?", "Keep the query point fixed. If you increase k, which neighbors will join the group? How might they change the predicted class or number?": "Giữ nguyên điểm truy vấn. Khi tăng k, những điểm láng giềng nào sẽ được thêm vào? Chúng có thể làm thay đổi lớp hoặc giá trị dự đoán ra sao?", "Run at least two settings. Record task mode, k, distance metric, weighting, selected neighbors, and the resulting class or continuous prediction.": "Chạy ít nhất hai cấu hình. Ghi lại chế độ tác vụ, k, thước đo khoảng cách, trọng số, các láng giềng được chọn và dự đoán lớp hoặc giá trị liên tục.", "Use the same neighbors. How would you combine their labels for classification and their numbers for regression? Show one vote count or average.": "Dùng cùng các láng giềng. Bạn kết hợp nhãn để phân loại và số để hồi quy như thế nào? Minh họa bằng số phiếu hoặc giá trị trung bình.", "When would KNN struggle because of noise, scaling, or irrelevant features?": "Khi nào KNN gặp khó khăn vì nhiễu, thang đo hoặc đặc trưng không liên quan?", "State snapshot": "Ảnh chụp trạng thái", "Predict": "Dự đoán", "Observe": "Quan sát", "Explain": "Giải thích", "Transfer": "Vận dụng", "State snapshot appears here.": "Ảnh chụp trạng thái xuất hiện ở đây.", "↻ Refresh state": "↻ Cập nhật trạng thái", "📋 Copy packet": "📋 Sao chép bài làm", "🖨 Print packet": "🖨 In bài làm", "Clear local draft": "Xóa bản nháp cục bộ"});Object.assign(row.es.strings,{"Level 1 · 10–15 min": "Nivel 1 · 10–15 min", "🧪 Quick Assign · QA-KNN-01 · 10–15 min": "🧪 Tarea rápida · QA-KNN-01 · 10–15 min", "Which neighbors vote—or get averaged?": "¿Qué vecinos votan o se promedian?", "First change k. Then keep k, the query, metric, and weighting fixed. Switch between classification and regression. How does each use the same neighbors?": "Primero cambia k. Luego mantén fijos k, el punto de consulta, la métrica y la ponderación. Alterna entre clasificación y regresión. ¿Cómo usa cada tarea los mismos vecinos?", "Keep the query point fixed. If you increase k, which neighbors will join the group? How might they change the predicted class or number?": "Mantén fijo el punto de consulta. Si aumentas k, ¿qué vecinos se sumarán al grupo? ¿Cómo podrían cambiar la clase o el valor que se predice?", "Run at least two settings. Record task mode, k, distance metric, weighting, selected neighbors, and the resulting class or continuous prediction.": "Ejecuta al menos dos configuraciones. Registra el modo de tarea, k, la métrica de distancia, la ponderación, los vecinos seleccionados y la clase o predicción continua resultante.", "Use the same neighbors. How would you combine their labels for classification and their numbers for regression? Show one vote count or average.": "Usa los mismos vecinos. ¿Cómo combinarías las etiquetas para clasificar y los números para hacer regresión? Muestra un recuento de votos o un promedio.", "When would KNN struggle because of noise, scaling, or irrelevant features?": "¿Cuándo tendría dificultades KNN por ruido, escalado o características irrelevantes?", "State snapshot": "Instantánea del estado", "Predict": "Predice", "Observe": "Observa", "Explain": "Explica", "Transfer": "Transfiere", "State snapshot appears here.": "La instantánea del estado aparece aquí.", "↻ Refresh state": "↻ Actualizar estado", "📋 Copy packet": "📋 Copiar respuestas", "🖨 Print packet": "🖨 Imprimir respuestas", "Clear local draft": "Borrar borrador local"});})();</script><script src="../../assets/localization-r4.js"></script>
+<div class="v14-version-provenance" data-v14-version-provenance="true" role="contentinfo">AI Playgrounds · v1.9.7</div>
 
 <!-- AI Playgrounds aggregate analytics: canonical host only; no cookies; no third-party script; DNT/GPC and opt-out respected. -->
-<script data-ai-playgrounds-analytics="v1.9.6">
+<script data-ai-playgrounds-analytics="v1.9.7">
 (function () {
   'use strict';
   var CANONICAL_HOST = 'lmdixon23.github.io';
@@ -2898,14 +3065,14 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     count: function (name, title) { sendEvent(name, title); }
   };
 
-  document.addEventListener('click', function (event) {
-    var out = event.target.closest('#analytics-opt-out');
-    var inn = event.target.closest('#analytics-opt-in');
-    if (out) { event.preventDefault(); window.aiPlaygroundsAnalytics.optOut(); return; }
-    if (inn) { event.preventDefault(); window.aiPlaygroundsAnalytics.optIn(); return; }
+  document.addEventListener('click', function (e) {
+    var out = e.target.closest('#analytics-opt-out');
+    var inn = e.target.closest('#analytics-opt-in');
+    if (out) { e.preventDefault(); window.aiPlaygroundsAnalytics.optOut(); return; }
+    if (inn) { e.preventDefault(); window.aiPlaygroundsAnalytics.optIn(); return; }
     if (!enabled) return;
 
-    var link = event.target.closest('a[href]');
+    var link = e.target.closest('a[href]');
     if (link) {
       var href = link.getAttribute('href') || '';
       var app = href.match(/playgrounds\/([^/?#]+)\/?/i);
@@ -2915,11 +3082,11 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     }
 
     if (PAGE_KIND === 'applet') {
-      var control = event.target.closest('main button, main [role="button"], .workspace button, .controls button');
-      if (control && !control.closest('header, nav, footer, .toolbar')) {
-        var key = 'ai-playgrounds-engaged-' + PAGE_SLUG;
-        if (storageGet(sessionStorage, key) !== '1') {
-          storageSet(sessionStorage, key, '1');
+      var c = e.target.closest('main button, main [role="button"], .workspace button, .controls button');
+      if(c && (e.isTrusted||c.__apKey) && !c.closest('header, nav, footer, .toolbar')) {
+        var k = 'ai-playgrounds-engaged-' + PAGE_SLUG;
+        if (storageGet(sessionStorage, k) !== '1') {
+          storageSet(sessionStorage, k, '1');
           sendEvent('engaged/' + clean(PAGE_SLUG), 'First substantive applet interaction: ' + clean(PAGE_SLUG));
         }
       }
@@ -2931,6 +3098,54 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 })();
 </script>
 <script data-classroom-result-locales="1">(()=>{const row=window.__AI_PLAYGROUNDS_R4_LOCALES?.["knn-classifier"];if(!row)return;Object.assign(row.vi.strings,{"Challenge result": "Kết quả thử thách"});Object.assign(row.es.strings,{"Challenge result": "Resultado del desafío"});Object.assign(row.vi.strings,{"Task mode": "Chế độ nhiệm vụ", "Regression equation": "Phương trình hồi quy", "Regression neighbors": "Các láng giềng hồi quy"});Object.assign(row.es.strings,{"Task mode": "Modo de tarea", "Regression equation": "Ecuación de regresión", "Regression neighbors": "Vecinos de regresión"});})();</script>
+<!--
+Offline recovery is limited to a trusted reload of the same file entry.
+Restoration fills the form only. The next edit merges against storage. An intact removal
+marker rules it out, even if getItem hides the key. A concurrent Clear
+invalidates a pending transfer. Always allow deletion at quota.
+One owner merges pending edits into the latest packet before legacy
+handlers. An intentionally empty capture stays empty.
+-->
+<script type="application/json" id="classroom-draft-messages">
+{
+  "en": {
+    "localClear": "Cleared here. Storage is full. Check any other open tabs for copies.",
+    "recovered": "Recovered on this page only. Edit an answer to save again, or copy or print your work now.",
+    "confirm": "Clear this lab’s saved answers and captured evidence? This cannot be undone.",
+    "failed": "Your draft could not be saved in this browser. Copy or print it before closing this page.",
+    "cleared": "Local answers and captured evidence cleared.",
+    "removeFailed": "The saved draft could not be cleared. Your answers are still here.",
+    "restoreFailed": "The saved draft could not be read. Copy or print your work before reloading; clear the draft only if you want to discard it."
+  },
+  "zh": {
+    "localClear": "已清除此处的内容。存储空间已满，请检查其他打开的标签页中是否有副本。",
+    "recovered": "仅在本页恢复了作答。修改答案即可重新保存，也可以立即复制或打印。",
+    "confirm": "清除此实验已保存的答案和状态记录？此操作无法撤销。",
+    "failed": "无法在此浏览器中保存草稿。关闭页面前请复制或打印。",
+    "cleared": "已清除本地答案和状态记录。",
+    "removeFailed": "无法清除已保存的草稿。你的答案仍保留在这里。",
+    "restoreFailed": "无法读取已保存的草稿。重新加载前请复制或打印你的内容；只有确认要丢弃草稿时才清除它。"
+  },
+  "vi": {
+    "localClear": "Đã xóa ở đây. Bộ nhớ đã đầy. Hãy kiểm tra xem các thẻ khác đang mở có bản sao hay không.",
+    "recovered": "Bài làm chỉ được khôi phục trên trang này. Hãy sửa một câu trả lời để lưu lại, hoặc sao chép hay in bài ngay.",
+    "confirm": "Xóa câu trả lời đã lưu và bằng chứng đã chụp của bài này? Không thể hoàn tác.",
+    "failed": "Không thể lưu bản nháp trong trình duyệt này. Hãy sao chép hoặc in trước khi đóng trang.",
+    "cleared": "Đã xóa câu trả lời cục bộ và bằng chứng đã chụp.",
+    "removeFailed": "Không thể xóa bản nháp đã lưu. Câu trả lời của bạn vẫn còn ở đây.",
+    "restoreFailed": "Không thể đọc bản nháp đã lưu. Hãy sao chép hoặc in bài trước khi tải lại; chỉ xóa bản nháp nếu muốn bỏ nó."
+  },
+  "es": {
+    "localClear": "Se borró aquí. El almacenamiento está lleno. Comprueba si hay copias en otras pestañas abiertas.",
+    "recovered": "Tu trabajo se recuperó solo en esta página. Edita una respuesta para volver a guardarlo, o copia o imprime tu trabajo ahora.",
+    "confirm": "¿Borrar las respuestas guardadas y la evidencia capturada de este laboratorio? No se puede deshacer.",
+    "failed": "No se pudo guardar el borrador en este navegador. Cópialo o imprímelo antes de cerrar esta página.",
+    "cleared": "Se borraron las respuestas locales y la evidencia capturada.",
+    "removeFailed": "No se pudo borrar el borrador guardado. Tus respuestas siguen aquí.",
+    "restoreFailed": "No se pudo leer el borrador guardado. Copia o imprime tu trabajo antes de recargar; bórralo solo si deseas descartarlo."
+  }
+}
+</script>
 <script id="classroom-draft-runtime">
 (() => {
   'use strict';
@@ -2943,14 +3158,9 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   const slug = window.APPLET_LEARNER_PROFILE?.slug;
   const key = original ? 'ai-playgrounds-lab-' + slug : 'ai-playgrounds-quick-assign:' + root.dataset.quickAssignId;
   const locale = () => document.documentElement.lang.toLowerCase().split('-')[0];
-  const COPY = {
-    en: {confirm:'Clear this lab’s saved answers and captured evidence? This cannot be undone.', failed:'Your draft could not be saved in this browser. Copy or print it before closing this page.', cleared:'Local answers and captured evidence cleared.', removeFailed:'The saved draft could not be cleared. Your answers are still here.', restoreFailed:'The saved draft could not be read. Copy or print your work before reloading; clear the draft only if you want to discard it.'},
-    zh: {confirm:'清除此实验已保存的答案和状态记录？此操作无法撤销。', failed:'无法在此浏览器中保存草稿。关闭页面前请复制或打印。', cleared:'已清除本地答案和状态记录。', removeFailed:'无法清除已保存的草稿。你的答案仍保留在这里。', restoreFailed:'无法读取已保存的草稿。重新加载前请复制或打印你的内容；只有确认要丢弃草稿时才清除它。'},
-    vi: {confirm:'Xóa câu trả lời đã lưu và bằng chứng đã chụp của bài này? Không thể hoàn tác.', failed:'Không thể lưu bản nháp trong trình duyệt này. Hãy sao chép hoặc in trước khi đóng trang.', cleared:'Đã xóa câu trả lời cục bộ và bằng chứng đã chụp.', removeFailed:'Không thể xóa bản nháp đã lưu. Câu trả lời của bạn vẫn còn ở đây.', restoreFailed:'Không thể đọc bản nháp đã lưu. Hãy sao chép hoặc in bài trước khi tải lại; chỉ xóa bản nháp nếu muốn bỏ nó.'},
-    es: {confirm:'¿Borrar las respuestas guardadas y la evidencia capturada de este laboratorio? No se puede deshacer.', failed:'No se pudo guardar el borrador en este navegador. Cópialo o imprímelo antes de cerrar esta página.', cleared:'Se borraron las respuestas locales y la evidencia capturada.', removeFailed:'No se pudo borrar el borrador guardado. Tus respuestas siguen aquí.', restoreFailed:'No se pudo leer el borrador guardado. Copia o imprime tu trabajo antes de recargar; bórralo solo si deseas descartarlo.'}
-  };
+  const COPY = JSON.parse(document.getElementById('classroom-draft-messages').textContent);
   const copy = () => COPY[locale()] || COPY.en;
-  const message = name => { if (status) { status.textContent = copy()[name]; status.dataset.draftError = ['failed','removeFailed','restoreFailed'].includes(name) ? name : ''; } };
+  const message = name => { if (status) { status.textContent = copy()[name]; status.dataset.draftError = ['failed','removeFailed','restoreFailed','recovered','localClear'].includes(name) ? name : ''; } };
   new MutationObserver(() => { if (status?.dataset.draftError) message(status.dataset.draftError); }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   const captured = () => !!state && !!state.textContent.trim() && (state.hasAttribute('data-r4-no-translate') || state.dataset.qaStateReady === '1');
   function retainCapture(text, lang) {
@@ -2965,17 +3175,85 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   const fieldName = field => field.dataset.labAnswer || field.dataset.qaAnswer;
   const dirty = new Set();
   let captureDirty = false, unreadable = false;
-  function readDraft() {
-    const data = JSON.parse(localStorage.getItem(key) || '{}');
+  let expected = false, stored = false, transfer, recovered;
+  const marker = 'ap-reload:' + key;
+  if (location.protocol === 'file:') {
+    try {
+      const entry = window.navigation?.currentEntry;
+      if (entry?.key) {
+        const handoff = entry.getState();
+        if (handoff?.labDraft === key) navigation.updateCurrentEntry({state: null});
+        expected = sessionStorage.getItem(marker) === entry.key &&
+          performance.getEntriesByType('navigation')[0]?.type === 'reload';
+        sessionStorage.removeItem(marker);
+        if (expected && handoff?.labDraft === key && handoff.entry === entry.key &&
+            handoff.path === location.pathname) transfer = handoff;
+        if (!('onpageswap' in window)) window.addEventListener('pagehide', () => {
+          try {
+            if (expected || stored) sessionStorage.setItem(marker, navigation.currentEntry.key);
+          } catch {}
+        });
+        window.addEventListener('pageswap', event => {
+          try {
+            const current = navigation.currentEntry;
+            if (!event.isTrusted || event.activation?.navigationType !== 'reload' ||
+                event.activation.entry?.key !== current.key) return;
+            if (expected || stored) sessionStorage.setItem(marker, current.key);
+            else sessionStorage.removeItem(marker);
+            if (!stored || dirty.size || captureDirty || unreadable ||
+                current.getState() != null) return;
+            const packet = localStorage.getItem(key);
+            if (!packet) return;
+            localStorage.setItem(marker, '1');
+            navigation.updateCurrentEntry({state: {labDraft:key, packet,
+              entry:current.key, path:location.pathname, time:Date.now()}});
+          } catch {}
+        });
+      }
+    } catch {}
+  }
+  function recover() {
+    const handoff = transfer;
+    transfer = undefined;
+    if (localStorage[marker] === 'clear' && !(key in localStorage)) {
+      expected = false;
+      return true;
+    }
+    if (!handoff || dirty.size || captureDirty || unreadable || !Number.isFinite(handoff.time)) return false;
+    const age = Date.now() - handoff.time;
+    if (!(age >= 0 && age < 15000) || typeof handoff.packet !== 'string' ||
+        marker in localStorage || key in localStorage) return false;
+    recovered = parsePacket(handoff.packet);
+    applyDraft(recovered, true);
+    expected = false;
+    message('recovered');
+    return true;
+  }
+
+  function restoreFailed() { unreadable = true; message('restoreFailed'); }
+  function parsePacket(raw) {
+    const data = JSON.parse(raw || '{}');
     if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid draft');
     for (const field of fields) if (data[fieldName(field)] !== undefined && typeof data[fieldName(field)] !== 'string') throw new Error('Invalid answer');
     if (data.__capture !== undefined && typeof data.__capture?.text !== 'string') throw new Error('Invalid capture');
+    return data;
+  }
+  function readDraft(merging = false) {
+    const raw = localStorage.getItem(key);
+    if (merging && recovered && raw === null && !(marker in localStorage) && !(key in localStorage)) return recovered;
+    if (merging && raw === null && (expected || fields.some(field => !dirty.has(fieldName(field)) && field.value) || (!captureDirty && captured()))) throw new Error('Missing draft while merging');
+    const data = parsePacket(raw);
+    if (raw !== null) expected = false;
+    stored = raw !== null;
     unreadable = false;
     return data;
   }
-  function applyDraft(data) {
-    for (const field of fields) if (!dirty.has(fieldName(field))) field.value = data[fieldName(field)] || '';
-    if (!captureDirty) {
+  function applyDraft(data, fillGaps = false) {
+    for (const field of fields) {
+      const name = fieldName(field);
+      if (!dirty.has(name) && (!fillGaps || !field.value)) field.value = data[name] || '';
+    }
+    if (!captureDirty && (!fillGaps || !captured())) {
       if (data.__capture) retainCapture(data.__capture.text, data.__capture.lang);
       else if (captured()) retainCapture('', locale());
     }
@@ -2984,31 +3262,59 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     if (field) dirty.add(fieldName(field));
     captureDirty ||= refresh;
     try {
-      // Merge only this tab's edits into the latest stored packet. A stale tab
-      // must not replace another tab's different answer or explicit capture.
-      const latest = readDraft();
+      const latest = readDraft(true);
       const data = Object.fromEntries(fields.map(field => {
         const name = fieldName(field);
         return [name, dirty.has(name) ? field.value : latest[name] || ''];
       }));
       if (captureDirty && captured()) data.__capture = {text:state.textContent, lang:state.lang};
       else if (!captureDirty && latest.__capture) data.__capture = latest.__capture;
-      localStorage.setItem(key, JSON.stringify(data));
+      const raw = JSON.stringify(data);
+      try { localStorage.setItem(key, raw); }
+      catch (err) {
+        if (err.name !== 'QuotaExceededError' || location.protocol !== 'file:' ||
+            !(marker in localStorage)) throw err;
+        const mark = localStorage[marker];
+        localStorage.removeItem(marker);
+        try { localStorage.setItem(key, raw); }
+        catch (e) { localStorage.setItem(marker, mark); throw e; }
+      }
+      stored = true;
+      applyDraft(data, !recovered);
+      recovered = undefined;
       dirty.clear(); captureDirty = false;
       if (status?.dataset.draftError || Object.values(COPY).some(value => status?.textContent === value.cleared)) { status.textContent=''; delete status.dataset.draftError; }
-    } catch (_) { message('failed'); }
+    } catch { message('failed'); }
   }
-  try { applyDraft(readDraft()); }
-  catch (_) { unreadable = true; message('restoreFailed'); }
+  const captureSave = new MutationObserver(() => {
+    captureSave.disconnect();
+    save(null, true);
+  });
+  try {
+    const initial = readDraft();
+    applyDraft(initial);
+    if (!expected) transfer = undefined;
+    if (!Object.keys(initial).length) {
+      window.addEventListener('pageshow', () => {
+        try {
+          applyDraft(readDraft(), true);
+          if (expected && !recover()) { restoreFailed(); }
+        }
+        catch { restoreFailed(); }
+      }, {once:true});
+    }
+  } catch { restoreFailed(); }
   window.addEventListener('storage', event => {
-    if (event.key !== key && event.key !== null) return;
+    const cleared = event.key === marker && event.newValue === 'clear';
+    if (!cleared && event.key !== key && event.key !== null) return;
     try {
       if (event.storageArea !== localStorage) return;
-      // Read the latest value, not a possibly superseded queued storage event.
+      if (cleared || event.newValue === null) expected = false;
+      transfer = recovered = undefined;
+      if (status?.dataset.draftError === 'recovered') { status.textContent=''; delete status.dataset.draftError; }
       applyDraft(readDraft());
-    } catch (_) { unreadable = true; message('restoreFailed'); }
+    } catch { restoreFailed(); }
   });
-  // One owner saves the complete packet before legacy answer-only handlers run.
   document.addEventListener('input', event => {
     if (!fields.includes(event.target)) return;
     event.stopImmediatePropagation();
@@ -3019,24 +3325,29 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     if (!button || !root.contains(button)) return;
     const action = button.dataset.labAction || button.dataset.qaAction;
     if (action === 'refresh' || action === 'refresh-state') {
-      // Capture is synchronous in each native packet; persist its finished result.
-      queueMicrotask(() => save(null, true));
+      if (state) captureSave.observe(state,{childList:true});
       return;
     }
     if (action !== 'clear') return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    if (!fields.some(field => field.value) && !captured() && !unreadable) return;
+    if (!fields.some(field => field.value) && !captured() && !unreadable && !transfer) return;
     if (!window.confirm(copy().confirm)) return;
-    try { localStorage.removeItem(key); }
-    catch (_) { message('removeFailed'); return; }
-    dirty.clear(); captureDirty = false; unreadable = false;
-    for (const field of fields) field.value = '';
-    if (state) {
-      // An empty capture is intentional; do not restore or recapture live results.
-      retainCapture('', locale());
+    let retry = false;
+    try {
+      if (location.protocol === 'file:') {
+        try { localStorage.setItem(marker, 'clear'); } catch { retry = true; }
+      }
+      localStorage.removeItem(key);
+      if (retry) try { localStorage.setItem(marker, 'clear'); retry = false; } catch {}
+      transfer = recovered = undefined;
     }
-    message('cleared');
+    catch { message('removeFailed'); return; }
+    captureSave.disconnect();
+    dirty.clear(); captureDirty = false; unreadable = expected = stored = false;
+    for (const field of fields) field.value = '';
+    if (state) retainCapture('', locale());
+    message(retry ? 'localClear' : 'cleared');
     fields[0]?.focus();
   }, true);
 })();

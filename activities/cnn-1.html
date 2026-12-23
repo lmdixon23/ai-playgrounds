@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="ai-playgrounds-version" content="1.9.6">
+<meta name="ai-playgrounds-version" content="1.9.7">
 <title>CNN-1 · Be the filter | AI Playgrounds</title>
 <meta name="description" content="Student activity for the AI Playgrounds Convolution Playground: calculate one convolution, inspect edges, learn a filter, and test pooling.">
 <link rel="canonical" href="https://lmdixon23.github.io/ai-playgrounds/activities/cnn-1.html">
@@ -41,7 +41,7 @@
 <section class="hero">
 <p class="eyebrow">CNN-1 · Core Activity · 40–50 minutes</p>
 <h1>Be the filter</h1>
-<p class="lead">Your job is to be a scientist: <strong>predict what will happen, run the experiment, then explain what you saw.</strong> You will connect one hand-calculated convolution to the same operation repeated across an image.</p>
+<p class="lead">What number should the filter produce here? <strong>Calculate one output by hand before you reveal it.</strong> Compare your answer with the lab, then follow the same calculation across the image.</p>
 <p class="golden"><strong>Golden rule:</strong> a surprising result is useful evidence. Record the prediction first; then explain the discrepancy instead of rewriting the prediction.</p>
 <div class="meta-grid"><div><strong>Learning focus</strong><br>Multiply-and-sum, edges, learned filters, pooling</div><div><strong>What to submit</strong><br>Predictions, observations, one hand calculation, explanations, reflection</div><div><strong>Response storage</strong><br>Autosaves locally in this browser only</div></div>
 <p id="saveStatus" class="status" role="status" aria-live="polite">Ready. Responses save locally as you type.</p>
@@ -116,7 +116,7 @@
 </tbody></table>
 </section>
 <section class="privacy"><h2>Local response storage</h2><p>Responses save locally when browser storage is available. If saving fails, use Print / PDF before closing or reloading this page. Nothing on this activity page submits answers to AI Playgrounds. <span class="screen-only">Use <strong>Clear responses</strong> to remove the saved copy from this browser.</span></p></section>
-<footer><p>AI Playgrounds · Activity CNN-1 · Introduced in v1.5.1 · Site v1.9.6</p></footer>
+<footer><p>AI Playgrounds · Activity CNN-1 · Introduced in v1.5.1 · Site v1.9.7</p></footer>
 </main>
 <script>
 (()=>{'use strict';
@@ -159,7 +159,7 @@ load();
 </script>
 
 <!-- AI Playgrounds aggregate analytics: canonical host only; no cookies; no third-party script; DNT/GPC and opt-out respected. -->
-<script data-ai-playgrounds-analytics="v1.9.6">
+<script data-ai-playgrounds-analytics="v1.9.7">
 (function () {
   'use strict';
   var CANONICAL_HOST = 'lmdixon23.github.io';
@@ -243,14 +243,14 @@ load();
     count: function (name, title) { sendEvent(name, title); }
   };
 
-  document.addEventListener('click', function (event) {
-    var out = event.target.closest('#analytics-opt-out');
-    var inn = event.target.closest('#analytics-opt-in');
-    if (out) { event.preventDefault(); window.aiPlaygroundsAnalytics.optOut(); return; }
-    if (inn) { event.preventDefault(); window.aiPlaygroundsAnalytics.optIn(); return; }
+  document.addEventListener('click', function (e) {
+    var out = e.target.closest('#analytics-opt-out');
+    var inn = e.target.closest('#analytics-opt-in');
+    if (out) { e.preventDefault(); window.aiPlaygroundsAnalytics.optOut(); return; }
+    if (inn) { e.preventDefault(); window.aiPlaygroundsAnalytics.optIn(); return; }
     if (!enabled) return;
 
-    var link = event.target.closest('a[href]');
+    var link = e.target.closest('a[href]');
     if (link) {
       var href = link.getAttribute('href') || '';
       var app = href.match(/playgrounds\/([^/?#]+)\/?/i);
@@ -260,11 +260,11 @@ load();
     }
 
     if (PAGE_KIND === 'applet') {
-      var control = event.target.closest('main button, main [role="button"], .workspace button, .controls button');
-      if (control && !control.closest('header, nav, footer, .toolbar')) {
-        var key = 'ai-playgrounds-engaged-' + PAGE_SLUG;
-        if (storageGet(sessionStorage, key) !== '1') {
-          storageSet(sessionStorage, key, '1');
+      var c = e.target.closest('main button, main [role="button"], .workspace button, .controls button');
+      if(c && (e.isTrusted||c.__apKey) && !c.closest('header, nav, footer, .toolbar')) {
+        var k = 'ai-playgrounds-engaged-' + PAGE_SLUG;
+        if (storageGet(sessionStorage, k) !== '1') {
+          storageSet(sessionStorage, k, '1');
           sendEvent('engaged/' + clean(PAGE_SLUG), 'First substantive applet interaction: ' + clean(PAGE_SLUG));
         }
       }
@@ -275,5 +275,6 @@ load();
   sendPage();
 })();
 </script>
+
 </body>
 </html>

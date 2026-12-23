@@ -435,12 +435,13 @@
   }
   .a11y-state-grid {
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-columns: fit-content(45%) minmax(0, 1fr);
     gap: 6px 10px;
     margin: 0;
     font-size: 0.84rem;
   }
   .a11y-state-grid dt {
+    overflow-wrap: anywhere;
     color: var(--muted);
     font-weight: 700;
   }
@@ -511,13 +512,15 @@
 </style>
 <style id="learner-interface-style">
 /* Learner-facing terminology, compact glossary, and consistent action hierarchy. */
-.header-actions{align-items:center}.header-more{position:relative}.header-more>summary{list-style:none;cursor:pointer;user-select:none}.header-more>summary::-webkit-details-marker{display:none}.header-more-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:50;min-width:220px;padding:7px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 16px 35px rgba(15,23,42,.18);display:grid;gap:5px}.header-more-menu button{width:100%;text-align:left;justify-content:flex-start;white-space:normal}.key-terms-panel{padding:14px;background:var(--card);border:1px solid var(--border);border-top:0;border-radius:0 0 10px 10px}.key-terms-intro{margin:0 0 10px;color:var(--muted)}.key-terms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.key-term{padding:10px 11px;border:1px solid var(--border);border-radius:9px;background:color-mix(in srgb,var(--card) 97%,var(--accent))}.key-term dt{font-weight:800;color:var(--fg);margin:0 0 3px}.key-term dd{margin:0;color:var(--muted);font-size:.84rem;line-height:1.45}.essay-primer{margin:0 0 22px;padding:15px 17px;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--card) 96%,var(--accent));border-radius:10px}.essay-primer h2{margin:0 0 6px!important;font-size:1.05rem!important}.essay-primer p{margin:0 0 10px!important}.essay-primer h3{margin:12px 0 7px;font-size:.92rem}.essay-primer-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}.essay-primer-terms>div{padding:8px 9px;border:1px solid var(--border);border-radius:8px;background:var(--card)}.essay-primer-terms dt{font-weight:800}.essay-primer-terms dd{margin:2px 0 0;color:var(--muted);font-size:.82rem;line-height:1.4}.scenario-card .scenario-meta{line-height:1.5}.scenario-card .scenario-meta strong{display:block;margin-bottom:2px}.header-actions>.header-png,.header-actions>.header-theme,.header-actions>.header-reset,.header-more>summary{min-height:38px;display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:8px}
+.header-actions{align-items:center;position:relative}.header-more>summary{list-style:none;cursor:pointer;user-select:none}.header-more>summary::-webkit-details-marker{display:none}.header-more-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:50;min-width:220px;padding:7px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 16px 35px rgba(15,23,42,.18);display:grid;gap:5px}.header-more-menu button{width:100%;text-align:left;justify-content:flex-start;white-space:normal}.key-terms-panel{padding:14px;background:var(--card);border:1px solid var(--border);border-top:0;border-radius:0 0 10px 10px}.key-terms-intro{margin:0 0 10px;color:var(--muted)}.key-terms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.key-term{padding:10px 11px;border:1px solid var(--border);border-radius:9px;background:color-mix(in srgb,var(--card) 97%,var(--accent))}.key-term dt{font-weight:800;color:var(--fg);margin:0 0 3px}.key-term dd{margin:0;color:var(--muted);font-size:.84rem;line-height:1.45}.essay-primer{margin:0 0 22px;padding:15px 17px;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--card) 96%,var(--accent));border-radius:10px}.essay-primer h2{margin:0 0 6px!important;font-size:1.05rem!important}.essay-primer p{margin:0 0 10px!important}.essay-primer h3{margin:12px 0 7px;font-size:.92rem}.essay-primer-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}.essay-primer-terms>div{padding:8px 9px;border:1px solid var(--border);border-radius:8px;background:var(--card)}.essay-primer-terms dt{font-weight:800}.essay-primer-terms dd{margin:2px 0 0;color:var(--muted);font-size:.82rem;line-height:1.4}.scenario-card .scenario-meta{line-height:1.5}.scenario-card .scenario-meta strong{display:block;margin-bottom:2px}.header-actions>.header-png,.header-actions>.header-theme,.header-actions>.header-reset,.header-more>summary{min-height:38px;display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:8px}
 @media(max-width:720px){.essay-primer-terms{grid-template-columns:1fr}.header-actions{width:100%;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}.header-actions>button,.header-actions>.header-more,.header-more>summary{width:100%;justify-content:center}.header-more-menu{right:auto;left:0;max-width:min(290px,90vw)}.key-terms-grid{grid-template-columns:1fr}}
 /* Accessible text keeps the lab hue without changing filled controls or plots. */
 body.dark-mode{--accent-text:color-mix(in srgb,var(--fg) 80%,var(--accent))}
-body.dark-mode :is(.page-header .back,.scenario-card h3,.classroom-lab .lab-field label,.essay h2,.essay h3,.essay h4,.visual-card h4,.visual-live strong,.signature-challenge-panel strong,footer a){color:var(--accent-text)}
+body.dark-mode :is(.page-header .back,.scenario-card h3,.classroom-lab .lab-field label,.essay h2,.essay h3,.essay h4,.visual-card h4,.visual-live strong,.signature-challenge-panel strong,footer a,.for-teachers-expander>summary,.accessibility-card h3){color:var(--accent-text)}
 body.dark-mode footer a{color:var(--accent-text)!important}
-.essay h2,.key-terms-intro,.worksheet{overflow-wrap:anywhere}
+body.dark-mode .essay .aha code{background:transparent}
+.signature-challenge-panel>strong{overflow-wrap:anywhere}
+.essay h2,.key-terms-intro,.worksheet,.for-teachers{overflow-wrap:anywhere}
 #tourName{min-width:0;overflow-wrap:anywhere}
 div:has(>#tourName),div:has(>#tourNext){flex-wrap:wrap}
 .slider-block,.mode-tabs,#modeGroup,#initGroup{flex-wrap:wrap;max-width:100%}
@@ -527,7 +530,10 @@ select{min-width:0;max-width:100%}
 h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-child{min-width:0;overflow-wrap:anywhere}
 .stats-strip,div:has(>#ngViewW){flex-wrap:wrap;max-width:100%}
 @media(max-width:360px){.visual-live{box-sizing:border-box;min-width:0;white-space:normal;flex-wrap:wrap}.visual-live>span{min-width:0;overflow-wrap:anywhere}}
+body.dark-mode .learning-mode-tab[aria-selected="true"],body[data-ap-modern-parity]:not(.ap-standard-dark) .learning-mode-tab[aria-selected="false"]{color:var(--fg)}
+.learning-mode-tabs .learning-mode-tab[aria-selected="true"]{text-decoration:underline;text-underline-offset:.2em}
 </style>
+
 <style id="learning-modes-style">
 /* Product information architecture and restrained visual hierarchy. */
 .learning-deck{display:contents!important}.learning-mode-shell{margin-top:16px;border-top:1px solid var(--border);padding-top:15px}.learning-mode-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}.learning-mode-head h2{margin:0;font-size:1rem;color:var(--fg)}.learning-mode-head p{margin:2px 0 0;color:var(--muted);font-size:.82rem}.learning-mode-tools{display:flex;gap:8px;flex-wrap:wrap}.learning-mode-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:5px;background:var(--soft);border:1px solid var(--border);border-radius:14px}.learning-mode-tab{min-height:42px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:750;padding:8px 10px}.learning-mode-tab[aria-selected="true"]{background:var(--card);color:var(--accent);box-shadow:0 3px 12px rgba(15,23,42,.08)}.learning-mode-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;align-items:start}.learning-mode-panel[hidden]{display:none}.learning-mode-panel>details{margin:0!important;min-width:0}.learning-mode-panel>details.mode-wide{grid-column:1/-1}.learning-mode-panel>details>summary{background:var(--card)!important;border:1px solid var(--border)!important;border-left:4px solid color-mix(in srgb,var(--accent) 62%,var(--border))!important;border-radius:10px!important;color:var(--fg)!important;font-weight:750!important;padding:10px 12px!important}.learning-mode-panel>details[open]>summary{border-color:color-mix(in srgb,var(--accent) 55%,var(--border))!important}.learning-mode-panel .scenario-gallery-panel,.learning-mode-panel .accessibility-panel,.learning-mode-panel .classroom-lab .lab-panel{background:var(--card)!important}.scenario-card,.accessibility-card{background:color-mix(in srgb,var(--card) 97%,var(--accent))!important;box-shadow:none!important}.scenario-card.applied{background:linear-gradient(145deg,color-mix(in srgb,var(--card) 78%,var(--accent)),color-mix(in srgb,var(--card) 88%,var(--accent-2,#6366f1)))!important;border-color:var(--accent)!important;box-shadow:0 12px 28px rgba(15,23,42,.10)!important}.signature-challenge>div,.signature-challenge .signature-challenge-panel{background:linear-gradient(145deg,color-mix(in srgb,var(--card) 80%,var(--accent)),color-mix(in srgb,var(--card) 90%,var(--accent-2,#6366f1)))!important;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border))!important}.visual-card{background:linear-gradient(180deg,color-mix(in srgb,var(--card) 92%,var(--accent)),var(--card))!important}.featured-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.scenario-card button,.featured-actions button{border:0!important;border-radius:8px!important;background:var(--accent)!important;color:#fff!important;font-weight:750!important;padding:8px 11px!important}.scenario-card button:hover,.featured-actions button:hover{filter:brightness(1.05)}.copy-experiment{font-size:.82rem}.experiment-status{color:var(--muted);font-size:.78rem;min-height:1.2em;margin-top:6px}.mode-intro{grid-column:1/-1;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;color:var(--muted);font-size:.86rem}.mode-intro strong{color:var(--fg)}
@@ -536,7 +542,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 @media(max-width:820px){.learning-mode-head{align-items:flex-start;flex-direction:column}.learning-mode-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.learning-mode-panel{grid-template-columns:1fr}.learning-mode-panel>details{grid-column:1!important}.copy-experiment{width:100%}}
 </style>
 <link href="../../assets/localization-r4.css" rel="stylesheet"/>
-<meta name="ai-playgrounds-version" content="1.9.6">
+<meta name="ai-playgrounds-version" content="1.9.7">
 
 <style id="v14-version-provenance-style">
 .v14-version-provenance{max-width:1180px;margin:22px auto 10px;padding:12px 18px;border-top:1px solid var(--border,#dbe4ee);color:var(--muted,#64748b);font:12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center}
@@ -544,7 +550,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 </style>
 
 <style id="v161-localized-select-containment">@media(max-width:640px){#algoSel{width:100%!important;max-width:100%!important;min-width:0!important;}}</style></head>
-<body>
+<body id="top">
 <a class="skip-link" href="#main">Skip to applet controls</a>
 <header class="page-header">
 <div class="header-utility">
@@ -746,29 +752,29 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 <div style="margin-top:10px; padding:14px; background:var(--card); border:1px solid var(--border); border-radius:8px;">
 <p data-i18n="race-intro" style="color:var(--muted); font-size:0.85rem; margin:0 0 12px;">Both algorithms search the maze you built above, one node-expansion per tick. Watch how many cells each opens before reaching the goal: that's why "A* explores fewer nodes than BFS" is a measured result, not a slogan.</p>
 <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px; font-family:-apple-system,system-ui,sans-serif; font-size:0.85rem;">
-<label><span data-i18n="race-left">Left</span>
-<select id="raceAlgoA" style="padding:3px 6px; border:1px solid var(--border); border-radius:4px; font:inherit;">
+<label><span id="raceSideA" data-i18n="race-left">Left</span>
+<select data-r4-no-translate="" id="raceAlgoA" style="padding:3px 6px; border:1px solid var(--border); border-radius:4px; font:inherit;">
 <option selected="" value="astar">A*</option><option value="bfs">BFS</option><option value="dijkstra">Dijkstra</option><option value="greedy">Greedy best-first</option><option value="dfs">DFS</option>
 </select></label>
 <span data-i18n="race-vs" style="color:var(--muted); font-weight:600;">vs</span>
-<label><span data-i18n="race-right">Right</span>
-<select id="raceAlgoB" style="padding:3px 6px; border:1px solid var(--border); border-radius:4px; font:inherit;">
+<label><span id="raceSideB" data-i18n="race-right">Right</span>
+<select data-r4-no-translate="" id="raceAlgoB" style="padding:3px 6px; border:1px solid var(--border); border-radius:4px; font:inherit;">
 <option value="astar">A*</option><option selected="" value="bfs">BFS</option><option value="dijkstra">Dijkstra</option><option value="greedy">Greedy best-first</option><option value="dfs">DFS</option>
 </select></label>
-<button class="tp-btn" data-i18n="race-btn" id="raceBtn">▶ Race</button>
+<button class="tp-btn" data-r4-no-translate="" data-i18n="race-btn" id="raceBtn">▶ Race</button>
 <button class="tp-btn" data-i18n="race-reset" id="raceReset">↺ Reset</button>
 </div>
 <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
 <div style="text-align:center;">
-<div style="font-size:0.82rem; margin-bottom:4px; font-family:ui-monospace,monospace;"><b id="raceLabelA" style="color:var(--accent);">A*</b> · <span data-i18n="race-nodes">nodes</span> <b id="raceNA">0</b> <span id="raceStatA" style="color:var(--muted);"></span></div>
-<canvas height="224" id="raceCvA" style="border:1px solid var(--border); border-radius:6px; background:var(--card); max-width:100%;" width="320"></canvas>
+<div id="raceStateA" style="font-size:0.82rem; margin-bottom:4px; font-family:ui-monospace,monospace;"><b data-r4-no-translate="" id="raceLabelA" style="color:var(--accent-text, var(--accent));">A*</b> · <span data-i18n="race-nodes">nodes</span> <b id="raceNA">0</b> <span data-r4-no-translate="" id="raceStatA" style="color:var(--muted);"></span></div>
+<canvas aria-labelledby="raceSideA raceLabelA" aria-describedby="raceStateA raceResult" height="224" id="raceCvA" style="border:1px solid var(--border); border-radius:6px; background:var(--card); max-width:100%;" width="320"></canvas>
 </div>
 <div style="text-align:center;">
-<div style="font-size:0.82rem; margin-bottom:4px; font-family:ui-monospace,monospace;"><b id="raceLabelB" style="color:var(--accent);">BFS</b> · <span data-i18n="race-nodes">nodes</span> <b id="raceNB">0</b> <span id="raceStatB" style="color:var(--muted);"></span></div>
-<canvas height="224" id="raceCvB" style="border:1px solid var(--border); border-radius:6px; background:var(--card); max-width:100%;" width="320"></canvas>
+<div id="raceStateB" style="font-size:0.82rem; margin-bottom:4px; font-family:ui-monospace,monospace;"><b data-r4-no-translate="" id="raceLabelB" style="color:var(--accent-text, var(--accent));">BFS</b> · <span data-i18n="race-nodes">nodes</span> <b id="raceNB">0</b> <span data-r4-no-translate="" id="raceStatB" style="color:var(--muted);"></span></div>
+<canvas aria-labelledby="raceSideB raceLabelB" aria-describedby="raceStateB raceResult" height="224" id="raceCvB" style="border:1px solid var(--border); border-radius:6px; background:var(--card); max-width:100%;" width="320"></canvas>
 </div>
 </div>
-<div id="raceResult" style="margin-top:12px; text-align:center; font-size:0.92rem; font-weight:600; min-height:1.4em;"></div>
+<div data-r4-no-translate="" id="raceResult" style="margin-top:12px; text-align:center; font-size:0.92rem; font-weight:600; min-height:1.4em;"></div>
 </div>
 </details>
 <!-- Supporting learning component. -->
@@ -816,24 +822,24 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 </summary>
 <div style="margin-top:8px; padding:12px 14px; background:var(--card); border:1px solid var(--border); border-radius:6px; font-size:0.88rem; line-height:1.5;">
 <div class="ws-q" id="ws1">
-<p style="margin:0 0 4px;"><strong>Q1.</strong> <span data-i18n="ws1q">BFS on the demo maze. Is the path BFS finds always the shortest?</span></p>
+<p style="margin:0 0 4px;"><strong>Q1.</strong> <span data-i18n="ws1q">On a grid where every move costs one, what does BFS guarantee if it finds a route?</span></p>
 <div class="ws-opts" style="display:flex; flex-direction:column; gap:4px; margin:4px 0;">
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="0"/> <span data-i18n="ws1o0">No: BFS finds a path quickly, but not necessarily the shortest one.</span></label>
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="1"/> <span data-i18n="ws1o1">Yes: BFS expands in rings by distance, so it reaches the goal by a shortest path on an unweighted grid.</span></label>
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="2"/> <span data-i18n="ws1o2">Only when the maze has no walls: walls break BFS's guarantee.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="0"/> <span data-i18n="ws1o0">It always visits fewer cells than A*.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="1"/> <span data-i18n="ws1o1">The route uses the fewest steps, even if another route ties.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="2"/> <span data-i18n="ws1o2">It finds the shortest route only if there are no walls.</span></label>
 </div>
 <button class="step-btn" data-i18n="ws-check" id="ws1btn" data-r4-no-translate>Check</button>
-<span id="ws1fb" style="margin-left:6px; font-family:ui-monospace,monospace; font-size:0.85rem;"></span>
+<span id="ws1fb" role="status" aria-atomic="true" style="display:block; color:var(--fg); line-height:1.5; overflow-wrap:anywhere;"></span>
 </div>
 <div class="ws-q" id="ws2" style="margin-top:10px;">
-<p style="margin:0 0 4px;"><strong>Q2.</strong> <span data-i18n="ws2q">Same maze, DFS. Compared to BFS's path length, DFS finds a path that is:</span></p>
+<p style="margin:0 0 4px;"><strong>Q2.</strong> <span data-i18n="ws2q">On the same grid, what can happen to the first route DFS finds?</span></p>
 <div class="ws-opts" style="display:flex; flex-direction:column; gap:4px; margin:4px 0;">
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="0"/> <span data-i18n="ws2o0">Always shorter: diving deep reaches the goal by a more direct route.</span></label>
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="1"/> <span data-i18n="ws2o1">The same length: any path-finder returns the same path on one maze.</span></label>
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="2"/> <span data-i18n="ws2o2">Often longer: DFS commits to one direction, so its first path is rarely shortest.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="0"/> <span data-i18n="ws2o0">It must be shorter because DFS goes deeper first.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="1"/> <span data-i18n="ws2o1">It must match the BFS route exactly.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="2"/> <span data-i18n="ws2o2">It can be longer than the BFS route.</span></label>
 </div>
 <button class="step-btn" data-i18n="ws-check" id="ws2btn" data-r4-no-translate>Check</button>
-<span id="ws2fb" style="margin-left:6px; font-family:ui-monospace,monospace; font-size:0.85rem;"></span>
+<span id="ws2fb" role="status" aria-atomic="true" style="display:block; color:var(--fg); line-height:1.5; overflow-wrap:anywhere;"></span>
 </div>
 <div class="ws-q" id="ws3" style="margin-top:10px;">
 <p style="margin:0 0 4px;"><strong>Q3.</strong> <span data-i18n="ws3q">On the same road-only maze, must Manhattan A* visit fewer nodes than BFS?</span></p>
@@ -843,7 +849,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 <label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws3" type="radio" value="2"/> <span data-i18n="ws3o2">Yes. A* never explores away from the goal.</span></label>
 </div>
 <button class="step-btn" data-i18n="ws-check" id="ws3btn" data-r4-no-translate>Check</button>
-<span id="ws3fb" style="margin-left:6px; font-family:ui-monospace,monospace; font-size:0.85rem;"></span>
+<span id="ws3fb" role="status" aria-atomic="true" style="display:block; color:var(--fg); line-height:1.5; overflow-wrap:anywhere;"></span>
 </div>
 </div>
 </details>
@@ -857,15 +863,15 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 <div class="lab-grid">
 <div class="lab-field">
 <label for="lab-predict"><span data-lab-en="Predict" data-lab-zh="预测">Predict</span></label>
-<textarea data-lab-answer="predict" data-lab-en="Before running, which algorithm will visit fewer cells on this maze, and why?" data-lab-zh="运行前，哪种算法会访问更少格子？为什么？" id="lab-predict" placeholder="Before running, which algorithm will visit fewer cells on this maze, and why?"></textarea>
+<textarea data-lab-answer="predict" data-lab-en="On this maze, will BFS or A* visit fewer cells, or will they tie? What makes you think so?" data-lab-zh="在这个迷宫中，BFS 和 A* 哪个访问的格子更少，还是一样多？为什么？" id="lab-predict" placeholder="On this maze, will BFS or A* visit fewer cells, or will they tie? What makes you think so?"></textarea>
 </div>
 <div class="lab-field">
 <label for="lab-observe"><span data-lab-en="Observe" data-lab-zh="观察">Observe</span></label>
-<textarea data-lab-answer="observe" data-lab-en="Run at least two algorithms. Record path length, visited nodes, and one visible frontier pattern." data-lab-zh="至少运行两种算法。记录路径长度、访问节点数，以及一个可见的前沿模式。" id="lab-observe" placeholder="Run at least two algorithms. Record path length, visited nodes, and one visible frontier pattern."></textarea>
+<textarea data-lab-answer="observe" data-lab-en="Run BFS and A* on the same maze. Record nodes visited and path length. How did each search spread across the map?" data-lab-zh="在同一迷宫中运行 BFS 和 A*。记录访问的节点数和路径长度。两种搜索分别是怎样扩展的？" id="lab-observe" placeholder="Run BFS and A* on the same maze. Record nodes visited and path length. How did each search spread across the map?"></textarea>
 </div>
 <div class="lab-field">
 <label for="lab-explain"><span data-lab-en="Explain" data-lab-zh="解释">Explain</span></label>
-<textarea data-lab-answer="explain" data-lab-en="What did the heuristic change in the search process?" data-lab-zh="启发式在搜索过程中改变了什么？" id="lab-explain" placeholder="What did the heuristic change in the search process?"></textarea>
+<textarea data-lab-answer="explain" data-lab-en="Which cell did the searches visit in a different order? Use the queue or the A* estimate to explain the order. If the visits matched, why might that happen?" data-lab-zh="两个搜索访问哪个格子的先后顺序不同？用队列或 A* 的估计值解释顺序。如果相同，可能是什么原因？" id="lab-explain" placeholder="Which cell did the searches visit in a different order? Use the queue or the A* estimate to explain the order. If the visits matched, why might that happen?"></textarea>
 </div>
 <div class="lab-field">
 <label for="lab-transfer"><span data-lab-en="Transfer" data-lab-zh="迁移">Transfer</span></label>
@@ -1109,16 +1115,16 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       'ws-summary': '📝 Worksheet (3 questions)',
       'ws-check': 'Check',
       'ws-pick': 'Pick an answer first.',
-      'ws1q': 'BFS on the demo maze. Is the path BFS finds always the shortest?',
-      'ws2q': 'Same maze, DFS. Compared to BFS\'s path length, DFS finds a path that is:',
+      'ws1q': "On a grid where every move costs one, what does BFS guarantee if it finds a route?",
+      'ws2q': "On the same grid, what can happen to the first route DFS finds?",
       'ws3q': 'On the same road-only maze, must Manhattan A* visit fewer nodes than BFS?',
       // --- MCQ: worksheet option labels (ws{n}o{i}) ---
-      'ws1o0': 'No: BFS finds a path quickly, but not necessarily the shortest one.',
-      'ws1o1': 'Yes: BFS expands in rings by distance, so it reaches the goal by a shortest path on an unweighted grid.',
-      'ws1o2': 'Only when the maze has no walls: walls break BFS\'s guarantee.',
-      'ws2o0': 'Always shorter: diving deep reaches the goal by a more direct route.',
-      'ws2o1': 'The same length: any path-finder returns the same path on one maze.',
-      'ws2o2': 'Often longer: DFS commits to one direction, so its first path is rarely shortest.',
+      'ws1o0': "It always visits fewer cells than A*.",
+      'ws1o1': "The route uses the fewest steps, even if another route ties.",
+      'ws1o2': "It finds the shortest route only if there are no walls.",
+      'ws2o0': "It must be shorter because DFS goes deeper first.",
+      'ws2o1': "It must match the BFS route exactly.",
+      'ws2o2': "It can be longer than the BFS route.",
       'ws3o0': 'No. A* can save work, but both may visit the same number.',
       'ws3o1': 'Yes. A* always visits fewer nodes.',
       'ws3o2': 'Yes. A* never explores away from the goal.',
@@ -1126,20 +1132,20 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       'tour0name': 'BFS vs A*: same maze, different work',
       'tour0desc': 'Small grid, demo maze, BFS. Record visited nodes, then compare A* on the unchanged maze. Both return shortest paths here; measure any difference in work.',
       'tour1name': 'DFS trap: fast path is not best path',
-      'tour1desc': "Small grid, maze layout, DFS. Run after BFS and compare path length. On this fixed grid and neighbor order, DFS can reach the goal after relatively few expansions while returning a longer route. That does not make DFS generally faster.",
+      'tour1desc': 'Apply creates a new small maze with DFS selected. Run DFS, then select BFS without changing the map. Compare path lengths and visited nodes; DFS can return a longer route, but one run does not establish a general speed ranking.',
       'tour2name': 'A* with Manhattan: compare search work',
       'tour2desc': 'Small grid, demo maze, A* with Manhattan. Compare path length and visited nodes with BFS. Both return shortest paths here; visited counts depend on the map.',
       'tour3name': 'Weighted A*: may focus more, no longer guaranteed',
       'tour3desc': 'Medium grid, A* with 1.5× Manhattan. The search may visit fewer cells, but overestimation removes the guarantee that the returned path has minimum cost.',
       'tour4name': 'Weighted terrain: BFS ignores cost, Dijkstra does not',
-      'tour4desc': 'Small grid, zero heuristic, mud paint selected. Add a mud corridor and compare BFS with Dijkstra. BFS counts steps; Dijkstra counts cost.',
+      'tour4desc': 'Small grid, zero heuristic, mud paint selected. Paint mud (cost 3), then compare BFS and Dijkstra on the same map. BFS minimizes steps; Dijkstra minimizes total cost and may still cross mud if that is cheapest.',
       // worksheet answer-feedback (ws{n}ok / ws{n}no) ---
-      'ws1ok': "Correct. BFS explores in concentric rings (FIFO queue). The first time it reaches the goal, the path length equals the minimum number of edges from start. On uniform-cost grids, that's the shortest path: guaranteed.",
-      'ws1no': "Try 'yes'. BFS expands by distance from start, so the first time it touches the goal, that's the shortest path on an unweighted graph.",
-      'ws2ok': "Correct. DFS uses a stack (LIFO) and commits to one direction until it hits a dead end. The first path it finds is usually NOT shortest: DFS isn't designed for optimality, just for finding a path quickly.",
-      'ws2no': "Try 'often longer'. DFS dives deep along one direction first; the first path it finds is rarely the shortest.",
+      'ws1ok': "BFS visits cells by distance in steps. It reaches every closer layer before a farther one.",
+      'ws1no': "Mark every cell one step from the start. Which layer does the queue process next?",
+      'ws2ok': "DFS follows a branch before trying alternatives. It can reach the goal before exploring a shortcut.",
+      'ws2no': "Imagine a fork with a short route and a long one. Which route would a stack try first?",
       'ws3ok': "Correct. f = g + h guides A*. Both find a shortest path on this road-only grid; a single corridor can give equal visited counts.",
-      'ws3no': "Try 'No'. A shortest-path guarantee does not guarantee fewer visited nodes.",
+      'ws3no': "Try a corridor with no branches. Which cells can A* skip? Compare path length and visited cells separately.",
       // tooltip translations (via data-i18n-title)
       'algo-title': 'Choose which search algorithm to run. Each visits cells in a different order.',
       'size-title': 'Smaller grids fit on one screen and are easier to inspect step-by-step. Large grids show the algorithms\' asymptotic behavior.',
@@ -1216,16 +1222,16 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       'ws-summary': '📝 练习题(3 题)',
       'ws-check': '核对',
       'ws-pick': '请先选择一个答案。',
-      'ws1q': 'BFS 在示例迷宫上运行。BFS 找到的路径总是最短的吗?',
-      'ws2q': '同一迷宫,改用 DFS。与 BFS 的路径长度相比,DFS 找到的路径:',
+      'ws1q': "在每步成本都为 1 的网格上，如果 BFS 找到路线，它能保证什么？",
+      'ws2q': "在同一网格上，DFS 找到的第一条路线可能怎样？",
       'ws3q': '在同一个只有道路和墙的迷宫中，曼哈顿 A* 一定比 BFS 访问更少节点吗？',
       // --- MCQ: 练习题选项(ws{n}o{i})---
-      'ws1o0': '不--BFS 能快速找到一条路径,但不一定是最短的。',
-      'ws1o1': '是--BFS 按距离一圈圈向外扩展,所以在无权网格上它会沿最短路径到达终点。',
-      'ws1o2': '只有迷宫没有墙时才是--墙会破坏 BFS 的保证。',
-      'ws2o0': '总是更短--一头扎到底会沿更直接的路线到达终点。',
-      'ws2o1': '长度相同--在同一个迷宫上任何寻路算法都返回相同的路径。',
-      'ws2o2': '通常更长--DFS 锁定一个方向,所以它的第一条路很少是最短的。',
+      'ws1o0': "它访问的格子总比 A* 少。",
+      'ws1o1': "路线的步数最少，可能有其他路线与它并列。",
+      'ws1o2': "只有没有墙时才能找到最短路线。",
+      'ws2o0': "DFS 先向深处搜索，所以路线一定更短。",
+      'ws2o1': "它必须与 BFS 的路线完全相同。",
+      'ws2o2': "它可能比 BFS 的路线长。",
       'ws3o0': '不一定。A* 可以减少工作，但两者也可能访问相同数量的节点。',
       'ws3o1': '是。A* 总是访问更少节点。',
       'ws3o2': '是。A* 从不向远离目标的方向探索。',
@@ -1233,20 +1239,20 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       'tour0name': 'BFS 在小网格上:最短路径,但工作量大',
       'tour0desc': '小网格、示例迷宫、BFS。记录访问数量，再在不变的迷宫上比较 A*。两者在这里都返回最短路径；测量工作量差异。',
       'tour1name': 'DFS 能找到一条路,但常常是糟糕的',
-      'tour1desc': '同一网格,DFS。运行。在固定网格和邻居顺序下，DFS 可能在扩展较少节点后到达目标，却返回更长路线。这不表示 DFS 一般更快；它找到的是一条路，不一定是最短路。',
+      'tour1desc': '应用会生成一个新的小迷宫并选择 DFS。先运行 DFS，再在不改变地图的情况下选择 BFS。比较路径长度和访问节点数；DFS 可能返回更长路线，但单次运行不能说明哪种算法一般更快。',
       'tour2name': '曼哈顿 A*：比较搜索工作量',
       'tour2desc': '小网格、示例迷宫、曼哈顿 A*。与 BFS 比较路径长度和访问节点数。两者在这里都返回最短路径；访问数量取决于地图。',
       'tour3name': '加权 A*：可能更聚焦，但不再保证最优',
       'tour3desc': '同样的 A*,但启发式 = 1.5× 曼哈顿(会高估)。它可能访问更少节点，但返回路径不再保证具有最低代价。最优性保证要求满足相应的启发式条件。',
       'tour4name': '迪杰斯特拉 = 零启发式的 A*',
-      'tour4desc': 'A* 中把启发式设为零就成了纯粹的 Dijkstra。在无权网格上它表现得像 BFS。试着画一些泥地(代价 3)--Dijkstra 会绕开它,而 BFS 不会。',
+      'tour4desc': '小网格、零启发式，并已选择泥地画笔。画一些泥地（代价 3），再在同一地图上比较 BFS 与 Dijkstra。BFS 最小化步数；Dijkstra 最小化总代价，如果穿过泥地最便宜，它仍会走泥地。',
       // 练习题答案反馈(ws{n}ok / ws{n}no)---
-      'ws1ok': '正确。BFS 以一圈圈同心环的方式探索(FIFO 队列)。它第一次到达终点时,路径长度就等于从起点出发的最少边数。在均匀代价网格上,这就是最短路径--有保证。',
-      'ws1no': '试试"yes"。BFS 按到起点的距离扩展,所以它第一次碰到终点时,在无权图上那就是最短路径。',
-      'ws2ok': '正确。DFS 使用栈(LIFO),会沿一个方向一直走到死路。它找到的第一条路通常不是最短的--DFS 的设计目标不是最优,而是快速找到一条路。',
-      'ws2no': '试试"often longer"。DFS 先沿一个方向一头扎到底;它找到的第一条路很少是最短的。',
+      'ws1ok': "BFS 按步数逐层访问格子，先访问近的一层，再访问远的一层。",
+      'ws1no': "标出离起点一步的所有格子。队列接着会处理哪一层？",
+      'ws2ok': "DFS 先沿一个分支深入。它可能先到达目标，之后才有机会探索捷径。",
+      'ws2no': "想象岔路口有一长一短两条路线。栈会先尝试哪一条？",
       'ws3ok': '正确。f = g + h 引导 A*。在只有道路和墙的网格上，两者都找到最短路径；单一走廊中的访问数量可以相同。',
-      'ws3no': '试试“不一定”。保证最短路径不等于保证访问更少节点。',
+      'ws3no': "试试一条没有岔路的走廊。A* 能跳过哪些格子？分别比较路径长度和访问的格子数。",
       // tooltip translations
       'algo-title': '选择要运行的搜索算法。每种算法访问格子的顺序不同。',
       'size-title': '小网格能在一屏内显示完整,便于逐步检查。大网格更能展示算法的渐近行为。',
@@ -1330,12 +1336,30 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       });
       const saved = (() => { try { return localStorage.getItem('teacher-notes-open'); } catch (_) { return null; } })();
       const shouldOpen = tp === '1' || saved === '1';
-      document.querySelectorAll('details.for-teachers-expander').forEach(d => {
-        d.open = shouldOpen;
-        d.addEventListener('toggle', () => {
-          try { localStorage.setItem('teacher-notes-open', d.open ? '1' : '0'); } catch (_) {}
-        });
+      const teacherNotes = [...document.querySelectorAll('details.for-teachers-expander')];
+      const teacherLabels = new WeakMap();
+      const labelTeacher = d => {
+        const zh = d.closest('[data-essay-lang="zh"]');
+        const text = zh
+          ? (d.open ? '▾ 收起教师说明（讨论提示与课程联系）' : '▸ 展开教师说明（讨论提示与课程联系）')
+          : (d.open ? '▾ Hide teacher notes (discussion prompts + curriculum)' : '▸ Show teacher notes (discussion prompts + curriculum)');
+        const summary = d.querySelector('summary');
+        if (teacherLabels.get(summary) !== text) {
+          summary.textContent = text;
+          teacherLabels.set(summary, text);
+        }
+      };
+      teacherNotes.forEach(d => { d.open = shouldOpen; labelTeacher(d); });
+      const saveTeacher = open => {
+        try { localStorage.setItem('teacher-notes-open', open ? '1' : '0'); } catch (_) {}
+      };
+      const syncTeacher = new MutationObserver(records => {
+        const open = records[records.length - 1].target.open;
+        teacherNotes.forEach(d => { if (d.open !== open) d.open = open; labelTeacher(d); });
+        saveTeacher(open);
       });
+      teacherNotes.forEach(d => syncTeacher.observe(d, {attributes:true, attributeFilter:['open']}));
+      if (shouldOpen) saveTeacher(true);
     }
   } catch (_) {}
   document.getElementById('exportPng').addEventListener('click', () => {
@@ -1348,7 +1372,8 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     if (e.code === 'Space' && !e.defaultPrevented &&
         !e.target.closest('button, summary, a, input, textarea, select, [contenteditable], [role="button"], [role="tab"]')) {
       e.preventDefault();
-      document.getElementById('runBtn').click();
+      const b=document.getElementById('runBtn');b.__apKey=e.isTrusted;
+      try { b.click(); } finally { delete b.__apKey; }
     }
   });
 
@@ -1384,16 +1409,18 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   // frontierData mirrors what the active algorithm has in its data structure (in pop-order).
   // Each entry: {r, c, g, h, f, note}. UI reads this to render the inspection table.
   let frontierData = { algo: '', entries: [] };
-  // Snapshots for the replay scrubber: one entry per yielded step.
-  let history = []; // each entry: {visited:Set, frontier:Set, path:[], frontierEntries, nVis}
+  // Replay frames include each yielded step and the complete terminal result.
+  let history = []; // Complete searchView() snapshots; generator locals stay live.
   let path = [];
   let running = false;
+  let runEpoch = 0;
   let dragMode = null;
 
   function key(r, c) { return r * COLS + c; }
   function inBounds(r, c) { return r >= 0 && r < ROWS && c >= 0 && c < COLS; }
 
   function draw() {
+    ctx.lineWidth = 1;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
@@ -1726,6 +1753,9 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     return null;
   }
   function clearSearch() {
+    // Invalidate suspended runs before a reset can start a replacement search.
+    runEpoch++;
+    running = false;
     visited = new Set(); frontier = new Set(); path = [];
     frontierData = { algo: '', entries: [] };
     history = [];
@@ -1735,6 +1765,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     // Drop any paused step generator: its state is stale once we reset.
     if (typeof stepGen !== 'undefined') stepGen = null;
     paused = false;
+    replayMode = false;
     { const g = document.getElementById('pfScrubGroup'); if (g) g.style.visibility = 'hidden'; const lv = document.getElementById('pfLive'); if (lv) lv.disabled = true; }
     document.getElementById('replaySlider').value = 0;
     document.getElementById('replaySlider').max = 0;
@@ -1742,6 +1773,12 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     { const tc = document.getElementById('tpCount'); if (tc) tc.textContent = 'idle'; }
     refreshRunBtn();
     renderFrontierTable();
+  }
+  function stateText(source, values = {}) {
+    const data = window.__AI_PLAYGROUNDS_R4_LOCALES?.['search-pathfinding'] || {};
+    const lang = document.documentElement.lang;
+    const copy = data.stateCopy?.[lang]?.[source] || data[lang]?.strings?.[source] || source;
+    return copy.replace(/\{(\w+)\}/g, (_, key) => values[key]);
   }
   function resultText(id,value){
     const el=document.getElementById(id);
@@ -1755,16 +1792,27 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     const lang=document.documentElement.lang;
     const labels=window.__AI_PLAYGROUNDS_R4_LOCALES?.['search-pathfinding']?.labels?.[lang]||STRINGS[lang]||STRINGS.en;
     document.querySelectorAll('.stats-strip [data-i18n],.legend-strip [data-i18n],[data-i18n=ws-check]').forEach(el=>el.textContent=labels[el.dataset.i18n]);
+    renderFrontierTable();
   });
-  // Snapshot the search state. Deep-clones the sets so history scrubbing doesn't alias live state.
+  // Store the complete displayed search state without aliasing its mutable sets.
+  function searchView() {
+    return {
+      visited: new Set(visited), frontier: new Set(frontier), path: path.slice(),
+      frontierAlgo: frontierData.algo, frontierEntries: frontierData.entries.slice(),
+      status: document.getElementById('status').dataset.result,
+      pathLabel: document.getElementById('nPath').dataset.result,
+    };
+  }
+  function restoreSearchView(snap) {
+    visited = new Set(snap.visited); frontier = new Set(snap.frontier);
+    path = snap.path.slice();
+    frontierData = { algo: snap.frontierAlgo, entries: snap.frontierEntries.slice() };
+    document.getElementById('nVis').textContent = visited.size;
+    resultText('status', snap.status); resultText('nPath', snap.pathLabel);
+    draw(); renderFrontierTable();
+  }
   function snapshot() {
-    history.push({
-      visited: new Set(visited),
-      frontier: new Set(frontier),
-      path: path.slice(),
-      frontierEntries: frontierData.entries.slice(),
-      nVis: visited.size,
-    });
+    history.push(searchView());
     const s = document.getElementById('replaySlider');
     s.max = history.length - 1;
     if (!replayMode) {
@@ -1779,7 +1827,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     const tbody = document.getElementById('frontierTbody');
     const ct = document.getElementById('frontierCount');
     const entries = frontierData.entries;
-    ct.textContent = entries.length ? `- ${entries.length} entries` : '';
+    ct.textContent = entries.length ? stateText('- {count} entries', {count: entries.length}) : '';
     if (entries.length === 0) {
       tbody.innerHTML = '<tr><td colspan="5" style="padding:8px 12px; color:var(--muted); font-style:italic;">(empty)</td></tr>';
       return;
@@ -1833,20 +1881,30 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       resultText('status','no path');
     }
     stepGen = null;
-    draw();
+    snapshot();
+    draw(); renderFrontierTable();
   }
   document.getElementById('runBtn').addEventListener('click', async () => {
     // Toggle: if currently running, pause. Else start/resume.
     if (running) { paused = true; return; }
-    // Replay mode → resuming live wipes the replay state.
-    if (replayMode) { replayMode = false; document.getElementById('replayCount').textContent = 'live'; }
+    // Resume the generator from its latest state, never the selected past frame.
+    if (replayMode) {
+      restoreSearchView(history[history.length - 1]);
+      replayMode = false;
+      document.getElementById('replaySlider').value = history.length - 1;
+      document.getElementById('replayCount').textContent = 'live';
+      document.getElementById('tpCount').textContent = 'live';
+      document.getElementById('pfLive').disabled = true;
+    }
     if (stepGen === null) { clearSearch(); stepGen = newGen(); }
     running = true;
     paused = false;
     refreshRunBtn();
     resultText('status','searching…');
     let result = null; let step = 0;
+    const epoch = runEpoch;
     while (true) {
+      if (epoch !== runEpoch) return;
       if (paused) break;
       const {value, done} = stepGen.next();
       if (done) { result = value; break; }
@@ -1865,6 +1923,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     running = false;
     if (paused) {
       resultText('status','paused');
+      if (history.length) history[history.length - 1] = searchView();
       paused = false;
       draw();
       renderFrontierTable();
@@ -1891,8 +1950,8 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     if (done) {
       finishSearch(value);
     } else {
-      snapshot();
       resultText('status','paused (step mode)');
+      snapshot();
       draw();
       renderFrontierTable();
     }
@@ -1908,18 +1967,12 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     if (!snap) return;
     replayMode = true;
     { const lv = document.getElementById('pfLive'); if (lv) lv.disabled = (idx === history.length - 1); }
-    // Apply snapshot to live state: non-destructive (drawing only).
-    visited = new Set(snap.visited);
-    frontier = new Set(snap.frontier);
-    path = snap.path.slice();
-    frontierData.entries = snap.frontierEntries.slice();
-    document.getElementById('nVis').textContent = snap.nVis;
+    // Restore matching numbers, status and geometry for the selected frame.
+    restoreSearchView(snap);
     document.getElementById('replayCount').textContent =
       idx === history.length - 1 ? 'live' : `step ${idx + 1} of ${history.length}`;
     { const tc = document.getElementById('tpCount'); if (tc) tc.textContent =
         idx === history.length - 1 ? 'live' : `step ${idx + 1} of ${history.length}`; }
-    draw();
-    renderFrontierTable();
   });
 
   // ===== Unified transport bar: universal step-back + restart =====
@@ -2092,7 +2145,9 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   }
   // Rebuild the grid for a new size preset. Re-applies the demo maze afterward.
   function applySize(name) {
-    const preset = SIZE_PRESETS[name] || SIZE_PRESETS.small;
+    const size = Object.prototype.hasOwnProperty.call(SIZE_PRESETS, name) ? name : 'small';
+    const preset = SIZE_PRESETS[size];
+    $('sizeSel').value = size;
     COLS = preset.COLS; ROWS = preset.ROWS; CELL = preset.CELL;
     canvas.width = COLS * CELL; canvas.height = ROWS * CELL;
     grid = Array.from({length: ROWS}, () => Array(COLS).fill(EMPTY));
@@ -2203,7 +2258,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   document.getElementById('shareLink').addEventListener('click', async () => {
     const params = new URLSearchParams();
     params.set('algo', $('algoSel').value);
-    const url = `${location.origin}${location.pathname}?${params.toString()}`;
+    const url = `${location.origin}${location.pathname}?lang=${document.documentElement.lang.slice(0, 2)}&${params.toString()}`;
     try {
       await navigator.clipboard.writeText(url);
       const btn = document.getElementById('shareLink');
@@ -2344,43 +2399,35 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   }
   renderScenarioGallery();
 
-  // Worksheet/lab mode: 3 questions with instant ✓/✗ feedback.
-  // Bilingual feedback helper: ws{n}ok / ws{n}no with English inline fallback.
-  function wsMsg(key, en) {
-    const L = (document.documentElement.lang || 'en');
-    return (STRINGS[L] && STRINGS[L][key]) || en;
-  }
-  // MCQ: each question is graded by the selected radio's index, not typed text.
-  // `correct` is the index of the right option (language-agnostic). ok/no are the
-  // existing bilingual feedback keys, with an English inline fallback via wsMsg.
-  const WORKSHEET = [
-    { correct: 1,
-      ok:  ['ws1ok', "Correct. BFS explores in concentric rings (FIFO queue). The first time it reaches the goal, the path length equals the minimum number of edges from start. On uniform-cost grids, that's the shortest path: guaranteed."],
-      no:  ['ws1no', "Try 'yes'. BFS expands by distance from start, so the first time it touches the goal, that's the shortest path on an unweighted graph."] },
-    { correct: 2,
-      ok:  ['ws2ok', "Correct. DFS uses a stack (LIFO) and commits to one direction until it hits a dead end. The first path it finds is usually NOT shortest: DFS isn't designed for optimality, just for finding a path quickly."],
-      no:  ['ws2no', "Try 'often longer'. DFS dives deep along one direction first; the first path it finds is rarely the shortest."] },
-    { correct: 0,
-      ok:  ['ws3ok', "Correct. f = g + h guides A*. Both find a shortest path on this road-only grid; a single corridor can give equal visited counts."],
-      no:  ['ws3no', "Try 'No'. A shortest-path guarantee does not guarantee fewer visited nodes."] },
-  ];
-  WORKSHEET.forEach((q, i) => {
-    const n = i + 1;
-    $(`ws${n}btn`).addEventListener('click', () => {
-      const fb = $(`ws${n}fb`);
-      const picked = document.querySelector(`input[name="ws${n}"]:checked`);
-      if (!picked) {
-        fb.textContent = wsMsg('ws-pick', 'Pick an answer first.');
-        fb.style.color = 'var(--muted)';
-        return;
-      }
-      const ok = Number(picked.value) === q.correct;
-      const [key, en] = ok ? q.ok : q.no;
+  // Compare the option value, then render the localized feedback for that choice.
+  const worksheetAnswers = [1, 2, 0];
+  worksheetAnswers.forEach((answer, i) => {
+    const id = 'ws' + (i + 1);
+    const feedback = $(id + 'fb');
+    const nameVerdict = () => {
+      const mark = feedback.querySelector('[role=img]');
+      if (!mark) return;
+      const labels = {en:['Correct','Try again'], zh:['正确','请再试一次'],
+        vi:['Đúng','Hãy thử lại'], es:['Correcto','Inténtalo de nuevo']};
+      const lang = document.documentElement.lang.split('-')[0];
+      mark.setAttribute('aria-label', (labels[lang] || labels.en)[mark.textContent === '✓' ? 0 : 1]);
+    };
+    new MutationObserver(nameVerdict).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+    $(id).addEventListener('change', () => feedback.replaceChildren());
+    $(id + 'btn').addEventListener('click', () => {
+      const choice = $(id).querySelector('input:checked');
+      const correct = choice && Number(choice.value) === answer;
+      const key = choice ? id + (correct ? 'ok' : 'no') : 'ws-pick';
       const message = document.createElement('span');
       message.dataset.i18n = key;
-      message.textContent = wsMsg(key, en);
-      fb.replaceChildren(ok ? '✓ ' : '✗ ', message);
-      fb.style.color = ok ? '#16a34a' : '#dc2626';
+      const lang = document.documentElement.lang.split('-')[0];
+      message.textContent = (STRINGS[lang] || STRINGS.en)[key];
+      if (!choice) return feedback.replaceChildren(message);
+      const mark = document.createElement('span');
+      mark.setAttribute('role', 'img');
+      mark.textContent = correct ? '✓' : '✗';
+      feedback.replaceChildren(mark, ' ', message);
+      nameVerdict();
     });
   });
 
@@ -2447,19 +2494,23 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 
     function draw(ctx, cv, s) {
       const W = cv.width, H = cv.height, cw = W / COLS, ch = H / ROWS;
-      const cBg = getCSS('--card') || '#ffffff', cV = getCSS('--visited') || '#dbeafe',
+      const cBg = getCSS('--empty') || '#ffffff', cV = getCSS('--visited') || '#dbeafe',
             cF = getCSS('--frontier') || '#f59e0b', cWa = getCSS('--wall') || '#334155',
-            cS = getCSS('--start') || '#16a34a', cG = getCSS('--goal') || '#dc2626';
+            cS = getCSS('--start') || '#16a34a', cG = getCSS('--goal') || '#dc2626',
+            cM = getCSS('--mud'), cWater = getCSS('--water');
       ctx.fillStyle = cBg; ctx.fillRect(0, 0, W, H);
       for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-        const k = key(r, c); let f = null;
-        if (grid[r][c] === WALL) f = cWa;
-        else if (s.visited.has(k)) f = cV;
-        if (s.inFront.has(k)) f = cF;
-        if (f) { ctx.fillStyle = f; ctx.fillRect(c * cw, r * ch, cw + 0.7, ch + 0.7); }
+        const k = key(r, c), cell = grid[r][c];
+        let f = cell === WALL ? cWa : cell === MUD ? cM : cell === WATER ? cWater : cBg;
+        if (s.inFront.has(k) && cell !== WALL) f = cF;
+        ctx.fillStyle = f; ctx.fillRect(c * cw, r * ch, cw + 0.7, ch + 0.7);
+        if (s.visited.has(k) && !s.inFront.has(k) && cell !== WALL && cell !== START && cell !== GOAL) {
+          ctx.globalAlpha = 0.6; ctx.fillStyle = cV;
+          ctx.fillRect(c * cw, r * ch, cw + 0.7, ch + 0.7); ctx.globalAlpha = 1;
+        }
       }
       if (s.path) {
-        ctx.strokeStyle = '#15803d'; ctx.lineWidth = Math.max(2, cw * 0.34);
+        ctx.strokeStyle = getCSS('--path'); ctx.lineWidth = Math.max(2, cw * 0.34);
         ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath();
         s.path.forEach(([r, c], i) => { const px = c * cw + cw / 2, py = r * ch + ch / 2; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
         ctx.stroke();
@@ -2468,10 +2519,21 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       ctx.fillStyle = cG; ctx.fillRect(goal.c * cw, goal.r * ch, cw, ch);
     }
 
+    function refreshRaceCopy() {
+      for (const key of ['race-left', 'race-right', 'race-nodes', 'race-reset']) {
+        document.querySelectorAll('#raceDetails [data-i18n="' + key + '"]')
+          .forEach(el => el.textContent = stateText(STRINGS.en[key]));
+      }
+      for (const side of ['A', 'B']) {
+        G('raceAlgo' + side).querySelector('option[value="greedy"]').textContent = stateText('Greedy best-first');
+        G('raceLabel' + side).textContent = G('raceAlgo' + side).selectedOptions[0].textContent;
+      }
+      G('raceBtn').textContent = stateText(racing ? '⏸ Pause' : '▶ Race');
+    }
     function refreshStats() {
       G('raceNA').textContent = runA ? runA.expanded : 0;
       G('raceNB').textContent = runB ? runB.expanded : 0;
-      const tag = s => !s ? '' : s.done ? (s.found ? '✓ ' + (s.path.length - 1) + ' steps' : '✗ no path') : '…';
+      const tag = s => !s ? '' : s.done ? (s.found ? stateText('✓ {steps} steps', {steps: s.path.length - 1}) : stateText('✗ no path')) : '…';
       G('raceStatA').textContent = tag(runA); G('raceStatB').textContent = tag(runB);
     }
     function showResult() {
@@ -2479,21 +2541,22 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       const a = runA.expanded, b = runB.expanded;
       const la = G('raceAlgoA').selectedOptions[0].textContent, lb = G('raceAlgoB').selectedOptions[0].textContent;
       let msg;
-      if (!runA.found && !runB.found) msg = 'Neither reached the goal: the start is walled off from it.';
-      else if (a === b) msg = `${la} and ${lb} each expanded ${a} nodes.`;
+      if (!runA.found && !runB.found) msg = stateText('Neither reached the goal: the start is walled off from it.');
+      else if (a === b) msg = stateText('{a} and {b} each expanded {nodes} nodes.', {a: la, b: lb, nodes: a});
       else {
         const lo = Math.min(a, b), hi = Math.max(a, b), few = a < b ? la : lb, mo = a < b ? lb : la, ratio = hi / lo;
-        msg = `${few} expanded ${lo} nodes vs ${mo}'s ${hi}: ${few} explored ${ratio.toFixed(ratio >= 10 ? 0 : 1)}× fewer.`;
+        msg = stateText('{more} expanded about {ratio}× as many nodes as {fewer} ({high} vs {low}).',
+          {more: mo, fewer: few, high: hi, low: lo, ratio: ratio.toFixed(ratio >= 10 ? 0 : 1)});
       }
       G('raceResult').textContent = msg;
-      G('raceResult').style.color = getCSS('--accent') || '#9333ea';
+      G('raceResult').style.color = 'var(--accent-text, var(--accent))';
     }
     function frame() {
       if (!racing) return;
       if (!runA.done) runA.step();
       if (!runB.done) runB.step();
       draw(actx, cvA, runA); draw(bctx, cvB, runB); refreshStats();
-      if (runA.done && runB.done) { racing = false; G('raceBtn').textContent = '▶ Race'; showResult(); return; }
+      if (runA.done && runB.done) { racing = false; G('raceBtn').textContent = stateText('▶ Race'); showResult(); return; }
       const sp = +((G('speedSlider') || {}).value || 50);
       raceTimer = setTimeout(frame, Math.max(8, 80 - sp * 0.7));
     }
@@ -2502,13 +2565,17 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       runA = makeSearch(G('raceAlgoA').value); runB = makeSearch(G('raceAlgoB').value);
       G('raceLabelA').textContent = G('raceAlgoA').selectedOptions[0].textContent;
       G('raceLabelB').textContent = G('raceAlgoB').selectedOptions[0].textContent;
-      G('raceResult').textContent = ''; G('raceBtn').textContent = '▶ Race';
+      G('raceResult').textContent = ''; refreshRaceCopy();
       draw(actx, cvA, runA); draw(bctx, cvB, runB); refreshStats();
     }
     G('raceBtn').addEventListener('click', () => {
-      if (racing) { racing = false; if (raceTimer) clearTimeout(raceTimer); G('raceBtn').textContent = '▶ Race'; return; }
+      if (racing) { racing = false; if (raceTimer) clearTimeout(raceTimer); G('raceBtn').textContent = stateText('▶ Race'); return; }
       if (!runA || (runA.done && runB.done)) resetRace();
-      racing = true; G('raceBtn').textContent = '⏸ Pause'; frame();
+      racing = true; G('raceBtn').textContent = stateText('⏸ Pause'); frame();
+    });
+    window.addEventListener('r4languagechange', () => {
+      refreshRaceCopy(); refreshStats();
+      if (runA?.done && runB?.done) showResult();
     });
     G('raceReset').addEventListener('click', resetRace);
     G('raceAlgoA').addEventListener('change', resetRace);
@@ -2804,7 +2871,8 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
       if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', A11Y_CONFIG.copy.en.visualLabel + ' ' + (index + 1));
       const describedBy = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
-      if (!describedBy.includes(descriptionId)) {
+      // Keep a visual region's explicit native-state description.
+      if (describedBy.length === 0) {
         describedBy.push(descriptionId);
         el.setAttribute('aria-describedby', describedBy.join(' '));
       }
@@ -3081,8 +3149,8 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   }
   function restore(){
     const p=new URL(location.href).searchParams;restoring=true;
-    // Native links precede explicit scenarios and saved controls.
-    const nativeState=slug==='cnf-sat'&&p.has('f')||slug==='knn-classifier'&&['k','ds','task','metric','weight','scale','target'].some(k=>p.has(k));
+    // Keep native links.
+    const nativeState=({__proto__:null,'bayes-classifier':'prior,sens,spec,pop','cnf-sat':'f','knn-classifier':'k,ds,task,metric,weight,scale,target','neural-network':'ds,act,h1,h2,lr,feat',convolution:'layer,preset,kernel,learn,ltarget','q-learning-gridworld':'s,algo'}[slug])?.split(',').some(k=>p.has(k));
     const n=Number(p.get('scenario'));if(Number.isInteger(n)&&(p.has('scenario')||!nativeState))panels.explore.querySelector(`.scenario-card[data-scenario-index="${n}"] button`)?.click();
     applyState(decode(p.get('state')||''));
     if(p.get('featured')==='1')sig?.setAttribute('open','');
@@ -3098,7 +3166,16 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     if(!hasContent){details.filter(d=>modeFor(d)==='explore').forEach(d=>panels.explore.appendChild(d))}
   }
   setMode(active,false);ensureExploreContent();
-  setTimeout(()=>{refineCards();window.renderAppletKeyTerms?.();restore();renderModeChrome()},250);
+  setTimeout(()=>{
+    const fragment=location.hash;
+    let anchor=null;
+    try{anchor=fragment?document.getElementById(decodeURIComponent(fragment.slice(1))):null}catch{}
+    const aligned=anchor?.getClientRects().length&&Math.abs(anchor.getBoundingClientRect().top)<=1;
+    refineCards();window.renderAppletKeyTerms?.();restore();renderModeChrome();
+    // Keep an already-aligned fragment through this layout update, without
+    // redirecting a learner who has scrolled away or changing keyboard focus.
+    if(aligned&&anchor.isConnected&&location.hash===fragment)anchor.scrollIntoView({block:'start',behavior:'instant'});
+  },250);
   document.querySelectorAll('button[data-lang]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{setMode(active,false);refineCards();window.refreshLearnerContent?.();renderModeChrome();const u=new URL(location.href);u.searchParams.set('lang',routeLocale());history.replaceState(null,'',u)},25)));
 })();
 </script>
@@ -3151,11 +3228,11 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 <script defer src="../../assets/guided-challenges.js"></script>
 <!-- suite-guided-challenge-v2:end -->
 <script src="../../assets/locales/search-pathfinding-r4.js"></script>
-<script data-quick-assign-locales="1">(function(){var root=window.__AI_PLAYGROUNDS_R4_LOCALES=window.__AI_PLAYGROUNDS_R4_LOCALES||{};var row=root["search-pathfinding"];if(!row)return;Object.assign(row.vi.strings,{"Level 1 · 10–15 min": "Cấp độ 1 · 10–15 phút", "🧪 Quick Assign · QA-SEARCH-01 · 10–15 min": "🧪 Bài tập nhanh · QA-SEARCH-01 · 10–15 phút", "A* vs BFS: same goal, different work": "A* và BFS: cùng mục tiêu, khác lượng công việc", "Predict which search will do less work, run a comparison, then explain how the frontier and heuristic changed the result.": "Dự đoán thuật toán tìm kiếm nào sẽ làm ít việc hơn, chạy phép so sánh rồi giải thích cách frontier và heuristic làm thay đổi quá trình tìm kiếm.", "Before running, which algorithm will visit fewer cells on this maze, and why?": "Trước khi chạy, thuật toán nào sẽ thăm ít ô hơn trong mê cung này, và vì sao?", "Run at least two algorithms. Record path length, visited nodes, and one visible frontier pattern.": "Chạy ít nhất hai thuật toán. Ghi lại độ dài đường đi, số nút đã thăm và một mẫu frontier nhìn thấy được.", "What did the heuristic change in the search process?": "Heuristic đã thay đổi điều gì trong quá trình tìm kiếm?", "When would BFS be safer than greedy best-first search or weighted A*?": "Khi nào BFS sẽ an toàn hơn greedy best-first search hoặc weighted A*?", "State snapshot": "Ảnh chụp trạng thái", "Predict": "Dự đoán", "Observe": "Quan sát", "Explain": "Giải thích", "Transfer": "Vận dụng", "State snapshot appears here.": "Ảnh chụp trạng thái xuất hiện ở đây.", "↻ Refresh state": "↻ Cập nhật trạng thái", "📋 Copy packet": "📋 Sao chép bài làm", "🖨 Print packet": "🖨 In bài làm", "Clear local draft": "Xóa bản nháp cục bộ"});Object.assign(row.es.strings,{"Level 1 · 10–15 min": "Nivel 1 · 10–15 min", "🧪 Quick Assign · QA-SEARCH-01 · 10–15 min": "🧪 Tarea rápida · QA-SEARCH-01 · 10–15 min", "A* vs BFS: same goal, different work": "A* frente a BFS: mismo objetivo, distinto trabajo", "Predict which search will do less work, run a comparison, then explain how the frontier and heuristic changed the result.": "Predice qué búsqueda hará menos trabajo, ejecuta una comparación y explica cómo la frontera y la heurística cambiaron el proceso.", "Before running, which algorithm will visit fewer cells on this maze, and why?": "Antes de ejecutar, ¿qué algoritmo visitará menos celdas en este laberinto y por qué?", "Run at least two algorithms. Record path length, visited nodes, and one visible frontier pattern.": "Ejecuta al menos dos algoritmos. Registra la longitud de la ruta, los nodos visitados y un patrón visible de la frontera.", "What did the heuristic change in the search process?": "¿Qué cambió la heurística en el proceso de búsqueda?", "When would BFS be safer than greedy best-first search or weighted A*?": "¿Cuándo sería BFS una opción más segura que greedy best-first search o weighted A*?", "State snapshot": "Instantánea del estado", "Predict": "Predice", "Observe": "Observa", "Explain": "Explica", "Transfer": "Transfiere", "State snapshot appears here.": "La instantánea del estado aparece aquí.", "↻ Refresh state": "↻ Actualizar estado", "📋 Copy packet": "📋 Copiar respuestas", "🖨 Print packet": "🖨 Imprimir respuestas", "Clear local draft": "Borrar borrador local"});})();</script><script src="../../assets/localization-r4.js"></script>
-<div class="v14-version-provenance" data-v14-version-provenance="true" role="contentinfo">AI Playgrounds · v1.9.6</div>
+<script data-quick-assign-locales="1">(function(){var root=window.__AI_PLAYGROUNDS_R4_LOCALES=window.__AI_PLAYGROUNDS_R4_LOCALES||{};var row=root["search-pathfinding"];if(!row)return;Object.assign(row.vi.strings,{"Level 1 · 10–15 min": "Cấp độ 1 · 10–15 phút", "🧪 Quick Assign · QA-SEARCH-01 · 10–15 min": "🧪 Bài tập nhanh · QA-SEARCH-01 · 10–15 phút", "A* vs BFS: same goal, different work": "A* và BFS: cùng mục tiêu, khác lượng công việc", "Predict which search will do less work, run a comparison, then explain how the frontier and heuristic changed the result.": "Dự đoán thuật toán tìm kiếm nào sẽ làm ít việc hơn, chạy phép so sánh rồi giải thích cách frontier và heuristic làm thay đổi quá trình tìm kiếm.", "On this maze, will BFS or A* visit fewer cells, or will they tie? What makes you think so?": "Trong mê cung này, BFS hay A* sẽ thăm ít ô hơn, hay cả hai sẽ thăm số ô bằng nhau? Vì sao?", "Run BFS and A* on the same maze. Record nodes visited and path length. How did each search spread across the map?": "Chạy BFS và A* trên cùng mê cung. Ghi số nút đã thăm và độ dài đường đi. Mỗi lần tìm kiếm lan rộng trên bản đồ như thế nào?", "Which cell did the searches visit in a different order? Use the queue or the A* estimate to explain the order. If the visits matched, why might that happen?": "Hai thuật toán thăm ô nào theo thứ tự khác nhau? Dùng hàng đợi hoặc ước lượng A* để giải thích. Nếu thứ tự giống nhau, vì sao?", "When would BFS be safer than greedy best-first search or weighted A*?": "Khi nào BFS sẽ an toàn hơn greedy best-first search hoặc weighted A*?", "State snapshot": "Ảnh chụp trạng thái", "Predict": "Dự đoán", "Observe": "Quan sát", "Explain": "Giải thích", "Transfer": "Vận dụng", "State snapshot appears here.": "Ảnh chụp trạng thái xuất hiện ở đây.", "↻ Refresh state": "↻ Cập nhật trạng thái", "📋 Copy packet": "📋 Sao chép bài làm", "🖨 Print packet": "🖨 In bài làm", "Clear local draft": "Xóa bản nháp cục bộ"});Object.assign(row.es.strings,{"Level 1 · 10–15 min": "Nivel 1 · 10–15 min", "🧪 Quick Assign · QA-SEARCH-01 · 10–15 min": "🧪 Tarea rápida · QA-SEARCH-01 · 10–15 min", "A* vs BFS: same goal, different work": "A* frente a BFS: mismo objetivo, distinto trabajo", "Predict which search will do less work, run a comparison, then explain how the frontier and heuristic changed the result.": "Predice qué búsqueda hará menos trabajo, ejecuta una comparación y explica cómo la frontera y la heurística cambiaron el proceso.", "On this maze, will BFS or A* visit fewer cells, or will they tie? What makes you think so?": "En este laberinto, ¿qué algoritmo visitará menos casillas, BFS o A*? ¿Podrían empatar? ¿Por qué?", "Run BFS and A* on the same maze. Record nodes visited and path length. How did each search spread across the map?": "Ejecuta BFS y A* en el mismo laberinto. Anota los nodos visitados y la longitud de cada ruta. ¿Cómo avanzó cada búsqueda por el mapa?", "Which cell did the searches visit in a different order? Use the queue or the A* estimate to explain the order. If the visits matched, why might that happen?": "¿Qué casilla visitaron en distinto orden? Usa la cola o la estimación de A* para explicarlo. Si coincidieron, ¿por qué pudo ocurrir?", "When would BFS be safer than greedy best-first search or weighted A*?": "¿Cuándo sería BFS una opción más segura que greedy best-first search o weighted A*?", "State snapshot": "Instantánea del estado", "Predict": "Predice", "Observe": "Observa", "Explain": "Explica", "Transfer": "Transfiere", "State snapshot appears here.": "La instantánea del estado aparece aquí.", "↻ Refresh state": "↻ Actualizar estado", "📋 Copy packet": "📋 Copiar respuestas", "🖨 Print packet": "🖨 Imprimir respuestas", "Clear local draft": "Borrar borrador local"});})();</script><script src="../../assets/localization-r4.js"></script>
+<div class="v14-version-provenance" data-v14-version-provenance="true" role="contentinfo">AI Playgrounds · v1.9.7</div>
 
 <!-- AI Playgrounds aggregate analytics: canonical host only; no cookies; no third-party script; DNT/GPC and opt-out respected. -->
-<script data-ai-playgrounds-analytics="v1.9.6">
+<script data-ai-playgrounds-analytics="v1.9.7">
 (function () {
   'use strict';
   var CANONICAL_HOST = 'lmdixon23.github.io';
@@ -3239,14 +3316,14 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     count: function (name, title) { sendEvent(name, title); }
   };
 
-  document.addEventListener('click', function (event) {
-    var out = event.target.closest('#analytics-opt-out');
-    var inn = event.target.closest('#analytics-opt-in');
-    if (out) { event.preventDefault(); window.aiPlaygroundsAnalytics.optOut(); return; }
-    if (inn) { event.preventDefault(); window.aiPlaygroundsAnalytics.optIn(); return; }
+  document.addEventListener('click', function (e) {
+    var out = e.target.closest('#analytics-opt-out');
+    var inn = e.target.closest('#analytics-opt-in');
+    if (out) { e.preventDefault(); window.aiPlaygroundsAnalytics.optOut(); return; }
+    if (inn) { e.preventDefault(); window.aiPlaygroundsAnalytics.optIn(); return; }
     if (!enabled) return;
 
-    var link = event.target.closest('a[href]');
+    var link = e.target.closest('a[href]');
     if (link) {
       var href = link.getAttribute('href') || '';
       var app = href.match(/playgrounds\/([^/?#]+)\/?/i);
@@ -3256,11 +3333,11 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     }
 
     if (PAGE_KIND === 'applet') {
-      var control = event.target.closest('main button, main [role="button"], .workspace button, .controls button');
-      if (control && !control.closest('header, nav, footer, .toolbar')) {
-        var key = 'ai-playgrounds-engaged-' + PAGE_SLUG;
-        if (storageGet(sessionStorage, key) !== '1') {
-          storageSet(sessionStorage, key, '1');
+      var c = e.target.closest('main button, main [role="button"], .workspace button, .controls button');
+      if(c && (e.isTrusted||c.__apKey) && !c.closest('header, nav, footer, .toolbar')) {
+        var k = 'ai-playgrounds-engaged-' + PAGE_SLUG;
+        if (storageGet(sessionStorage, k) !== '1') {
+          storageSet(sessionStorage, k, '1');
           sendEvent('engaged/' + clean(PAGE_SLUG), 'First substantive applet interaction: ' + clean(PAGE_SLUG));
         }
       }
@@ -3272,6 +3349,54 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 })();
 </script>
 <script data-classroom-result-locales="1">(()=>{const row=window.__AI_PLAYGROUNDS_R4_LOCALES?.["search-pathfinding"];if(!row)return;Object.assign(row.vi.strings,{"Nodes visited": "Số nút đã thăm"});Object.assign(row.es.strings,{"Nodes visited": "Nodos visitados"});})();</script>
+<!--
+Offline recovery is limited to a trusted reload of the same file entry.
+Restoration fills the form only. The next edit merges against storage. An intact removal
+marker rules it out, even if getItem hides the key. A concurrent Clear
+invalidates a pending transfer. Always allow deletion at quota.
+One owner merges pending edits into the latest packet before legacy
+handlers. An intentionally empty capture stays empty.
+-->
+<script type="application/json" id="classroom-draft-messages">
+{
+  "en": {
+    "localClear": "Cleared here. Storage is full. Check any other open tabs for copies.",
+    "recovered": "Recovered on this page only. Edit an answer to save again, or copy or print your work now.",
+    "confirm": "Clear this lab’s saved answers and captured evidence? This cannot be undone.",
+    "failed": "Your draft could not be saved in this browser. Copy or print it before closing this page.",
+    "cleared": "Local answers and captured evidence cleared.",
+    "removeFailed": "The saved draft could not be cleared. Your answers are still here.",
+    "restoreFailed": "The saved draft could not be read. Copy or print your work before reloading; clear the draft only if you want to discard it."
+  },
+  "zh": {
+    "localClear": "已清除此处的内容。存储空间已满，请检查其他打开的标签页中是否有副本。",
+    "recovered": "仅在本页恢复了作答。修改答案即可重新保存，也可以立即复制或打印。",
+    "confirm": "清除此实验已保存的答案和状态记录？此操作无法撤销。",
+    "failed": "无法在此浏览器中保存草稿。关闭页面前请复制或打印。",
+    "cleared": "已清除本地答案和状态记录。",
+    "removeFailed": "无法清除已保存的草稿。你的答案仍保留在这里。",
+    "restoreFailed": "无法读取已保存的草稿。重新加载前请复制或打印你的内容；只有确认要丢弃草稿时才清除它。"
+  },
+  "vi": {
+    "localClear": "Đã xóa ở đây. Bộ nhớ đã đầy. Hãy kiểm tra xem các thẻ khác đang mở có bản sao hay không.",
+    "recovered": "Bài làm chỉ được khôi phục trên trang này. Hãy sửa một câu trả lời để lưu lại, hoặc sao chép hay in bài ngay.",
+    "confirm": "Xóa câu trả lời đã lưu và bằng chứng đã chụp của bài này? Không thể hoàn tác.",
+    "failed": "Không thể lưu bản nháp trong trình duyệt này. Hãy sao chép hoặc in trước khi đóng trang.",
+    "cleared": "Đã xóa câu trả lời cục bộ và bằng chứng đã chụp.",
+    "removeFailed": "Không thể xóa bản nháp đã lưu. Câu trả lời của bạn vẫn còn ở đây.",
+    "restoreFailed": "Không thể đọc bản nháp đã lưu. Hãy sao chép hoặc in bài trước khi tải lại; chỉ xóa bản nháp nếu muốn bỏ nó."
+  },
+  "es": {
+    "localClear": "Se borró aquí. El almacenamiento está lleno. Comprueba si hay copias en otras pestañas abiertas.",
+    "recovered": "Tu trabajo se recuperó solo en esta página. Edita una respuesta para volver a guardarlo, o copia o imprime tu trabajo ahora.",
+    "confirm": "¿Borrar las respuestas guardadas y la evidencia capturada de este laboratorio? No se puede deshacer.",
+    "failed": "No se pudo guardar el borrador en este navegador. Cópialo o imprímelo antes de cerrar esta página.",
+    "cleared": "Se borraron las respuestas locales y la evidencia capturada.",
+    "removeFailed": "No se pudo borrar el borrador guardado. Tus respuestas siguen aquí.",
+    "restoreFailed": "No se pudo leer el borrador guardado. Copia o imprime tu trabajo antes de recargar; bórralo solo si deseas descartarlo."
+  }
+}
+</script>
 <script id="classroom-draft-runtime">
 (() => {
   'use strict';
@@ -3284,14 +3409,9 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   const slug = window.APPLET_LEARNER_PROFILE?.slug;
   const key = original ? 'ai-playgrounds-lab-' + slug : 'ai-playgrounds-quick-assign:' + root.dataset.quickAssignId;
   const locale = () => document.documentElement.lang.toLowerCase().split('-')[0];
-  const COPY = {
-    en: {confirm:'Clear this lab’s saved answers and captured evidence? This cannot be undone.', failed:'Your draft could not be saved in this browser. Copy or print it before closing this page.', cleared:'Local answers and captured evidence cleared.', removeFailed:'The saved draft could not be cleared. Your answers are still here.', restoreFailed:'The saved draft could not be read. Copy or print your work before reloading; clear the draft only if you want to discard it.'},
-    zh: {confirm:'清除此实验已保存的答案和状态记录？此操作无法撤销。', failed:'无法在此浏览器中保存草稿。关闭页面前请复制或打印。', cleared:'已清除本地答案和状态记录。', removeFailed:'无法清除已保存的草稿。你的答案仍保留在这里。', restoreFailed:'无法读取已保存的草稿。重新加载前请复制或打印你的内容；只有确认要丢弃草稿时才清除它。'},
-    vi: {confirm:'Xóa câu trả lời đã lưu và bằng chứng đã chụp của bài này? Không thể hoàn tác.', failed:'Không thể lưu bản nháp trong trình duyệt này. Hãy sao chép hoặc in trước khi đóng trang.', cleared:'Đã xóa câu trả lời cục bộ và bằng chứng đã chụp.', removeFailed:'Không thể xóa bản nháp đã lưu. Câu trả lời của bạn vẫn còn ở đây.', restoreFailed:'Không thể đọc bản nháp đã lưu. Hãy sao chép hoặc in bài trước khi tải lại; chỉ xóa bản nháp nếu muốn bỏ nó.'},
-    es: {confirm:'¿Borrar las respuestas guardadas y la evidencia capturada de este laboratorio? No se puede deshacer.', failed:'No se pudo guardar el borrador en este navegador. Cópialo o imprímelo antes de cerrar esta página.', cleared:'Se borraron las respuestas locales y la evidencia capturada.', removeFailed:'No se pudo borrar el borrador guardado. Tus respuestas siguen aquí.', restoreFailed:'No se pudo leer el borrador guardado. Copia o imprime tu trabajo antes de recargar; bórralo solo si deseas descartarlo.'}
-  };
+  const COPY = JSON.parse(document.getElementById('classroom-draft-messages').textContent);
   const copy = () => COPY[locale()] || COPY.en;
-  const message = name => { if (status) { status.textContent = copy()[name]; status.dataset.draftError = ['failed','removeFailed','restoreFailed'].includes(name) ? name : ''; } };
+  const message = name => { if (status) { status.textContent = copy()[name]; status.dataset.draftError = ['failed','removeFailed','restoreFailed','recovered','localClear'].includes(name) ? name : ''; } };
   new MutationObserver(() => { if (status?.dataset.draftError) message(status.dataset.draftError); }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   const captured = () => !!state && !!state.textContent.trim() && (state.hasAttribute('data-r4-no-translate') || state.dataset.qaStateReady === '1');
   function retainCapture(text, lang) {
@@ -3306,17 +3426,85 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   const fieldName = field => field.dataset.labAnswer || field.dataset.qaAnswer;
   const dirty = new Set();
   let captureDirty = false, unreadable = false;
-  function readDraft() {
-    const data = JSON.parse(localStorage.getItem(key) || '{}');
+  let expected = false, stored = false, transfer, recovered;
+  const marker = 'ap-reload:' + key;
+  if (location.protocol === 'file:') {
+    try {
+      const entry = window.navigation?.currentEntry;
+      if (entry?.key) {
+        const handoff = entry.getState();
+        if (handoff?.labDraft === key) navigation.updateCurrentEntry({state: null});
+        expected = sessionStorage.getItem(marker) === entry.key &&
+          performance.getEntriesByType('navigation')[0]?.type === 'reload';
+        sessionStorage.removeItem(marker);
+        if (expected && handoff?.labDraft === key && handoff.entry === entry.key &&
+            handoff.path === location.pathname) transfer = handoff;
+        if (!('onpageswap' in window)) window.addEventListener('pagehide', () => {
+          try {
+            if (expected || stored) sessionStorage.setItem(marker, navigation.currentEntry.key);
+          } catch {}
+        });
+        window.addEventListener('pageswap', event => {
+          try {
+            const current = navigation.currentEntry;
+            if (!event.isTrusted || event.activation?.navigationType !== 'reload' ||
+                event.activation.entry?.key !== current.key) return;
+            if (expected || stored) sessionStorage.setItem(marker, current.key);
+            else sessionStorage.removeItem(marker);
+            if (!stored || dirty.size || captureDirty || unreadable ||
+                current.getState() != null) return;
+            const packet = localStorage.getItem(key);
+            if (!packet) return;
+            localStorage.setItem(marker, '1');
+            navigation.updateCurrentEntry({state: {labDraft:key, packet,
+              entry:current.key, path:location.pathname, time:Date.now()}});
+          } catch {}
+        });
+      }
+    } catch {}
+  }
+  function recover() {
+    const handoff = transfer;
+    transfer = undefined;
+    if (localStorage[marker] === 'clear' && !(key in localStorage)) {
+      expected = false;
+      return true;
+    }
+    if (!handoff || dirty.size || captureDirty || unreadable || !Number.isFinite(handoff.time)) return false;
+    const age = Date.now() - handoff.time;
+    if (!(age >= 0 && age < 15000) || typeof handoff.packet !== 'string' ||
+        marker in localStorage || key in localStorage) return false;
+    recovered = parsePacket(handoff.packet);
+    applyDraft(recovered, true);
+    expected = false;
+    message('recovered');
+    return true;
+  }
+
+  function restoreFailed() { unreadable = true; message('restoreFailed'); }
+  function parsePacket(raw) {
+    const data = JSON.parse(raw || '{}');
     if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid draft');
     for (const field of fields) if (data[fieldName(field)] !== undefined && typeof data[fieldName(field)] !== 'string') throw new Error('Invalid answer');
     if (data.__capture !== undefined && typeof data.__capture?.text !== 'string') throw new Error('Invalid capture');
+    return data;
+  }
+  function readDraft(merging = false) {
+    const raw = localStorage.getItem(key);
+    if (merging && recovered && raw === null && !(marker in localStorage) && !(key in localStorage)) return recovered;
+    if (merging && raw === null && (expected || fields.some(field => !dirty.has(fieldName(field)) && field.value) || (!captureDirty && captured()))) throw new Error('Missing draft while merging');
+    const data = parsePacket(raw);
+    if (raw !== null) expected = false;
+    stored = raw !== null;
     unreadable = false;
     return data;
   }
-  function applyDraft(data) {
-    for (const field of fields) if (!dirty.has(fieldName(field))) field.value = data[fieldName(field)] || '';
-    if (!captureDirty) {
+  function applyDraft(data, fillGaps = false) {
+    for (const field of fields) {
+      const name = fieldName(field);
+      if (!dirty.has(name) && (!fillGaps || !field.value)) field.value = data[name] || '';
+    }
+    if (!captureDirty && (!fillGaps || !captured())) {
       if (data.__capture) retainCapture(data.__capture.text, data.__capture.lang);
       else if (captured()) retainCapture('', locale());
     }
@@ -3325,31 +3513,59 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     if (field) dirty.add(fieldName(field));
     captureDirty ||= refresh;
     try {
-      // Merge only this tab's edits into the latest stored packet. A stale tab
-      // must not replace another tab's different answer or explicit capture.
-      const latest = readDraft();
+      const latest = readDraft(true);
       const data = Object.fromEntries(fields.map(field => {
         const name = fieldName(field);
         return [name, dirty.has(name) ? field.value : latest[name] || ''];
       }));
       if (captureDirty && captured()) data.__capture = {text:state.textContent, lang:state.lang};
       else if (!captureDirty && latest.__capture) data.__capture = latest.__capture;
-      localStorage.setItem(key, JSON.stringify(data));
+      const raw = JSON.stringify(data);
+      try { localStorage.setItem(key, raw); }
+      catch (err) {
+        if (err.name !== 'QuotaExceededError' || location.protocol !== 'file:' ||
+            !(marker in localStorage)) throw err;
+        const mark = localStorage[marker];
+        localStorage.removeItem(marker);
+        try { localStorage.setItem(key, raw); }
+        catch (e) { localStorage.setItem(marker, mark); throw e; }
+      }
+      stored = true;
+      applyDraft(data, !recovered);
+      recovered = undefined;
       dirty.clear(); captureDirty = false;
       if (status?.dataset.draftError || Object.values(COPY).some(value => status?.textContent === value.cleared)) { status.textContent=''; delete status.dataset.draftError; }
-    } catch (_) { message('failed'); }
+    } catch { message('failed'); }
   }
-  try { applyDraft(readDraft()); }
-  catch (_) { unreadable = true; message('restoreFailed'); }
+  const captureSave = new MutationObserver(() => {
+    captureSave.disconnect();
+    save(null, true);
+  });
+  try {
+    const initial = readDraft();
+    applyDraft(initial);
+    if (!expected) transfer = undefined;
+    if (!Object.keys(initial).length) {
+      window.addEventListener('pageshow', () => {
+        try {
+          applyDraft(readDraft(), true);
+          if (expected && !recover()) { restoreFailed(); }
+        }
+        catch { restoreFailed(); }
+      }, {once:true});
+    }
+  } catch { restoreFailed(); }
   window.addEventListener('storage', event => {
-    if (event.key !== key && event.key !== null) return;
+    const cleared = event.key === marker && event.newValue === 'clear';
+    if (!cleared && event.key !== key && event.key !== null) return;
     try {
       if (event.storageArea !== localStorage) return;
-      // Read the latest value, not a possibly superseded queued storage event.
+      if (cleared || event.newValue === null) expected = false;
+      transfer = recovered = undefined;
+      if (status?.dataset.draftError === 'recovered') { status.textContent=''; delete status.dataset.draftError; }
       applyDraft(readDraft());
-    } catch (_) { unreadable = true; message('restoreFailed'); }
+    } catch { restoreFailed(); }
   });
-  // One owner saves the complete packet before legacy answer-only handlers run.
   document.addEventListener('input', event => {
     if (!fields.includes(event.target)) return;
     event.stopImmediatePropagation();
@@ -3360,24 +3576,29 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     if (!button || !root.contains(button)) return;
     const action = button.dataset.labAction || button.dataset.qaAction;
     if (action === 'refresh' || action === 'refresh-state') {
-      // Capture is synchronous in each native packet; persist its finished result.
-      queueMicrotask(() => save(null, true));
+      if (state) captureSave.observe(state,{childList:true});
       return;
     }
     if (action !== 'clear') return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    if (!fields.some(field => field.value) && !captured() && !unreadable) return;
+    if (!fields.some(field => field.value) && !captured() && !unreadable && !transfer) return;
     if (!window.confirm(copy().confirm)) return;
-    try { localStorage.removeItem(key); }
-    catch (_) { message('removeFailed'); return; }
-    dirty.clear(); captureDirty = false; unreadable = false;
-    for (const field of fields) field.value = '';
-    if (state) {
-      // An empty capture is intentional; do not restore or recapture live results.
-      retainCapture('', locale());
+    let retry = false;
+    try {
+      if (location.protocol === 'file:') {
+        try { localStorage.setItem(marker, 'clear'); } catch { retry = true; }
+      }
+      localStorage.removeItem(key);
+      if (retry) try { localStorage.setItem(marker, 'clear'); retry = false; } catch {}
+      transfer = recovered = undefined;
     }
-    message('cleared');
+    catch { message('removeFailed'); return; }
+    captureSave.disconnect();
+    dirty.clear(); captureDirty = false; unreadable = expected = stored = false;
+    for (const field of fields) field.value = '';
+    if (state) retainCapture('', locale());
+    message(retry ? 'localClear' : 'cleared');
     fields[0]?.focus();
   }, true);
 })();

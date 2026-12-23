@@ -6,23 +6,23 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Overfitting Explorer | AI Playgrounds</title>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230284c7'/%3E%3Cpath d='M13 10l9 6-9 6z' fill='%23ffffff'/%3E%3C/svg%3E" rel="icon"/>
-<meta content="Increase model complexity and compare performance on training data with performance on repeatedly viewed validation data. Find the point where a better fit becomes a worse model." name="description"/>
+<meta content="Which curve would you trust for a new point? Change only the degree. Compare errors on the points used to fit the curve and on the separate validation points." name="description"/>
 <link href="https://lmdixon23.github.io/ai-playgrounds/playgrounds/overfitting/" rel="canonical"/><link href="https://lmdixon23.github.io/ai-playgrounds/playgrounds/overfitting/?lang=en" hreflang="en" rel="alternate"/><link href="https://lmdixon23.github.io/ai-playgrounds/playgrounds/overfitting/?lang=zh" hreflang="zh-Hans" rel="alternate"/><link href="https://lmdixon23.github.io/ai-playgrounds/playgrounds/overfitting/?lang=vi" hreflang="vi" rel="alternate"/><link href="https://lmdixon23.github.io/ai-playgrounds/playgrounds/overfitting/?lang=es" hreflang="es" rel="alternate"/><link href="https://lmdixon23.github.io/ai-playgrounds/playgrounds/overfitting/?lang=en" hreflang="x-default" rel="alternate"/>
 <meta content="website" property="og:type"/>
 <meta content="https://lmdixon23.github.io/ai-playgrounds/playgrounds/overfitting/" property="og:url"/>
 <meta content="Overfitting Explorer | AI Playgrounds" property="og:title"/>
-<meta content="Increase model complexity and compare performance on training data with performance on repeatedly viewed validation data. Find the point where a better fit becomes a worse model." property="og:description"/>
+<meta content="Which curve would you trust for a new point? Change only the degree. Compare errors on the points used to fit the curve and on the separate validation points." property="og:description"/>
 <meta content="https://lmdixon23.github.io/ai-playgrounds/og-image.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Overfitting Explorer | AI Playgrounds" name="twitter:title"/>
-<meta content="Increase model complexity and compare performance on training data with performance on repeatedly viewed validation data. Find the point where a better fit becomes a worse model." name="twitter:description"/>
+<meta content="Which curve would you trust for a new point? Change only the degree. Compare errors on the points used to fit the curve and on the separate validation points." name="twitter:description"/>
 <meta content="https://lmdixon23.github.io/ai-playgrounds/og-image.png" name="twitter:image"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","LearningResource"],"name":"Overfitting Explorer | AI Playgrounds","url":"https://lmdixon23.github.io/ai-playgrounds/playgrounds/overfitting/","description":"Increase model complexity and compare performance on training data with performance on repeatedly viewed validation data. Find the point where a better fit becomes a worse model.","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"inLanguage":["en","zh","vi","es"],"license":"https://opensource.org/licenses/MIT","learningResourceType":"interactive simulation","educationalLevel":["high school","undergraduate"],"isPartOf":{"@type":"WebSite","name":"AI Playgrounds","url":"https://lmdixon23.github.io/ai-playgrounds/"},"author":{"@type":"Person","name":"Logan M. Dixon","sameAs":"https://orcid.org/0009-0001-0592-462X"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","LearningResource"],"name":"Overfitting Explorer | AI Playgrounds","url":"https://lmdixon23.github.io/ai-playgrounds/playgrounds/overfitting/","description":"Which curve would you trust for a new point? Change only the degree. Compare errors on the points used to fit the curve and on the separate validation points.","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"inLanguage":["en","zh","vi","es"],"license":"https://opensource.org/licenses/MIT","learningResourceType":"interactive simulation","educationalLevel":["high school","undergraduate"],"isPartOf":{"@type":"WebSite","name":"AI Playgrounds","url":"https://lmdixon23.github.io/ai-playgrounds/"},"author":{"@type":"Person","name":"Logan M. Dixon","sameAs":"https://orcid.org/0009-0001-0592-462X"}}</script>
 <style>
   :root {
     --bg: #fefdf8; --fg: #1f2937; --muted: #6b7280; --accent: #047857;
     --card: #fff; --border: #e5e7eb; --soft: #f9fafb;
-    --truth: #94a3b8; --fit: #ec4899; --train: #2563eb; --test: #f97316;
+    --truth: #475569; --fit: #be185d; --train: #1d4ed8; --test: #c2410c;
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; }
@@ -122,8 +122,11 @@
   /* === dark mode === */
   body.dark-mode {
     --bg: #0f172a; --fg: #e2e8f0; --muted: #94a3b8;
+    --truth: #cbd5e1; --fit: #f9a8d4; --train: #60a5fa; --test: #fb923c;
     --card: #1e293b; --border: #334155; --soft: #1e293b;
   }
+  body.dark-mode :is(.slider-field .val, .canvas-card h3, [data-i18n="lc-summary"],
+                     .learning-mode-tab[aria-selected="true"]) { color: var(--accent-text); }
   body.dark-mode .essay .lede { color: #cbd5e1; }
   body.dark-mode .essay .for-teachers { background: #0f172a; }
   /* True canvas dark mode: render fn picks bg directly. */
@@ -413,12 +416,13 @@
   }
   .a11y-state-grid {
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-columns: fit-content(45%) minmax(0, 1fr);
     gap: 6px 10px;
     margin: 0;
     font-size: 0.84rem;
   }
   .a11y-state-grid dt {
+    overflow-wrap: anywhere;
     color: var(--muted);
     font-weight: 700;
   }
@@ -489,13 +493,15 @@
 </style>
 <style id="learner-interface-style">
 /* Learner-facing terminology, compact glossary, and consistent action hierarchy. */
-.header-actions{align-items:center}.header-more{position:relative}.header-more>summary{list-style:none;cursor:pointer;user-select:none}.header-more>summary::-webkit-details-marker{display:none}.header-more-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:50;min-width:220px;padding:7px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 16px 35px rgba(15,23,42,.18);display:grid;gap:5px}.header-more-menu button{width:100%;text-align:left;justify-content:flex-start;white-space:normal}.key-terms-panel{padding:14px;background:var(--card);border:1px solid var(--border);border-top:0;border-radius:0 0 10px 10px}.key-terms-intro{margin:0 0 10px;color:var(--muted)}.key-terms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.key-term{padding:10px 11px;border:1px solid var(--border);border-radius:9px;background:color-mix(in srgb,var(--card) 97%,var(--accent))}.key-term dt{font-weight:800;color:var(--fg);margin:0 0 3px}.key-term dd{margin:0;color:var(--muted);font-size:.84rem;line-height:1.45}.essay-primer{margin:0 0 22px;padding:15px 17px;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--card) 96%,var(--accent));border-radius:10px}.essay-primer h2{margin:0 0 6px!important;font-size:1.05rem!important}.essay-primer p{margin:0 0 10px!important}.essay-primer h3{margin:12px 0 7px;font-size:.92rem}.essay-primer-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}.essay-primer-terms>div{padding:8px 9px;border:1px solid var(--border);border-radius:8px;background:var(--card)}.essay-primer-terms dt{font-weight:800}.essay-primer-terms dd{margin:2px 0 0;color:var(--muted);font-size:.82rem;line-height:1.4}.scenario-card .scenario-meta{line-height:1.5}.scenario-card .scenario-meta strong{display:block;margin-bottom:2px}.header-actions>.header-png,.header-actions>.header-theme,.header-actions>.header-reset,.header-more>summary{min-height:38px;display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:8px}
+.header-actions{align-items:center;position:relative}.header-more>summary{list-style:none;cursor:pointer;user-select:none}.header-more>summary::-webkit-details-marker{display:none}.header-more-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:50;min-width:220px;padding:7px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 16px 35px rgba(15,23,42,.18);display:grid;gap:5px}.header-more-menu button{width:100%;text-align:left;justify-content:flex-start;white-space:normal}.key-terms-panel{padding:14px;background:var(--card);border:1px solid var(--border);border-top:0;border-radius:0 0 10px 10px}.key-terms-intro{margin:0 0 10px;color:var(--muted)}.key-terms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.key-term{padding:10px 11px;border:1px solid var(--border);border-radius:9px;background:color-mix(in srgb,var(--card) 97%,var(--accent))}.key-term dt{font-weight:800;color:var(--fg);margin:0 0 3px}.key-term dd{margin:0;color:var(--muted);font-size:.84rem;line-height:1.45}.essay-primer{margin:0 0 22px;padding:15px 17px;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--card) 96%,var(--accent));border-radius:10px}.essay-primer h2{margin:0 0 6px!important;font-size:1.05rem!important}.essay-primer p{margin:0 0 10px!important}.essay-primer h3{margin:12px 0 7px;font-size:.92rem}.essay-primer-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}.essay-primer-terms>div{padding:8px 9px;border:1px solid var(--border);border-radius:8px;background:var(--card)}.essay-primer-terms dt{font-weight:800}.essay-primer-terms dd{margin:2px 0 0;color:var(--muted);font-size:.82rem;line-height:1.4}.scenario-card .scenario-meta{line-height:1.5}.scenario-card .scenario-meta strong{display:block;margin-bottom:2px}.header-actions>.header-png,.header-actions>.header-theme,.header-actions>.header-reset,.header-more>summary{min-height:38px;display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:8px}
 @media(max-width:720px){.essay-primer-terms{grid-template-columns:1fr}.header-actions{width:100%;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}.header-actions>button,.header-actions>.header-more,.header-more>summary{width:100%;justify-content:center}.header-more-menu{right:auto;left:0;max-width:min(290px,90vw)}.key-terms-grid{grid-template-columns:1fr}}
 /* Accessible text keeps the lab hue without changing filled controls or plots. */
 body.dark-mode{--accent-text:color-mix(in srgb,var(--fg) 80%,var(--accent))}
-body.dark-mode :is(.page-header .back,.scenario-card h3,.classroom-lab .lab-field label,.essay h2,.essay h3,.essay h4,.visual-card h4,.visual-live strong,.signature-challenge-panel strong,footer a){color:var(--accent-text)}
+body.dark-mode :is(.page-header .back,.scenario-card h3,.classroom-lab .lab-field label,.essay h2,.essay h3,.essay h4,.visual-card h4,.visual-live strong,.signature-challenge-panel strong,footer a,.for-teachers-expander>summary,.accessibility-card h3){color:var(--accent-text)}
 body.dark-mode footer a{color:var(--accent-text)!important}
-.essay h2,.key-terms-intro,.worksheet{overflow-wrap:anywhere}
+body.dark-mode .essay .aha code{background:transparent}
+.signature-challenge-panel>strong{overflow-wrap:anywhere}
+.essay h2,.key-terms-intro,.worksheet,.for-teachers{overflow-wrap:anywhere}
 #tourName{min-width:0;overflow-wrap:anywhere}
 div:has(>#tourName),div:has(>#tourNext){flex-wrap:wrap}
 .slider-block,.mode-tabs,#modeGroup,#initGroup{flex-wrap:wrap;max-width:100%}
@@ -505,7 +511,10 @@ select{min-width:0;max-width:100%}
 h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-child{min-width:0;overflow-wrap:anywhere}
 .stats-strip,div:has(>#ngViewW){flex-wrap:wrap;max-width:100%}
 @media(max-width:360px){.visual-live{box-sizing:border-box;min-width:0;white-space:normal;flex-wrap:wrap}.visual-live>span{min-width:0;overflow-wrap:anywhere}}
+body.dark-mode .learning-mode-tab[aria-selected="true"],body[data-ap-modern-parity]:not(.ap-standard-dark) .learning-mode-tab[aria-selected="false"]{color:var(--fg)}
+.learning-mode-tabs .learning-mode-tab[aria-selected="true"]{text-decoration:underline;text-underline-offset:.2em}
 </style>
+
 <style id="learning-modes-style">
 /* Product information architecture and restrained visual hierarchy. */
 .learning-deck{display:contents!important}.learning-mode-shell{margin-top:16px;border-top:1px solid var(--border);padding-top:15px}.learning-mode-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}.learning-mode-head h2{margin:0;font-size:1rem;color:var(--fg)}.learning-mode-head p{margin:2px 0 0;color:var(--muted);font-size:.82rem}.learning-mode-tools{display:flex;gap:8px;flex-wrap:wrap}.learning-mode-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:5px;background:var(--soft);border:1px solid var(--border);border-radius:14px}.learning-mode-tab{min-height:42px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:750;padding:8px 10px}.learning-mode-tab[aria-selected="true"]{background:var(--card);color:var(--accent);box-shadow:0 3px 12px rgba(15,23,42,.08)}.learning-mode-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;align-items:start}.learning-mode-panel[hidden]{display:none}.learning-mode-panel>details{margin:0!important;min-width:0}.learning-mode-panel>details.mode-wide{grid-column:1/-1}.learning-mode-panel>details>summary{background:var(--card)!important;border:1px solid var(--border)!important;border-left:4px solid color-mix(in srgb,var(--accent) 62%,var(--border))!important;border-radius:10px!important;color:var(--fg)!important;font-weight:750!important;padding:10px 12px!important}.learning-mode-panel>details[open]>summary{border-color:color-mix(in srgb,var(--accent) 55%,var(--border))!important}.learning-mode-panel .scenario-gallery-panel,.learning-mode-panel .accessibility-panel,.learning-mode-panel .classroom-lab .lab-panel{background:var(--card)!important}.scenario-card,.accessibility-card{background:color-mix(in srgb,var(--card) 97%,var(--accent))!important;box-shadow:none!important}.scenario-card.applied{background:linear-gradient(145deg,color-mix(in srgb,var(--card) 78%,var(--accent)),color-mix(in srgb,var(--card) 88%,var(--accent-2,#6366f1)))!important;border-color:var(--accent)!important;box-shadow:0 12px 28px rgba(15,23,42,.10)!important}.signature-challenge>div,.signature-challenge .signature-challenge-panel{background:linear-gradient(145deg,color-mix(in srgb,var(--card) 80%,var(--accent)),color-mix(in srgb,var(--card) 90%,var(--accent-2,#6366f1)))!important;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border))!important}.visual-card{background:linear-gradient(180deg,color-mix(in srgb,var(--card) 92%,var(--accent)),var(--card))!important}.featured-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.scenario-card button,.featured-actions button{border:0!important;border-radius:8px!important;background:var(--accent)!important;color:#fff!important;font-weight:750!important;padding:8px 11px!important}.scenario-card button:hover,.featured-actions button:hover{filter:brightness(1.05)}.copy-experiment{font-size:.82rem}.experiment-status{color:var(--muted);font-size:.78rem;min-height:1.2em;margin-top:6px}.mode-intro{grid-column:1/-1;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;color:var(--muted);font-size:.86rem}.mode-intro strong{color:var(--fg)}
@@ -514,7 +523,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 @media(max-width:820px){.learning-mode-head{align-items:flex-start;flex-direction:column}.learning-mode-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.learning-mode-panel{grid-template-columns:1fr}.learning-mode-panel>details{grid-column:1!important}.copy-experiment{width:100%}}
 </style>
 <link href="../../assets/localization-r4.css" rel="stylesheet"/>
-<meta name="ai-playgrounds-version" content="1.9.6">
+<meta name="ai-playgrounds-version" content="1.9.7">
 
 <style id="v14-version-provenance-style">
 .v14-version-provenance{max-width:1180px;margin:22px auto 10px;padding:12px 18px;border-top:1px solid var(--border,#dbe4ee);color:var(--muted,#64748b);font:12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center}
@@ -522,7 +531,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 </style>
 
 </head>
-<body>
+<body id="top">
 <a class="skip-link" href="#main">Skip to applet controls</a>
 <header class="page-header">
 <div class="header-utility">
@@ -576,6 +585,8 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 <option data-i18n="reg-lasso" value="lasso">Lasso (L1)</option>
 </select>
 <span data-i18n="lam-help">Penalty on large weights. Tames high-degree wiggle.</span>
+<span id="lassoMinimum" hidden>Lasso: λ = 0 / λ ≥ 0.01</span>
+<span id="lassoStatus" data-i18n="lasso-status" role="status" hidden>Some Lasso fits have not converged; treat their values and curves as approximate.</span>
 </div>
 </div>
 <div class="slider-field">
@@ -631,7 +642,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 <canvas aria-label="Polynomial fit canvas showing training points, true function, and fitted curve." height="280" id="fitCv" role="img" style="width: 100%; max-width: 420px; height: auto; aspect-ratio: 420 / 280;" width="420"></canvas>
 <!-- D3/SVG hybrid: a11y overlay with one focusable element per training point.
                  Same visual stays in canvas; SVG adds keyboard nav + tooltips. -->
-<svg id="fitOverlay" preserveaspectratio="none" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;" viewbox="0 0 420 280"></svg>
+<svg id="fitOverlay" preserveaspectratio="none" style="position:absolute; inset:0; width:100%; max-width:420px; height:100%; pointer-events:none;" viewbox="0 0 420 280"></svg>
 </div>
 </div>
 <div class="canvas-card">
@@ -661,6 +672,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 <button class="step-btn" data-i18n="lc-run" id="lcRunBtn">▶ Run learning curves</button>
 </div>
 <canvas height="220" id="lcCv" style="border:1px solid var(--border); width:100%; height:auto; background:var(--card);" width="560"></canvas>
+<p id="lassoLearningStatus" class="help" data-i18n="lasso-status" role="status" hidden>Some Lasso fits have not converged; treat their values and curves as approximate.</p>
 <div id="lcStats" style="font-family:ui-monospace,monospace; font-size:0.82rem; color:var(--muted); margin-top:6px; min-height:1.4em;">
 <span data-i18n="lc-empty" style="font-style:italic;">(click "Run learning curves")</span>
 </div>
@@ -694,26 +706,26 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 <button class="step-btn" type="button">Apply and compare</button>
 </article>
 <article class="scenario-card" data-scenario-index="2">
-<h3>Scenario 3: A high-degree model memorizes a small sample</h3>
-<p class="scenario-meta"><strong>Core question: </strong> Why can zero training error accompany poor test performance?</p>
-<p class="scenario-meta"><strong>Run and watch: </strong> Use degree twenty with only twenty training points and inspect the curve between samples.</p>
-<p class="scenario-meta"><strong>Predict first: </strong> Predict which error will continue falling and which may rise.</p>
-<p class="scenario-meta"><strong>Explain afterward: </strong> Explain how the flexible curve follows noise that does not repeat in new data.</p>
+<h3>Scenario 3: A degree-nine curve memorizes ten points</h3>
+<p class="scenario-meta"><strong>Core question: </strong> Why can zero training error accompany a much larger validation error?</p>
+<p class="scenario-meta"><strong>Run and watch: </strong> Use degree nine with ten training points spread across the range. The curve passes through every training point; inspect it between the points.</p>
+<p class="scenario-meta"><strong>Predict first: </strong> Predict which error reaches zero and which grows.</p>
+<p class="scenario-meta"><strong>Explain afterward: </strong> Explain how an exact fit to noisy points can generalize poorly.</p>
 <button class="step-btn" type="button">Apply and compare</button>
 </article>
 <article class="scenario-card" data-scenario-index="3">
-<h3>Scenario 4: Regularization restrains a flexible model</h3>
-<p class="scenario-meta"><strong>Core question: </strong> How can the same model class generalize better without reducing its degree?</p>
-<p class="scenario-meta"><strong>Run and watch: </strong> Keep degree twenty, increase regularization, and compare the curve and validation error.</p>
-<p class="scenario-meta"><strong>Predict first: </strong> Predict whether the training error must rise slightly for the validation error to fall.</p>
-<p class="scenario-meta"><strong>Explain afterward: </strong> Explain how shrinking extreme coefficients reduces unnecessary oscillation.</p>
+<h3>Scenario 4: Ridge restrains the same flexible curve</h3>
+<p class="scenario-meta"><strong>Core question: </strong> Can the same degree-nine model generalize better without lowering its degree?</p>
+<p class="scenario-meta"><strong>Run and watch: </strong> Ridge with λ = 0.5 is applied to scenario 3's ten points and validation data. Move λ back to 0 to compare on identical data. Without that sample loaded, this scenario first draws one new sample.</p>
+<p class="scenario-meta"><strong>Predict first: </strong> Predict whether training error must rise for validation error to fall. Improvement is common, not guaranteed.</p>
+<p class="scenario-meta"><strong>Explain afterward: </strong> Explain how shrinking large coefficients reduces oscillation between the points.</p>
 <button class="step-btn" type="button">Apply and compare</button>
 </article>
 <article class="scenario-card" data-scenario-index="4">
 <h3>Scenario 5: More data can constrain memorization</h3>
-<p class="scenario-meta"><strong>Core question: </strong> Why can a complex model behave better when it sees more examples?</p>
-<p class="scenario-meta"><strong>Run and watch: </strong> Keep degree twenty with no regularization, then increase the training-sample size.</p>
-<p class="scenario-meta"><strong>Predict first: </strong> Predict whether the gap between training and validation error will widen or narrow.</p>
+<p class="scenario-meta"><strong>Core question: </strong> Why can the same degree-nine model behave better when it sees more examples?</p>
+<p class="scenario-meta"><strong>Run and watch: </strong> Keep degree nine and scenario 3's validation data; thirty more training points are added to the original ten. Without that sample loaded, one new ten-point sample is drawn first.</p>
+<p class="scenario-meta"><strong>Predict first: </strong> Predict whether the gap between training and validation error will widen or narrow. It usually narrows, but not on every sample.</p>
 <p class="scenario-meta"><strong>Explain afterward: </strong> Explain how more observations constrain the curve between points.</p>
 <button class="step-btn" type="button">Apply and compare</button>
 </article>
@@ -776,34 +788,34 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 </summary>
 <div style="margin-top:8px; padding:12px 14px; background:var(--card); border:1px solid var(--border); border-radius:6px; font-size:0.88rem; line-height:1.5;">
 <div class="ws-q" id="ws1">
-<p style="margin:0 0 4px;"><strong>Q1.</strong> <span data-i18n="ws1q">Set degree=20, n=20, λ=0, sine truth. The train MSE is approximately:</span></p>
+<p style="margin:0 0 4px;"><strong>Q1.</strong> <span data-i18n="ws1q">A polynomial of degree at most 20 has 21 coefficients. With 20 distinct x values and no penalty, what is possible in exact arithmetic?</span></p>
 <div class="ws-opts" style="display:flex; flex-direction:column; gap:4px; margin:4px 0;">
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="0"/> <span data-i18n="ws1o0">Near zero: 21 free coefficients can pass through all 20 training points.</span></label>
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="1"/> <span data-i18n="ws1o1">High: a degree-20 curve is too wiggly to fit the training points.</span></label>
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="2"/> <span data-i18n="ws1o2">About the same as the validation MSE: train and validation error always match.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="0"/> <span data-i18n="ws1o0">A curve can pass through every training point.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="1"/> <span data-i18n="ws1o1">The training error must be large.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="2"/> <span data-i18n="ws1o2">The curve must fit every validation point exactly.</span></label>
 </div>
 <button class="step-btn" data-i18n="ws-check" id="ws1btn">Check</button>
-<span id="ws1fb" style="margin-left:6px; font-family:ui-monospace,monospace; font-size:0.85rem;"></span>
+<span id="ws1fb" role="status" aria-atomic="true" style="display:block; color:var(--fg); line-height:1.5; overflow-wrap:anywhere;"></span>
 </div>
 <div class="ws-q" id="ws2" style="margin-top:10px;">
-<p style="margin:0 0 4px;"><strong>Q2.</strong> <span data-i18n="ws2q">Same settings as Q1. The validation MSE (vs train MSE) is:</span></p>
+<p style="margin:0 0 4px;"><strong>Q2.</strong> <span data-i18n="ws2q">On the same data, increasing the degree reduces training MSE but raises validation MSE. What does that suggest?</span></p>
 <div class="ws-opts" style="display:flex; flex-direction:column; gap:4px; margin:4px 0;">
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="0"/> <span data-i18n="ws2o0">Lower: fitting the training points perfectly also fits unseen points.</span></label>
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="1"/> <span data-i18n="ws2o1">About the same: train MSE is a reliable estimate of validation MSE.</span></label>
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="2"/> <span data-i18n="ws2o2">Much higher: the wild wiggles that hit every train point can miss the validation points.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="0"/> <span data-i18n="ws2o0">The new curve will predict every new point better.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="1"/> <span data-i18n="ws2o1">Validation points were used to fit the coefficients.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="2"/> <span data-i18n="ws2o2">The curve may be fitting noise in the training points.</span></label>
 </div>
 <button class="step-btn" data-i18n="ws-check" id="ws2btn">Check</button>
-<span id="ws2fb" style="margin-left:6px; font-family:ui-monospace,monospace; font-size:0.85rem;"></span>
+<span id="ws2fb" role="status" aria-atomic="true" style="display:block; color:var(--fg); line-height:1.5; overflow-wrap:anywhere;"></span>
 </div>
 <div class="ws-q" id="ws3" style="margin-top:10px;">
-<p style="margin:0 0 4px;"><strong>Q3.</strong> <span data-i18n="ws3q">Keep degree=20. Now raise λ from 0 to 0.5. Validation MSE goes:</span></p>
+<p style="margin:0 0 4px;"><strong>Q3.</strong> <span data-i18n="ws3q">Keep the points and degree fixed. With Ridge selected, what can you conclude when λ increases from 0 to 0.5?</span></p>
 <div class="ws-opts" style="display:flex; flex-direction:column; gap:4px; margin:4px 0;">
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws3" type="radio" value="0"/> <span data-i18n="ws3o0">Up: any penalty on the weights can only hurt accuracy.</span></label>
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws3" type="radio" value="1"/> <span data-i18n="ws3o1">Down: shrinking the coefficients smooths the curve and improves generalization.</span></label>
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws3" type="radio" value="2"/> <span data-i18n="ws3o2">Stays the same: λ changes the weights but not the validation error.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws3" type="radio" value="0"/> <span data-i18n="ws3o0">Validation MSE must rise.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws3" type="radio" value="1"/> <span data-i18n="ws3o1">Large coefficients cost more in the fit. Check validation MSE to see whether that helps.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws3" type="radio" value="2"/> <span data-i18n="ws3o2">Validation MSE must fall.</span></label>
 </div>
 <button class="step-btn" data-i18n="ws-check" id="ws3btn">Check</button>
-<span id="ws3fb" style="margin-left:6px; font-family:ui-monospace,monospace; font-size:0.85rem;"></span>
+<span id="ws3fb" role="status" aria-atomic="true" style="display:block; color:var(--fg); line-height:1.5; overflow-wrap:anywhere;"></span>
 </div>
 </div>
 </details>
@@ -812,24 +824,24 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 <summary style="cursor:pointer; padding:8px 12px; background:var(--soft); border:1px solid var(--border); border-radius:6px; font-family:-apple-system,system-ui,sans-serif; font-size:0.88rem; color:var(--accent); font-weight:600;">
 <span data-lab-en="🧪 Quick Assign · QA-OVERFIT-01 · 10–15 min" data-lab-zh="🧪 快速任务 · QA-OVERFIT-01 · 10–15 分钟">🧪 Quick Assign · QA-OVERFIT-01 · 10–15 min</span>
 </summary>
-<div class="lab-panel"><div class="quick-assign-meta" style="margin:0 0 10px;padding:9px 11px;border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;"><strong data-r4-no-translate="1">QA-OVERFIT-01</strong> · <span data-lab-en="Level 1 · 10–15 min" data-lab-zh="级别 1 · 10–15 分钟">Level 1 · 10–15 min</span><br><span data-lab-en="Fit the training set, fail the future" data-lab-zh="拟合训练集，却无法泛化">Fit the training set, fail the future</span></div>
+<div class="lab-panel"><div class="quick-assign-meta" style="margin:0 0 10px;padding:9px 11px;border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;"><strong data-r4-no-translate="1">QA-OVERFIT-01</strong> · <span data-lab-en="Level 1 · 10–15 min" data-lab-zh="级别 1 · 10–15 分钟">Level 1 · 10–15 min</span><br><span data-lab-en="Which model would you keep?" data-lab-zh="你会保留哪个模型？">Which model would you keep?</span></div>
 <p class="lab-intro" data-lab-en="Predict which model will fit training data best, compare train and validation error, then explain why generalization can fail." data-lab-zh="先预测哪个模型最能拟合训练数据，再比较训练误差和验证误差，然后解释泛化为什么会失败。">Predict which model will fit training data best, compare train and validation error, then explain why generalization can fail.</p>
 <div class="lab-grid">
 <div class="lab-field">
 <label for="lab-predict"><span data-lab-en="Predict" data-lab-zh="预测">Predict</span></label>
-<textarea data-lab-answer="predict" data-lab-en="Which degree will have the lowest training error? Which degree should generalize best?" data-lab-zh="哪个次数的训练误差最低？哪个次数最可能泛化得最好？" id="lab-predict" placeholder="Which degree will have the lowest training error? Which degree should generalize best?"></textarea>
+<textarea data-lab-answer="predict" data-lab-en="Choose three degrees. Which will fit the training points best? Which would you trust for a new point? Why?" data-lab-zh="选三个多项式次数。哪个最贴合训练点？要预测一个新点，你会选哪个？为什么？" id="lab-predict" placeholder="Choose three degrees. Which will fit the training points best? Which would you trust for a new point? Why?"></textarea>
 </div>
 <div class="lab-field">
 <label for="lab-observe"><span data-lab-en="Observe" data-lab-zh="观察">Observe</span></label>
-<textarea data-lab-answer="observe" data-lab-en="Compare train and validation MSE for a low, medium, and high polynomial degree." data-lab-zh="比较低、中、高三个多项式次数的训练 MSE 和验证 MSE。" id="lab-observe" placeholder="Compare train and validation MSE for a low, medium, and high polynomial degree."></textarea>
+<textarea data-lab-answer="observe" data-lab-en="Keep the same points. Change only the degree. Record training and validation MSE at each degree. If you resample, start all three readings again." data-lab-zh="保持数据点不变，只调整次数。记录每个次数的训练和验证 MSE。如果重新采样，请重新测量全部三个次数。" id="lab-observe" placeholder="Keep the same points. Change only the degree. Record training and validation MSE at each degree. If you resample, start all three readings again."></textarea>
 </div>
 <div class="lab-field">
 <label for="lab-explain"><span data-lab-en="Explain" data-lab-zh="解释">Explain</span></label>
-<textarea data-lab-answer="explain" data-lab-en="Why can training MSE improve while validation MSE gets worse?" data-lab-zh="为什么训练 MSE 可以变好，而验证 MSE 变差？" id="lab-explain" placeholder="Why can training MSE improve while validation MSE gets worse?"></textarea>
+<textarea data-lab-answer="explain" data-lab-en="Which degree would you keep, and why? If training error fell, did validation error fall too? What could explain a difference?" data-lab-zh="你会保留哪个次数？为什么？如果训练误差下降了，验证误差也下降了吗？什么原因可能导致两者变化不同？" id="lab-explain" placeholder="Which degree would you keep, and why? If training error fell, did validation error fall too? What could explain a difference?"></textarea>
 </div>
 <div class="lab-field">
 <label for="lab-transfer"><span data-lab-en="Transfer" data-lab-zh="迁移">Transfer</span></label>
-<textarea data-lab-answer="transfer" data-lab-en="Name an ML task where a perfect training score could be misleading." data-lab-zh="举一个机器学习任务，说明完美训练分数为什么可能误导。" id="lab-transfer" placeholder="Name an ML task where a perfect training score could be misleading."></textarea>
+<textarea data-lab-answer="transfer" data-lab-en="You used validation error to choose the degree. Which data would you keep untouched for a final test, and why?" data-lab-zh="你用验证误差选择了次数。你会把哪些数据保留到最后测试时才使用？为什么？" id="lab-transfer" placeholder="You used validation error to choose the degree. Which data would you keep untouched for a final test, and why?"></textarea>
 </div>
 </div>
 <div aria-live="polite" class="lab-state" data-lab-state="" data-lab-en="State snapshot appears here." data-lab-zh="状态快照将显示在这里。">State snapshot appears here.</div>
@@ -1054,37 +1066,37 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       'ws-summary': '📝 Worksheet (3 questions)',
       'ws-check': 'Check',
       'ws-pick': 'Pick an answer first.',
-      'ws1q': 'Set degree=20, n=20, λ=0, sine truth. The train MSE is approximately:',
-      'ws2q': 'Same settings as Q1. The validation MSE (vs train MSE) is:',
-      'ws3q': 'Keep degree=20. Now raise λ from 0 to 0.5. Validation MSE goes:',
+      'ws1q': "A polynomial of degree at most 20 has 21 coefficients. With 20 distinct x values and no penalty, what is possible in exact arithmetic?",
+      'ws2q': "On the same data, increasing the degree reduces training MSE but raises validation MSE. What does that suggest?",
+      'ws3q': "Keep the points and degree fixed. With Ridge selected, what can you conclude when λ increases from 0 to 0.5?",
       // --- MCQ: worksheet option labels (ws{n}o{i}) ---
-      'ws1o0': 'Near zero: 21 free coefficients can pass through all 20 training points.',
-      'ws1o1': 'High: a degree-20 curve is too wiggly to fit the training points.',
-      'ws1o2': 'About the same as the validation MSE: train and validation error always match.',
-      'ws2o0': 'Lower: fitting the training points perfectly also fits unseen points.',
-      'ws2o1': 'About the same: train MSE is a reliable estimate of validation MSE.',
-      'ws2o2': 'Much higher: the wild wiggles that hit every train point can fit the repeatedly viewed validation points poorly.',
-      'ws3o0': 'Up: any penalty on the weights can only hurt accuracy.',
-      'ws3o1': 'Down: shrinking the coefficients smooths the curve and improves generalization.',
-      'ws3o2': 'Stays the same: λ changes the weights but not the validation error.',
+      'ws1o0': "A curve can pass through every training point.",
+      'ws1o1': "The training error must be large.",
+      'ws1o2': "The curve must fit every validation point exactly.",
+      'ws2o0': "The new curve will predict every new point better.",
+      'ws2o1': "Validation points were used to fit the coefficients.",
+      'ws2o2': "The curve may be fitting noise in the training points.",
+      'ws3o0': "Validation MSE must rise.",
+      'ws3o1': "Large coefficients cost more in the fit. Check validation MSE to see whether that helps.",
+      'ws3o2': "Validation MSE must fall.",
       // lesson-tour scenarios (0-based index: tour{i}name / tour{i}desc) ---
       'tour0name': 'Underfit (degree 1, sine truth)',
       'tour0desc': "Polynomial of degree 1 trying to fit a sine. Train AND validation error are both high: this is high bias. The model literally can't bend enough.",
       'tour1name': 'One useful setting on this sample (degree 5)',
       'tour1desc': 'Same generated setting, degree 5. Training and validation error happen to be low and fairly close here. Treat this as one useful sample outcome, not a universal optimal degree.',
-      'tour2name': 'Severe overfit (degree 20, n=20)',
-      'tour2desc': 'Degree 20 with only 20 training points. Train error → 0 (the curve passes through every dot). Validation error can rise sharply. Classic overfitting.',
-      'tour3name': 'Ridge can reduce this overfit',
-      'tour3desc': 'Still degree 20, but now λ=0.5. In this generated sample the penalty shrinks extreme high-order coefficients and can lower validation error without changing the polynomial degree.',
-      'tour4name': 'More data can reduce variance',
-      'tour4desc': 'Degree 20, λ=0, but n=100 instead of 20. In this generated sample, more data constrains the flexible fit and may reduce validation error, but it does not guarantee good generalization. Use the CV curve toggle.',
+      'tour2name': "A degree-nine curve memorizes ten points",
+      'tour2desc': "Use degree nine with ten training points spread across the range. The curve passes through every training point; inspect it between the points.",
+      'tour3name': "Ridge restrains the same flexible curve",
+      'tour3desc': "Ridge with λ = 0.5 is applied to scenario 3's ten points and validation data. Move λ back to 0 to compare on identical data. Without that sample loaded, this scenario first draws one new sample.",
+      'tour4name': "More data can constrain memorization",
+      'tour4desc': "Keep degree nine and scenario 3's validation data; thirty more training points are added to the original ten. Without that sample loaded, one new ten-point sample is drawn first.",
       // worksheet answer-feedback (ws{n}ok / ws{n}no) ---
-      'ws1ok': 'Correct. A degree-20 polynomial has 21 free parameters; with only 20 training points, it has enough freedom to literally pass through every dot. Train MSE ≈ 0.',
-      'ws1no': "Try 'zero' or 'near zero'. 21 free coefficients can fit 20 arbitrary points exactly: degrees of freedom math.",
-      'ws2ok': 'Yes. Training error can approach zero while repeatedly viewed validation error rises sharply; that generalization gap is evidence of overfitting in this sample.',
-      'ws2no': "Hint: zero train error + held-out validation error are very different. Try 'much higher'.",
-      'ws3ok': 'Correct for this generated sample. The Ridge (L2) penalty λ‖w‖² shrinks large coefficients, suppresses extreme oscillation, and here lowers validation error without changing the polynomial degree.',
-      'ws3no': "Try 'down' for this sample. Penalizing large weights can suppress extreme high-order oscillation that contributes to the train-validation gap.",
+      'ws1ok': "With distinct x values, a polynomial of degree at most 19 already suffices to fit 20 points exactly. Numerical error can affect the displayed fit.",
+      'ws1no': "Each training point imposes one equation. Compare the number of equations with the number of coefficients.",
+      'ws2ok': "The higher degree fits the training points better but predicts the validation points worse. That is evidence of overfitting on this sample.",
+      'ws2no': "Which points determined the coefficients? Which points helped you compare the curves?",
+      'ws3ok': "Ridge can reduce extreme bends. Too much shrinkage can also hide a real pattern. Compare both errors before and after the change.",
+      'ws3no': "Does the fitting rule penalize large coefficients or errors on validation points?",
       // tooltip translations for main sliders + selectors.
       'deg-slider-title': 'Model capacity. Higher degree = more wiggle room = easier to overfit.',
       'lam-slider-title': 'Penalty strength (intercept excluded). Ridge and Lasso normalize loss differently; compare λ within one method. See the explanation.',
@@ -1096,6 +1108,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       'lc-hint': 'Fixes the current degree, λ, regularizer, and noise; varies n from 5 → n_max. For each n, draws a fresh sample of n training points and computes train and validation MSE. Plots both curves. Diagnostic: if train ≈ validation and both high → possible underfitting; if train low + validation high (gap) → possible overfitting; if both converge low → better evidence of generalization on this validation sample.',
       'lc-nmax-label': 'n_max:', 'lc-trials-label': 'Avg over runs:',
       'lc-run': '▶ Run learning curves',
+      'lasso-status': 'Some Lasso fits have not converged; treat their values and curves as approximate.',
       'lc-empty': '(click "Run learning curves")',
     },
     zh: {
@@ -1143,37 +1156,37 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       'ws-summary': '📝 练习题(3 题)',
       'ws-check': '核对',
       'ws-pick': '请先选择一个答案。',
-      'ws1q': '设 degree=20、n=20、λ=0、正弦真值。训练 MSE 大约是:',
-      'ws2q': '与 Q1 相同的设置。验证 MSE（相对训练 MSE）是:',
-      'ws3q': '保持 degree=20。现在把 λ 从 0 提高到 0.5。验证 MSE 会:',
+      'ws1q': "次数不超过 20 的多项式有 21 个系数。若有 20 个不同的 x 值且不加惩罚项，在精确计算下能做到什么？",
+      'ws2q': "在同一组数据上，提高次数后训练 MSE 降低，验证 MSE 却升高。这说明什么？",
+      'ws3q': "保持数据点和次数不变，选择岭回归。λ 从 0 增大到 0.5 时，可以得出什么结论？",
       // --- MCQ: 练习题选项(ws{n}o{i})---
-      'ws1o0': '接近零--21 个自由系数可以穿过全部 20 个训练点。',
-      'ws1o1': '很高--20 次曲线太过摆动,无法拟合训练点。',
-      'ws1o2': '与验证 MSE 大致相同--训练误差和验证误差总是一致。',
-      'ws2o0': '更低--完美拟合训练点也会拟合未见过的点。',
-      'ws2o1': '大致相同--训练 MSE 是验证 MSE 的可靠估计。',
-      'ws2o2': '高得多--为击中每个训练点而产生的剧烈摆动可能在验证点上表现很差。',
-      'ws3o0': '上升--对权重的任何惩罚只会损害准确率。',
-      'ws3o1': '下降--缩小系数会平滑曲线,改善泛化。',
-      'ws3o2': '保持不变--λ 改变权重,但不改变验证误差。',
+      'ws1o0': "曲线可以经过每个训练点。",
+      'ws1o1': "训练误差一定很大。",
+      'ws1o2': "曲线一定精确经过每个验证点。",
+      'ws2o0': "新曲线对所有新点的预测都会更好。",
+      'ws2o1': "验证点参与了系数拟合。",
+      'ws2o2': "曲线可能拟合了训练点中的噪声。",
+      'ws3o0': "验证 MSE 必然升高。",
+      'ws3o1': "拟合时大系数受到更强的惩罚。查看验证 MSE 判断是否有帮助。",
+      'ws3o2': "验证 MSE 必然降低。",
       // 课程导览场景(0 起始索引:tour{i}name / tour{i}desc)---
       'tour0name': '欠拟合(1 次,正弦真值)',
       'tour0desc': '用 1 次多项式去拟合正弦。训练误差和验证误差都很高--这是高偏差。模型根本弯不够。',
       'tour1name': '这个样本中的一个有用设置(5 次)',
       'tour1desc': '同样的生成设置,5 次。这里训练误差和验证误差恰好都较低且彼此接近;把它看作这个样本的一个有用结果,而不是普适最优次数。',
-      'tour2name': '严重过拟合(20 次,n=20)',
-      'tour2desc': '20 次多项式而只有 20 个训练点。训练误差 → 0(曲线穿过每一个点)。验证误差暴涨。典型的过拟合。',
-      'tour3name': '岭回归在这个示例中可缓解过拟合',
-      'tour3desc': '仍是 20 次，但现在 λ=0.5。在这个生成样本中，惩罚项会缩小极端高次系数，并可能降低验证误差，而多项式次数并未改变。',
-      'tour4name': '更多数据在这个示例中可降低方差',
-      'tour4desc': '20 次、λ=0，但 n=100 而非 20。在这个生成样本中，更多数据会约束这个高容量拟合并可能改善泛化；更多数据本身并不能保证任何模型都会泛化。',
+      'tour2name': "九次曲线记住十个点",
+      'tour2desc': "使用九次多项式和分布在整个范围内的十个训练点。曲线经过每个训练点；观察点与点之间的曲线。",
+      'tour3name': "岭回归约束同一条灵活曲线",
+      'tour3desc': "对情境 3 的十个点和验证数据应用 λ = 0.5 的岭回归。把 λ 移回 0，可在完全相同的数据上比较。若未载入该样本，此情境会先抽取一个新样本。",
+      'tour4name': "更多数据可以约束记忆",
+      'tour4desc': "保持九次和情境 3 的验证数据；在原来的十个训练点之外再加入三十个点。若未载入该样本，会先抽取一个新的十点样本。",
       // 练习题答案反馈(ws{n}ok / ws{n}no)---
-      'ws1ok': '正确。20 次多项式有 21 个自由参数;只有 20 个训练点时,它有足够的自由度精确穿过每一个点。训练 MSE ≈ 0。',
-      'ws1no': '试试"zero"或"near zero"。21 个自由系数可以精确拟合 20 个任意点--自由度的数学。',
-      'ws2ok': '对。在这个样本中，训练误差可以接近 0，而反复查看的验证误差明显升高；这种泛化差距是过拟合的证据。',
-      'ws2no': '提示:零训练误差和留出验证误差差别很大。试试"much higher"。',
-      'ws3ok': '正确。岭回归(L2)惩罚 λ‖w‖² 缩小大系数。20 次多项式仍有 21 个参数,但现在它们都很小--曲线被迫平滑,泛化得好得多。',
-      'ws3no': '试试"down"。λ 惩罚大权重,扼杀那些造成过拟合的高频摆动。',
+      'ws1ok': "若 x 值互异，次数不超过 19 的多项式就能精确拟合 20 个点。数值误差可能影响显示的结果。",
+      'ws1no': "每个训练点给出一个方程。比较方程的个数与系数的个数。",
+      'ws2ok': "更高次数的曲线更贴合训练点，但对验证点的预测变差了。这是本次样本中过拟合的迹象。",
+      'ws2no': "哪些点决定了系数？你用哪些点比较曲线？",
+      'ws3ok': "岭回归可以减少剧烈弯曲。收缩过强也会掩盖真实规律。比较调整前后的两种误差。",
+      'ws3no': "拟合规则惩罚的是大系数，还是验证点上的误差？",
       // 主要滑块和选择器的提示翻译。
       'deg-slider-title': '模型容量。次数越高,摆动空间越大,越容易过拟合。',
       'lam-slider-title': '惩罚强度（不惩罚截距）。Ridge 与 Lasso 的损失归一化不同；请在同一种方法内比较 λ。详见解释。',
@@ -1185,6 +1198,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       'lc-hint': '固定当前的阶数、λ、正则化和噪声;让 n 从 5 变到 n_最大值。对每个 n，重新采样 n 个训练点并计算训练和验证 MSE。绘制两条曲线。诊断:训练≈验证且都很高 → 可能欠拟合;训练低 + 验证高(有缺口)→ 可能过拟合;两者都收敛到低值 → 对这个验证样本的泛化证据更好。',
       'lc-nmax-label': 'n_最大值:', 'lc-trials-label': '平均次数:',
       'lc-run': '▶ 运行学习曲线',
+      'lasso-status': '部分 Lasso 拟合尚未收敛；请将相应数值和曲线视为近似结果。',
       'lc-empty': '(点击"运行学习曲线")',
     },
   };
@@ -1254,12 +1268,30 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       });
       const saved = (() => { try { return localStorage.getItem('teacher-notes-open'); } catch (_) { return null; } })();
       const shouldOpen = tp === '1' || saved === '1';
-      document.querySelectorAll('details.for-teachers-expander').forEach(d => {
-        d.open = shouldOpen;
-        d.addEventListener('toggle', () => {
-          try { localStorage.setItem('teacher-notes-open', d.open ? '1' : '0'); } catch (_) {}
-        });
+      const teacherNotes = [...document.querySelectorAll('details.for-teachers-expander')];
+      const teacherLabels = new WeakMap();
+      const labelTeacher = d => {
+        const zh = d.closest('[data-essay-lang="zh"]');
+        const text = zh
+          ? (d.open ? '▾ 收起教师说明（讨论提示与课程联系）' : '▸ 展开教师说明（讨论提示与课程联系）')
+          : (d.open ? '▾ Hide teacher notes (discussion prompts + curriculum)' : '▸ Show teacher notes (discussion prompts + curriculum)');
+        const summary = d.querySelector('summary');
+        if (teacherLabels.get(summary) !== text) {
+          summary.textContent = text;
+          teacherLabels.set(summary, text);
+        }
+      };
+      teacherNotes.forEach(d => { d.open = shouldOpen; labelTeacher(d); });
+      const saveTeacher = open => {
+        try { localStorage.setItem('teacher-notes-open', open ? '1' : '0'); } catch (_) {}
+      };
+      const syncTeacher = new MutationObserver(records => {
+        const open = records[records.length - 1].target.open;
+        teacherNotes.forEach(d => { if (d.open !== open) d.open = open; labelTeacher(d); });
+        saveTeacher(open);
       });
+      teacherNotes.forEach(d => syncTeacher.observe(d, {attributes:true, attributeFilter:['open']}));
+      if (shouldOpen) saveTeacher(true);
     }
   } catch (_) {}
   document.getElementById('exportPng').addEventListener('click', () => {
@@ -1272,7 +1304,8 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     if (e.code === 'Space' && !e.defaultPrevented &&
         !e.target.closest('button, summary, a, input, textarea, select, [contenteditable], [role="button"], [role="tab"]')) {
       e.preventDefault();
-      document.getElementById('resampleBtn').click();
+      const b=document.getElementById('resampleBtn');b.__apKey=e.isTrusted;
+      try { b.click(); } finally { delete b.__apKey; }
     }
   });
 
@@ -1315,12 +1348,66 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     }
   }
 
+  // Unregularized least squares (lambda = 0): the lowest-degree minimizer, evaluated in a stable form.
+  // Exact duplicate x values are merged (weighted least squares on group means). If degree >= distinct - 1,
+  // the unique interpolant of degree <= distinct - 1 is evaluated in barycentric form; otherwise a nested
+  // orthogonal least-squares fit in a shifted-Legendre basis is used. No monomial coefficients are formed,
+  // so the training error cannot rise as the degree grows (nested polynomial classes).
+  function legendreRow(x, k) {
+    const t = 2 * x - 1, row = new Array(k);
+    row[0] = 1; if (k > 1) row[1] = t;
+    for (let j = 1; j < k - 1; j++) row[j + 1] = ((2 * j + 1) * t * row[j] - j * row[j - 1]) / (j + 1);
+    for (let j = 0; j < k; j++) row[j] *= Math.sqrt(2 * j + 1);
+    return row;
+  }
+  function fitLeastSquares(data, degree) {
+    const pts = data.map(d => [d.x, d.y]).sort((a, b) => a[0] - b[0]);
+    const xs = [], ys = [], ws = [];
+    for (const [x, y] of pts) {
+      const last = xs.length - 1;
+      if (last >= 0 && xs[last] === x) { ys[last] += y; ws[last] += 1; } else { xs.push(x); ys.push(y); ws.push(1); }
+    }
+    for (let i = 0; i < xs.length; i++) ys[i] /= ws[i];
+    const m = xs.length;
+    if (m <= 1) { const c = m ? ys[0] : 0; return { predict: () => c }; }
+    if (degree >= m - 1) {
+      const bw = xs.map((xj, j) => { let p = 1; for (let i = 0; i < m; i++) if (i !== j) p *= 4 * (xj - xs[i]); return 1 / p; });
+      return { predict: x => {
+        let num = 0, den = 0;
+        for (let j = 0; j < m; j++) { const d = x - xs[j]; if (d === 0) return ys[j]; const a = bw[j] / d; num += a * ys[j]; den += a; }
+        return num / den;
+      } };
+    }
+    const k = degree + 1, sw = ws.map(Math.sqrt), rows = xs.map(x => legendreRow(x, k));
+    const yw = ys.map((y, i) => y * sw[i]), Q = [], keep = [], R = mat(k, k, 0);
+    for (let j = 0; j < k; j++) {
+      const v = rows.map((r, i) => r[j] * sw[i]); const norm0 = Math.hypot(...v); const coef = new Array(Q.length).fill(0);
+      for (let pass = 0; pass < 2; pass++) {
+        Q.forEach((q, i) => { let h = 0; for (let r = 0; r < m; r++) h += q[r] * v[r]; for (let r = 0; r < m; r++) v[r] -= h * q[r]; coef[i] += h; });
+      }
+      const nv = Math.hypot(...v);
+      if (nv > Math.max(m, k) * Number.EPSILON * norm0) {
+        coef.forEach((h, i) => { R[i][j] = h; }); R[Q.length][j] = nv; Q.push(v.map(e => e / nv)); keep.push(j);
+      }
+    }
+    const a = Q.map(q => q.reduce((s, e, r) => s + e * yw[r], 0)), c = new Array(k).fill(0), ck = new Array(keep.length).fill(0);
+    for (let i = keep.length - 1; i >= 0; i--) {
+      let s = a[i]; for (let l = i + 1; l < keep.length; l++) s -= R[i][keep[l]] * ck[l]; ck[i] = s / R[i][keep[i]];
+    }
+    keep.forEach((j, i) => { c[j] = ck[i]; });
+    return { predict: x => { const r = legendreRow(x, k); let s = 0; for (let j = 0; j < k; j++) s += r[j] * c[j]; return s; } };
+  }
   function fitPoly(data, degree, lambda) {
+    if (!(lambda > 0)) return fitLeastSquares(data, degree);
     // dispatch on regularizer choice. Ridge keeps the closed-form path;
     // Lasso uses coordinate descent (no closed form for L1).
     const regSel = document.getElementById('regSel');
     const reg = regSel ? regSel.value : 'ridge';
-    if (reg === 'lasso' && lambda > 0) return fitPolyLasso(data, degree, lambda);
+    if (reg === 'lasso' && lambda > 0) {
+      const weights = fitPolyLasso(data, degree, lambda);
+      if (!weights.converged) fitPoly.uncertified = true;
+      return weights;
+    }
     return fitPolyRidge(data, degree, lambda);
   }
   function fitPolyRidge(data, degree, lambda) {
@@ -1368,10 +1455,41 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       resid[r] = y[r] - pred;
     }
     const soft = (z, t) => z > t ? z - t : (z < -t ? z + t : 0);
-    const MAX_ITERS = 200;
-    const TOL = 1e-6;
-    for (let iter = 0; iter < MAX_ITERS; iter++) {
-      let maxDelta = 0;
+    // Same monomial L1 objective. A feasible centered residual supplies a dual lower bound.
+    // Exhausting the safeguard is explicitly approximate, never a convergence certificate.
+    const alpha = lambda * n, MAX_SWEEPS = 100000, GAP_REL = 1e-10;
+    const certificate = () => {
+      // Refresh residuals to avoid treating accumulated coordinate-update roundoff as evidence.
+      let mean = 0;
+      for (let r = 0; r < n; r++) { let predicted = 0; for (let j = 0; j < k; j++) predicted += X[r][j] * w[j]; resid[r] = y[r] - predicted; mean += resid[r]; }
+      mean /= n;
+      let corr = 0;
+      for (let j = 1; j < k; j++) { let value = 0; for (let r = 0; r < n; r++) value += X[r][j] * (resid[r] - mean); corr = Math.max(corr, Math.abs(value)); }
+      const scale = corr > alpha ? alpha / corr : 1;
+      let primal = 0, dual = 0;
+      for (let r = 0; r < n; r++) { const theta = scale * (resid[r] - mean); primal += 0.5 * resid[r] * resid[r]; dual += y[r] * theta - 0.5 * theta * theta; }
+      for (let j = 1; j < k; j++) primal += alpha * Math.abs(w[j]);
+      const gap = Math.max(0, primal - dual);
+      w.primalObjective = primal;
+      w.relativeGap = primal > 0 ? gap / primal : (gap === 0 ? 0 : Infinity);
+      w.converged = Number.isFinite(w.relativeGap) && w.relativeGap <= GAP_REL;
+      return w.converged;
+    };
+    // Jointly refit the current nonzero coefficients with their current L1 signs.
+    // This is only an objective-decreasing acceleration; the gap still decides convergence.
+    const refitActive = () => {
+      const active = [0]; for (let j = 1; j < k; j++) if (w[j] !== 0) active.push(j);
+      const previous = w, objective = w.primalObjective;
+      const A = active.map(i => active.map(j => X.reduce((sum, row) => sum + row[i] * row[j], 0)));
+      const rhs = active.map(j => X.reduce((sum, row, r) => sum + row[j] * y[r], 0) - (j ? alpha * Math.sign(w[j]) : 0));
+      const solution = solve(A, rhs);
+      if (!solution.every((value, i) => Number.isFinite(value) && (!i || Math.sign(value) === Math.sign(w[active[i]])))) return false;
+      w = new Array(k).fill(0); active.forEach((j, i) => { w[j] = solution[i]; });
+      const certified = certificate();
+      if (w.primalObjective <= objective) return certified;
+      w = previous; certificate(); return w.converged;
+    };
+    for (let iter = 0; iter < MAX_SWEEPS; iter++) {
       for (let j = 0; j < k; j++) {
         if (colSq[j] === 0) continue;
         // ρ_j = X_j · (resid + X_j · w_j) = X_j·resid + colSq[j]·w_j
@@ -1385,11 +1503,11 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
         if (delta !== 0) {
           for (let r = 0; r < n; r++) resid[r] -= X[r][j] * delta;
           w[j] = wNew;
-          maxDelta = Math.max(maxDelta, Math.abs(delta));
         }
       }
-      if (maxDelta < TOL) break;
+      if ((iter + 1) % 10 === 0 && (certificate() || refitActive())) return w;
     }
+    certificate();
     return w;
   }
   function mat(r, c, v) { return Array.from({length: r}, () => new Array(c).fill(v)); }
@@ -1415,6 +1533,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     return x;
   }
   function evalPoly(w, x) {
+    if (w && typeof w.predict === 'function') return w.predict(x);
     let s = 0, p = 1;
     for (let i = 0; i < w.length; i++) { s += w[i] * p; p *= x; }
     return s;
@@ -1467,7 +1586,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       const p = fitToView(d.x, d.y, xmin, xmax, ymin, ymax, W, H, pad);
       ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
     }
-    // test points as open circles. Shows what the model is being evaluated AGAINST.
+    // The same validation points are reused when the degree changes.
     if ($('showTest') && $('showTest').checked) {
       ctx.strokeStyle = getCSS('--test'); ctx.lineWidth = 1.5;
       for (const d of testData) {
@@ -1480,7 +1599,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     ctx.fillStyle = getCSS('--fit'); ctx.fillText('- fitted model', W - 110, pad + 26);
     ctx.fillStyle = getCSS('--train'); ctx.fillText('• train points', W - 110, pad + 40);
     if ($('showTest') && $('showTest').checked) {
-      ctx.fillStyle = getCSS('--test'); ctx.fillText('○ test points', W - 110, pad + 54);
+      ctx.fillStyle = getCSS('--test'); ctx.fillText('○ validation points', W - 110, pad + 54);
     }
 
     // D3/SVG hybrid: rebuild a11y overlay (one tabbable circle per train point).
@@ -1551,12 +1670,12 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     const showCv = $('showCv') && $('showCv').checked;
     for (let d = 1; d <= maxDeg; d++) {
       const w = fitPoly(trainData, d, lambda);
-      trainErrs.push(Math.min(2, mse(trainData, w)));
-      testErrs.push(Math.min(2, mse(testData, w)));
-      if (showCv) cvErrs.push(Math.min(2, cvMse(d, lambda, 5)));
+      trainErrs.push(mse(trainData, w));
+      testErrs.push(mse(testData, w));
+      if (showCv) cvErrs.push(cvMse(d, lambda, 5));
     }
     const all = [...trainErrs, ...testErrs, ...(showCv ? cvErrs : [])].filter(v => !isNaN(v));
-    const ymax = Math.max(0.5, Math.max(...all));
+    const ymax = Math.max(0.5, Math.min(2, Math.max(...all)));  // values above the axis are marked, never silently clipped
     const ymin = 0;
     ctx.strokeStyle = document.body.classList.contains('dark-mode') ? '#475569' : '#cbd5e1';
     ctx.beginPath(); ctx.moveTo(pad, pad); ctx.lineTo(pad, H - pad);
@@ -1569,10 +1688,16 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       ctx.beginPath();
       for (let d = 1; d <= maxDeg; d++) {
         const x = pad + (d - 1) / (maxDeg - 1) * (W - 2 * pad);
-        const y = H - pad - (arr[d-1] - ymin) / (ymax - ymin) * (H - 2 * pad);
+        const y = H - pad - (Math.min(arr[d-1], ymax) - ymin) / (ymax - ymin) * (H - 2 * pad);
         if (d === 1) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.stroke();
+      ctx.fillStyle = color;  // overflow markers: a triangle at the top edge for every value above the axis
+      for (let d = 1; d <= maxDeg; d++) {
+        if (!(arr[d-1] > ymax)) continue;
+        const x = pad + (d - 1) / (maxDeg - 1) * (W - 2 * pad);
+        ctx.beginPath(); ctx.moveTo(x, pad - 9); ctx.lineTo(x - 4, pad - 2); ctx.lineTo(x + 4, pad - 2); ctx.closePath(); ctx.fill();
+      }
     }
     plot(trainErrs, getCSS('--train'));
     plot(testErrs, getCSS('--test'));
@@ -1592,12 +1717,23 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     }
     ctx.fillStyle = getCSS('--train'); ctx.fillText('- train MSE', W - 100, pad + 12);
     ctx.fillStyle = getCSS('--test'); ctx.fillText('- validation MSE', W - 100, pad + 26);
+    if (all.some(v => v > ymax)) { ctx.fillStyle = getCSS('--muted'); ctx.fillText('\u25B2 > ' + ymax.toFixed(1), W - 100, pad + 40); }
   }
 
+  // Readouts keep four decimals for ordinary values and switch to three-significant-digit exponent form for
+  // very large ones, so extreme validation errors stay readable without being hidden.
+  function fmtMse(v, digits = 4) { return Math.abs(v) < 1e4 ? v.toFixed(digits) : v.toExponential(3); }
   function getCSS(v) {
-    return getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+    return getComputedStyle(document.body).getPropertyValue(v).trim();
+  }
+  function normalizeLassoStrength() {
+    const lasso = $('regSel').value === 'lasso', slider = $('lam');
+    if (lasso && +slider.value > 0 && +slider.value < 0.01) slider.value = 0.01;
+    $('lassoMinimum').hidden = !lasso;
   }
   function render() {
+    normalizeLassoStrength();
+    fitPoly.uncertified = false;
     $('degV').textContent = $('deg').value;
     $('lamV').textContent = (+$('lam').value).toFixed(3);
     $('nV').textContent = $('n').value;
@@ -1607,8 +1743,9 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     const w = fitPoly(trainData, deg, lam);
     drawFit(w);
     drawErrCurve(deg);
-    $('trainMse').textContent = mse(trainData, w).toFixed(4);
-    $('testMse').textContent = mse(testData, w).toFixed(4);
+    $('trainMse').textContent = fmtMse(mse(trainData, w));
+    $('testMse').textContent = fmtMse(mse(testData, w));
+    $('lassoStatus').hidden = !fitPoly.uncertified;
   }
 
   ['deg','lam','n','sig'].forEach(id => $(id).addEventListener('input', () => {
@@ -1617,6 +1754,14 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   }));
   $('truthSel').addEventListener('change', () => { regenData(); render(); });
   $('regSel').addEventListener('change', render); // switch Ridge ↔ Lasso live.
+  $('lam').addEventListener('keydown', event => {
+    if ($('regSel').value !== 'lasso') return;
+    const value = +$('lam').value;
+    if ((value === 0 && ['ArrowRight', 'ArrowUp'].includes(event.key)) ||
+        (value > 0 && value <= 0.01 && ['ArrowLeft', 'ArrowDown'].includes(event.key))) {
+      event.preventDefault(); $('lam').value = value === 0 ? 0.01 : 0; render();
+    }
+  });
   $('resampleBtn').addEventListener('click', () => { regenData(); render(); });
   $('showTest').addEventListener('change', render);
   $('showCv').addEventListener('change', render);
@@ -1629,6 +1774,27 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     resizeCv(fitCv); resizeCv(errCv); render();
   });
 
+  // Scenarios 3-5 share one declared preset design: ten training points, one per tenth of [0, 1] with jitter
+  // U(0.15, 0.85) inside each stratum, sine truth, noise 0.2 and the usual 200-point validation grid. Scenario 4
+  // reuses that exact training and validation data; scenario 5 keeps it and appends thirty stratified points.
+  // Any other data change (sliders, Resample, Reset, scenarios 1-2) replaces the arrays, so the sample no longer counts as loaded.
+  let presetData = null;
+  function stratifiedSample(n) {
+    const out = [];
+    for (let i = 0; i < n; i++) { const x = (i + 0.15 + 0.7 * Math.random()) / n; out.push({x, y: truthFns.sin(x) + randn() * 0.2}); }
+    return out;
+  }
+  function presetBaseline() {
+    trainData = stratifiedSample(10); testData = [];
+    for (let i = 0; i < 200; i++) { const x = i / 199; testData.push({x, y: truthFns.sin(x) + randn() * 0.2}); }
+    presetData = { train: trainData, test: testData };
+  }
+  function presetLoaded() { return !!presetData && testData === presetData.test && trainData.length >= 10 && presetData.train.every((d, i) => trainData[i] === d); }
+  function presetControls(deg, lam, n) {
+    $('truthSel').value = 'sin'; $('deg').value = deg; $('lam').value = lam; $('n').value = n; $('sig').value = 0.2;
+    const reg = document.getElementById('regSel'); if (reg) reg.value = 'ridge';
+  }
+
   // Lesson tour. Five canonical scenarios for an in-class walkthrough.
   const LESSON_TOUR = [
     { name: 'Underfit (degree 1, sine truth)',
@@ -1637,15 +1803,15 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     { name: 'One useful setting on this sample (degree 5)',
       description: "Same generated setting, degree 5. Training and validation error happen to be low and fairly close here. Treat this as one useful sample outcome, not a universal optimal degree.",
       apply: () => { $('truthSel').value = 'sin'; $('deg').value = 5; $('lam').value = 0; $('n').value = 20; $('sig').value = 0.2; regenData(); render(); } },
-    { name: 'Severe overfit (degree 20, n=20)',
-      description: "Degree 20 with only 20 training points. Train error → 0 (the curve passes through every dot). Validation error can rise sharply. Classic overfitting.",
-      apply: () => { $('truthSel').value = 'sin'; $('deg').value = 20; $('lam').value = 0; $('n').value = 20; $('sig').value = 0.2; regenData(); render(); } },
-    { name: 'Ridge can reduce this overfit',
-      description: "Still degree 20, but now λ=0.5. In this generated sample the penalty shrinks extreme high-order coefficients and can lower validation error without changing the polynomial degree.",
-      apply: () => { $('truthSel').value = 'sin'; $('deg').value = 20; $('lam').value = 0.5; $('n').value = 20; $('sig').value = 0.2; regenData(); render(); } },
-    { name: 'More data can reduce variance',
-      description: "Degree 20, λ=0, but n=100 instead of 20. With more data, this particular high-capacity fit is more constrained and may generalize better. More data does not force every model to generalize. Use CV curve toggle.",
-      apply: () => { $('truthSel').value = 'sin'; $('deg').value = 20; $('lam').value = 0; $('n').value = 100; $('sig').value = 0.2; $('showCv').checked = true; regenData(); render(); } },
+    { name: "A degree-nine curve memorizes ten points",
+      description: "Use degree nine with ten training points spread across the range. The curve passes through every training point; inspect it between the points.",
+      apply: () => { presetControls(9, 0, 10); presetBaseline(); render(); } },
+    { name: "Ridge restrains the same flexible curve",
+      description: "Ridge with λ = 0.5 is applied to scenario 3's ten points and validation data. Move λ back to 0 to compare on identical data. Without that sample loaded, this scenario first draws one new sample.",
+      apply: () => { presetControls(9, 0.5, 10); if (!presetLoaded()) presetBaseline(); trainData = presetData.train; render(); } },
+    { name: "More data can constrain memorization",
+      description: "Keep degree nine and scenario 3's validation data; thirty more training points are added to the original ten. Without that sample loaded, one new ten-point sample is drawn first.",
+      apply: () => { presetControls(9, 0, 40); if (!presetLoaded()) presetBaseline(); trainData = presetData.train.concat(stratifiedSample(30)); render(); } },
   ];
   let tourIdx = 0;
   function renderTour() {
@@ -1725,40 +1891,35 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   }
   renderScenarioGallery();
 
-  // Worksheet/lab mode: 3 questions with instant ✓/✗ feedback.
-  // Bilingual feedback helper: ws{n}ok / ws{n}no with English inline fallback.
-  function wsMsg(key, en) {
-    const L = (document.documentElement.lang || 'en');
-    return (STRINGS[L] && STRINGS[L][key]) || en;
-  }
-  // MCQ: each question is graded by the selected radio's index, not typed text.
-  // `correct` is the index of the right option (language-agnostic). ok/no are the
-  // existing bilingual feedback keys, with an English inline fallback via wsMsg.
-  const WORKSHEET = [
-    { correct: 0,
-      ok:  ['ws1ok', "Correct. A degree-20 polynomial has 21 free parameters; with only 20 training points, it has enough freedom to literally pass through every dot. Train MSE ≈ 0."],
-      no:  ['ws1no', "Try 'zero' or 'near zero'. 21 free coefficients can fit 20 arbitrary points exactly: degrees of freedom math."] },
-    { correct: 2,
-      ok:  ['ws2ok', "Yes. Training error can approach zero while repeatedly viewed validation error rises sharply; that generalization gap is evidence of overfitting in this sample."],
-      no:  ['ws2no', "Hint: zero train error + held-out validation error are very different. Try 'much higher'."] },
-    { correct: 1,
-      ok:  ['ws3ok', "Correct. Ridge (L2) penalty λ‖w‖² shrinks large coefficients. The degree-20 polynomial still has 21 params, but they are now small: the curve is forced to be smooth and generalizes much better."],
-      no:  ['ws3no', "Try 'down'. λ penalizes large weights, killing the high-frequency wiggles that overfit."] },
-  ];
-  WORKSHEET.forEach((q, i) => {
-    const n = i + 1;
-    $(`ws${n}btn`).addEventListener('click', () => {
-      const fb = $(`ws${n}fb`);
-      const picked = document.querySelector(`input[name="ws${n}"]:checked`);
-      if (!picked) {
-        fb.textContent = wsMsg('ws-pick', 'Pick an answer first.');
-        fb.style.color = 'var(--muted)';
-        return;
-      }
-      const ok = Number(picked.value) === q.correct;
-      const [key, en] = ok ? q.ok : q.no;
-      fb.textContent = (ok ? '✓ ' : '✗ ') + wsMsg(key, en);
-      fb.style.color = ok ? '#16a34a' : '#dc2626';
+  // Compare the option value, then render the localized feedback for that choice.
+  const worksheetAnswers = [0, 2, 1];
+  worksheetAnswers.forEach((answer, i) => {
+    const id = 'ws' + (i + 1);
+    const feedback = $(id + 'fb');
+    const nameVerdict = () => {
+      const mark = feedback.querySelector('[role=img]');
+      if (!mark) return;
+      const labels = {en:['Correct','Try again'], zh:['正确','请再试一次'],
+        vi:['Đúng','Hãy thử lại'], es:['Correcto','Inténtalo de nuevo']};
+      const lang = document.documentElement.lang.split('-')[0];
+      mark.setAttribute('aria-label', (labels[lang] || labels.en)[mark.textContent === '✓' ? 0 : 1]);
+    };
+    new MutationObserver(nameVerdict).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+    $(id).addEventListener('change', () => feedback.replaceChildren());
+    $(id + 'btn').addEventListener('click', () => {
+      const choice = $(id).querySelector('input:checked');
+      const correct = choice && Number(choice.value) === answer;
+      const key = choice ? id + (correct ? 'ok' : 'no') : 'ws-pick';
+      const message = document.createElement('span');
+      message.dataset.i18n = key;
+      const lang = document.documentElement.lang.split('-')[0];
+      message.textContent = (STRINGS[lang] || STRINGS.en)[key];
+      if (!choice) return feedback.replaceChildren(message);
+      const mark = document.createElement('span');
+      mark.setAttribute('role', 'img');
+      mark.textContent = correct ? '✓' : '✗';
+      feedback.replaceChildren(mark, ' ', message);
+      nameVerdict();
     });
   });
 
@@ -1771,6 +1932,8 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   $('lcNmax').addEventListener('input', () => { $('lcNmaxV').textContent = $('lcNmax').value; });
   $('lcTrials').addEventListener('input', () => { $('lcTrialsV').textContent = $('lcTrials').value; });
   function runLearningCurves() {
+    normalizeLassoStrength();
+    fitPoly.uncertified = false;
     const nMax = +$('lcNmax').value;
     const trials = +$('lcTrials').value;
     const degree = +$('deg').value;
@@ -1804,6 +1967,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       testMse.push(te / trials);
     }
     drawLearningCurves(ns, trainMse, testMse);
+    $('lassoLearningStatus').hidden = !fitPoly.uncertified;
     // Diagnosis text.
     const finalTrain = trainMse[trainMse.length - 1];
     const finalTest = testMse[testMse.length - 1];
@@ -1817,8 +1981,8 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       diagnosis = "Train and test converge to a low plateau: looks healthy.";
     }
     $('lcStats').innerHTML =
-      `<span>Final n=${nMax}: train MSE=<strong>${finalTrain.toFixed(3)}</strong>, ` +
-      `validation MSE=<strong>${finalTest.toFixed(3)}</strong>, gap=<strong>${gap.toFixed(3)}</strong>. ` +
+      `<span>Final n=${nMax}: train MSE=<strong>${fmtMse(finalTrain, 3)}</strong>, ` +
+      `validation MSE=<strong>${fmtMse(finalTest, 3)}</strong>, gap=<strong>${fmtMse(gap, 3)}</strong>. ` +
       `<em style="color:var(--accent);">${diagnosis}</em></span>`;
   }
   function drawLearningCurves(ns, trainMse, testMse) {
@@ -1830,7 +1994,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     const pad = { l: 44, r: 90, t: 12, b: 28 };
     const innerW = W - pad.l - pad.r, innerH = H - pad.t - pad.b;
     const all = trainMse.concat(testMse);
-    const yMax = Math.max(0.01, Math.max(...all) * 1.1);
+    const yMax = Math.max(0.01, Math.min(2, Math.max(...all)) * 1.1);  // values above the axis are marked, never hidden
     const yMin = 0;
     const xMax = ns[ns.length - 1];
     // Frame.
@@ -1860,25 +2024,27 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();
       for (let i = 0; i < ns.length; i++) {
         const px = pad.l + (ns[i] / xMax) * innerW;
-        const py = pad.t + (1 - (arr[i] - yMin) / (yMax - yMin)) * innerH;
+        const py = pad.t + (1 - (Math.min(arr[i], yMax) - yMin) / (yMax - yMin)) * innerH;
         if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
       }
       ctx.stroke();
       ctx.fillStyle = color;
       for (let i = 0; i < ns.length; i++) {
         const px = pad.l + (ns[i] / xMax) * innerW;
+        if (arr[i] > yMax) { ctx.beginPath(); ctx.moveTo(px, pad.t - 1); ctx.lineTo(px - 4, pad.t + 6); ctx.lineTo(px + 4, pad.t + 6); ctx.closePath(); ctx.fill(); continue; }
         const py = pad.t + (1 - (arr[i] - yMin) / (yMax - yMin)) * innerH;
         ctx.beginPath(); ctx.arc(px, py, 2.5, 0, Math.PI * 2); ctx.fill();
       }
     }
-    plot(trainMse, '#0284c7');  // blue
-    plot(testMse,  '#dc2626');   // red
+    plot(trainMse, getCSS('--train'));
+    plot(testMse, getCSS('--test'));
     // Legend in right margin.
     ctx.font = '11px -apple-system, system-ui, sans-serif';
-    ctx.fillStyle = '#0284c7'; ctx.fillRect(pad.l + innerW + 8, pad.t + 6, 12, 2);
+    ctx.fillStyle = getCSS('--train'); ctx.fillRect(pad.l + innerW + 8, pad.t + 6, 12, 2);
     ctx.fillText('train MSE', pad.l + innerW + 24, pad.t + 10);
-    ctx.fillStyle = '#dc2626'; ctx.fillRect(pad.l + innerW + 8, pad.t + 22, 12, 2);
+    ctx.fillStyle = getCSS('--test'); ctx.fillRect(pad.l + innerW + 8, pad.t + 22, 12, 2);
     ctx.fillText('validation MSE',  pad.l + innerW + 24, pad.t + 26);
+    if (all.some(v => v > yMax)) { ctx.fillStyle = document.body.classList.contains('dark-mode') ? '#94a3b8' : '#475569'; ctx.fillText('\u25B2 > ' + yMax.toFixed(1), pad.l + innerW + 8, pad.t + 42); }
     // Axis labels.
     ctx.fillStyle = document.body.classList.contains('dark-mode') ? '#cbd5e1' : '#334155';
     ctx.fillText('n (training set size)', W / 2 - 50, H - 1);
@@ -1913,7 +2079,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     params.set('lam', $('lam').value);
     params.set('n', $('n').value);
     params.set('sig', $('sig').value);
-    const url = `${location.origin}${location.pathname}?${params.toString()}`;
+    const url = `${location.origin}${location.pathname}?lang=${document.documentElement.lang.slice(0, 2)}&${params.toString()}`;
     try {
       await navigator.clipboard.writeText(url);
       const btn = document.getElementById('shareLink');
@@ -1924,6 +2090,8 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 
   // CSV export: train + validation datasets and per-degree MSE table.
   document.getElementById('csvExport').addEventListener('click', () => {
+    normalizeLassoStrength();
+    fitPoly.uncertified = false;
     const lam = +$('lam').value;
     const lines = ['# Overfitting export', '# Section 1: train data', 'x,y'];
     for (const d of trainData) lines.push(`${d.x.toFixed(4)},${d.y.toFixed(4)}`);
@@ -1934,6 +2102,9 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
       const w = fitPoly(trainData, d, lam);
       lines.push(`${d},${mse(trainData, w).toFixed(4)},${mse(testData, w).toFixed(4)}`);
     }
+    if (fitPoly.uncertified) lines.push('', '# Lasso convergence tolerance not reached: affected MSE values are approximate.');
+    // CSV refits only the full-data degree table; the notice also covers render's CV fits, so export may raise it, never clear it.
+    if (fitPoly.uncertified) $('lassoStatus').hidden = false;
     const blob = new Blob([lines.join('\n')], {type: 'text/csv'});
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
@@ -2259,7 +2430,7 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 </script>
 <script id="learner-content-system">
 (() => {
-  const profile = {"slug":"overfitting","en":{"title":"Overfitting Explorer","big":"Increase model complexity and compare performance on training data with performance on repeatedly viewed validation data. Find the point where a better fit becomes a worse model.","primer":"A model should learn the underlying pattern, not every accidental detail in its training sample. The terms below separate fitting the known data from generalizing to new data.","terms":[{"term":"Training data","definition":"Examples used to fit the model."},{"term":"Validation data","definition":"Separate examples used to estimate performance on new cases."},{"term":"Model complexity","definition":"How flexible the model is when fitting patterns."},{"term":"Underfitting","definition":"The model is too simple to capture the main pattern."},{"term":"Overfitting","definition":"The model fits training details that do not generalize to new data."},{"term":"Regularization","definition":"A penalty or constraint that discourages unnecessarily complex fits."},{"term":"Mean squared error (MSE)","definition":"The average squared difference between predictions and target values."},{"term":"Coefficient","definition":"A learned multiplier on one polynomial term."},{"term":"Ridge regression (L2)","definition":"A fitting method that adds a squared-coefficient penalty to discourage extreme weights."},{"term":"Regularization strength (λ)","definition":"A nonnegative value that controls how strongly the penalty affects fitting."}],"scenarios":[{"title":"A straight line underfits a curved pattern","question":"How can both training and validation error remain high?","run":"Fit a degree-one polynomial to the sine-shaped data and compare both errors.","predict":"Predict whether collecting more training time alone can make a straight line bend.","explain":"Explain why the model lacks the flexibility to represent the main pattern."},{"title":"A moderate-complexity model reaches the useful region","question":"What does a good balance between fit and generalization look like?","run":"Use degree five in this generated setting and compare the training and validation errors. Treat degree five as one observed candidate, not a universal sweet spot.","predict":"Predict whether the two errors should be identical or simply both low.","explain":"Explain why a small gap can remain even when the model generalizes well."},{"title":"A high-degree model memorizes a small sample","question":"Why can zero training error accompany poor test performance?","run":"Use degree twenty with only twenty training points and inspect the curve between samples.","predict":"Predict which error will continue falling and which may rise.","explain":"Explain how the flexible curve follows noise that does not repeat in new data."},{"title":"Regularization restrains a flexible model","question":"How can the same model class generalize better without reducing its degree?","run":"Keep degree twenty, increase regularization, and compare the curve and validation error.","predict":"Predict whether the training error must rise slightly for the validation error to fall.","explain":"Explain how shrinking extreme coefficients reduces unnecessary oscillation."},{"title":"More data can constrain memorization","question":"Why can a complex model behave better when it sees more examples?","run":"Keep degree twenty with no regularization, then increase the training-sample size.","predict":"Predict whether the gap between training and validation error will widen or narrow.","explain":"Explain how more observations constrain the curve between points."}]},"zh":{"title":"过拟合探索器","big":"提高模型复杂度，并比较训练数据与反复查看的验证数据上的表现。找到拟合更好却模型更差的转折点。","primer":"模型应该学习底层规律，而不是训练样本中的每个偶然细节。下面的术语区分拟合已知数据与推广到新数据。","terms":[{"term":"训练数据","definition":"用于拟合模型的示例。"},{"term":"验证数据","definition":"用于估计模型在新情况上表现的独立示例。"},{"term":"模型复杂度","definition":"模型拟合模式时的灵活程度。"},{"term":"欠拟合","definition":"模型过于简单，无法捕捉主要规律。"},{"term":"过拟合","definition":"模型拟合了无法推广到新数据的训练细节。"},{"term":"正则化","definition":"抑制不必要复杂拟合的惩罚或约束。"},{"term":"均方误差（MSE）","definition":"预测值与目标值之差的平方的平均值。"},{"term":"系数","definition":"多项式中某一项前面学习得到的乘数。"},{"term":"岭回归（L2）","definition":"在拟合目标中加入系数平方惩罚，以抑制极端权重的方法。"},{"term":"正则化强度（λ）","definition":"控制惩罚对拟合影响程度的非负数值。"}],"scenarios":[{"title":"直线对弯曲规律欠拟合","question":"为什么训练误差和验证误差都可能很高？","run":"用一次多项式拟合正弦形数据并比较两种误差。","predict":"预测仅增加训练时间能否让直线弯曲。","explain":"解释模型为什么缺乏表示主要规律的灵活性。"},{"title":"中等复杂度进入有效区域","question":"拟合与推广之间的良好平衡是什么样？","run":"使用五次多项式并比较训练误差与验证误差的距离。","predict":"预测两种误差应完全相同，还是只需都较低。","explain":"解释模型推广良好时为什么仍可能存在小差距。"},{"title":"高次模型记住小样本","question":"为什么训练误差为零时，测试表现仍可能很差？","run":"使用二十次多项式和二十个训练点，观察样本之间的曲线。","predict":"预测哪个误差会继续下降，哪个可能上升。","explain":"解释灵活曲线如何跟随不会在新数据中重复的噪声。"},{"title":"正则化约束灵活模型","question":"不降低次数，如何让同一模型类别推广更好？","run":"保持二十次多项式，提高正则化，并比较曲线和验证误差。","predict":"预测验证误差下降时，训练误差是否需要略微上升。","explain":"解释缩小极端系数如何减少不必要振荡。"},{"title":"更多数据可以约束记忆","question":"复杂模型看到更多示例后为什么可能表现更好？","run":"保持二十次且无正则化，然后增加训练样本数量。","predict":"预测训练与验证误差的差距会扩大还是缩小。","explain":"解释更多观察如何约束样本点之间的曲线。"}]}};
+  const profile = {"slug":"overfitting","en":{"title":"Overfitting Explorer","big":"Which curve would you trust for a new point? Change only the degree. Compare errors on the points used to fit the curve and on the separate validation points.","primer":"A model should learn the underlying pattern, not every accidental detail in its training sample. The terms below separate fitting the known data from generalizing to new data.","terms":[{"term":"Training data","definition":"Examples used to fit the model."},{"term":"Validation data","definition":"Separate examples used to estimate performance on new cases."},{"term":"Model complexity","definition":"How flexible the model is when fitting patterns."},{"term":"Underfitting","definition":"The model is too simple to capture the main pattern."},{"term":"Overfitting","definition":"The model fits training details that do not generalize to new data."},{"term":"Regularization","definition":"A penalty or constraint that discourages unnecessarily complex fits."},{"term":"Mean squared error (MSE)","definition":"The average squared difference between predictions and target values."},{"term":"Coefficient","definition":"A learned multiplier on one polynomial term."},{"term":"Ridge regression (L2)","definition":"A fitting method that adds a squared-coefficient penalty to discourage extreme weights."},{"term":"Regularization strength (λ)","definition":"A nonnegative value that controls how strongly the penalty affects fitting."}],"scenarios":[{"title":"A straight line underfits a curved pattern","question":"How can both training and validation error remain high?","run":"Fit a degree-one polynomial to the sine-shaped data and compare both errors.","predict":"Predict whether collecting more training time alone can make a straight line bend.","explain":"Explain why the model lacks the flexibility to represent the main pattern."},{"title":"A moderate-complexity model reaches the useful region","question":"What does a good balance between fit and generalization look like?","run":"Use degree five in this generated setting and compare the training and validation errors. Treat degree five as one observed candidate, not a universal sweet spot.","predict":"Predict whether the two errors should be identical or simply both low.","explain":"Explain why a small gap can remain even when the model generalizes well."},{"title":"A degree-nine curve memorizes ten points","question":"Why can zero training error accompany a much larger validation error?","run":"Use degree nine with ten training points spread across the range. The curve passes through every training point; inspect it between the points.","predict":"Predict which error reaches zero and which grows.","explain":"Explain how an exact fit to noisy points can generalize poorly."},{"title":"Ridge restrains the same flexible curve","question":"Can the same degree-nine model generalize better without lowering its degree?","run":"Ridge with λ = 0.5 is applied to scenario 3's ten points and validation data. Move λ back to 0 to compare on identical data. Without that sample loaded, this scenario first draws one new sample.","predict":"Predict whether training error must rise for validation error to fall. Improvement is common, not guaranteed.","explain":"Explain how shrinking large coefficients reduces oscillation between the points."},{"title":"More data can constrain memorization","question":"Why can the same degree-nine model behave better when it sees more examples?","run":"Keep degree nine and scenario 3's validation data; thirty more training points are added to the original ten. Without that sample loaded, one new ten-point sample is drawn first.","predict":"Predict whether the gap between training and validation error will widen or narrow. It usually narrows, but not on every sample.","explain":"Explain how more observations constrain the curve between points."}]},"zh":{"title":"过拟合探索器","big":"要预测一个新点，你会选择哪条曲线？只改变多项式次数，比较曲线在拟合所用的训练点和另外一组验证点上的误差。","primer":"模型应该学习底层规律，而不是训练样本中的每个偶然细节。下面的术语区分拟合已知数据与推广到新数据。","terms":[{"term":"训练数据","definition":"用于拟合模型的示例。"},{"term":"验证数据","definition":"用于估计模型在新情况上表现的独立示例。"},{"term":"模型复杂度","definition":"模型拟合模式时的灵活程度。"},{"term":"欠拟合","definition":"模型过于简单，无法捕捉主要规律。"},{"term":"过拟合","definition":"模型拟合了无法推广到新数据的训练细节。"},{"term":"正则化","definition":"抑制不必要复杂拟合的惩罚或约束。"},{"term":"均方误差（MSE）","definition":"预测值与目标值之差的平方的平均值。"},{"term":"系数","definition":"多项式中某一项前面学习得到的乘数。"},{"term":"岭回归（L2）","definition":"在拟合目标中加入系数平方惩罚，以抑制极端权重的方法。"},{"term":"正则化强度（λ）","definition":"控制惩罚对拟合影响程度的非负数值。"}],"scenarios":[{"title":"直线对弯曲规律欠拟合","question":"为什么训练误差和验证误差都可能很高？","run":"用一次多项式拟合正弦形数据并比较两种误差。","predict":"预测仅增加训练时间能否让直线弯曲。","explain":"解释模型为什么缺乏表示主要规律的灵活性。"},{"title":"中等复杂度进入有效区域","question":"拟合与推广之间的良好平衡是什么样？","run":"在这个生成的设置中使用五次多项式，并比较训练误差与验证误差。把五次视为一次观察到的候选，而不是普遍适用的最佳次数。","predict":"预测两种误差应完全相同，还是只需都较低。","explain":"解释模型推广良好时为什么仍可能存在小差距。"},{"title":"九次曲线记住十个点","question":"为什么训练误差为零时，验证误差可能大得多？","run":"使用九次多项式和分布在整个范围内的十个训练点。曲线经过每个训练点；观察点与点之间的曲线。","predict":"预测哪个误差降到零，哪个误差变大。","explain":"解释为什么对带噪声的点精确拟合可能泛化很差。"},{"title":"岭回归约束同一条灵活曲线","question":"不降低次数，同一个九次模型能否泛化得更好？","run":"对情境 3 的十个点和验证数据应用 λ = 0.5 的岭回归。把 λ 移回 0，可在完全相同的数据上比较。若未载入该样本，此情境会先抽取一个新样本。","predict":"预测验证误差下降时，训练误差是否必须上升。改进很常见，但不保证。","explain":"解释缩小较大的系数如何减少点与点之间的振荡。"},{"title":"更多数据可以约束记忆","question":"同一个九次模型看到更多示例后为什么可能表现更好？","run":"保持九次和情境 3 的验证数据；在原来的十个训练点之外再加入三十个点。若未载入该样本，会先抽取一个新的十点样本。","predict":"预测训练误差与验证误差之间的差距会扩大还是缩小。通常会缩小，但并非每个样本都如此。","explain":"解释更多观察如何约束样本点之间的曲线。"}]}};
   window.APPLET_LEARNER_PROFILE = profile;
   const currentLocale = () => (document.documentElement.lang || 'en').startsWith('zh') ? 'zh' : 'en';
   const copy = () => currentLocale() === 'zh' ? profile.zh : profile.en;
@@ -2499,8 +2670,8 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   }
   function restore(){
     const p=new URL(location.href).searchParams;restoring=true;
-    // Native links precede explicit scenarios and saved controls.
-    const nativeState=slug==='cnf-sat'&&p.has('f')||slug==='knn-classifier'&&['k','ds','task','metric','weight','scale','target'].some(k=>p.has(k));
+    // Keep native links.
+    const nativeState=({__proto__:null,'bayes-classifier':'prior,sens,spec,pop','cnf-sat':'f','knn-classifier':'k,ds,task,metric,weight,scale,target','neural-network':'ds,act,h1,h2,lr,feat',convolution:'layer,preset,kernel,learn,ltarget','q-learning-gridworld':'s,algo'}[slug])?.split(',').some(k=>p.has(k));
     const n=Number(p.get('scenario'));if(Number.isInteger(n)&&(p.has('scenario')||!nativeState))panels.explore.querySelector(`.scenario-card[data-scenario-index="${n}"] button`)?.click();
     applyState(decode(p.get('state')||''));
     if(p.get('featured')==='1')sig?.setAttribute('open','');
@@ -2516,7 +2687,16 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     if(!hasContent){details.filter(d=>modeFor(d)==='explore').forEach(d=>panels.explore.appendChild(d))}
   }
   setMode(active,false);ensureExploreContent();
-  setTimeout(()=>{refineCards();window.renderAppletKeyTerms?.();restore();renderModeChrome()},250);
+  setTimeout(()=>{
+    const fragment=location.hash;
+    let anchor=null;
+    try{anchor=fragment?document.getElementById(decodeURIComponent(fragment.slice(1))):null}catch{}
+    const aligned=anchor?.getClientRects().length&&Math.abs(anchor.getBoundingClientRect().top)<=1;
+    refineCards();window.renderAppletKeyTerms?.();restore();renderModeChrome();
+    // Keep an already-aligned fragment through this layout update, without
+    // redirecting a learner who has scrolled away or changing keyboard focus.
+    if(aligned&&anchor.isConnected&&location.hash===fragment)anchor.scrollIntoView({block:'start',behavior:'instant'});
+  },250);
   document.querySelectorAll('button[data-lang]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{setMode(active,false);refineCards();window.refreshLearnerContent?.();renderModeChrome();const u=new URL(location.href);u.searchParams.set('lang',routeLocale());history.replaceState(null,'',u)},25)));
 })();
 </script>
@@ -2569,11 +2749,11 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
 <script defer src="../../assets/guided-challenges.js"></script>
 <!-- suite-guided-challenge-v2:end -->
 <script src="../../assets/locales/overfitting-r4.js"></script>
-<script data-quick-assign-locales="1">(function(){var root=window.__AI_PLAYGROUNDS_R4_LOCALES=window.__AI_PLAYGROUNDS_R4_LOCALES||{};var row=root["overfitting"];if(!row)return;Object.assign(row.vi.strings,{"Level 1 · 10–15 min": "Cấp độ 1 · 10–15 phút", "🧪 Quick Assign · QA-OVERFIT-01 · 10–15 min": "🧪 Bài tập nhanh · QA-OVERFIT-01 · 10–15 phút", "Fit the training set, fail the future": "Khớp dữ liệu huấn luyện, thất bại trên dữ liệu mới", "Predict which model will fit training data best, compare train and validation error, then explain why generalization can fail.": "Dự đoán mô hình nào khớp dữ liệu huấn luyện tốt nhất, so sánh lỗi huấn luyện và xác thực, rồi giải thích vì sao mô hình có thể không tổng quát hóa được.", "Which degree will have the lowest training error? Which degree should generalize best?": "Bậc nào sẽ có lỗi huấn luyện thấp nhất? Bậc nào có thể tổng quát hóa tốt nhất?", "Compare train and validation MSE for a low, medium, and high polynomial degree.": "So sánh MSE huấn luyện và xác thực ở ba bậc đa thức: thấp, trung bình và cao.", "Why can training MSE improve while validation MSE gets worse?": "Vì sao MSE huấn luyện có thể giảm trong khi MSE xác thực tăng?", "Name an ML task where a perfect training score could be misleading.": "Nêu một nhiệm vụ học máy mà điểm huấn luyện hoàn hảo có thể gây hiểu lầm.", "State snapshot": "Ảnh chụp trạng thái", "Predict": "Dự đoán", "Observe": "Quan sát", "Explain": "Giải thích", "Transfer": "Vận dụng", "State snapshot appears here.": "Ảnh chụp trạng thái xuất hiện ở đây.", "↻ Refresh state": "↻ Cập nhật trạng thái", "📋 Copy packet": "📋 Sao chép bài làm", "🖨 Print packet": "🖨 In bài làm", "Clear local draft": "Xóa bản nháp cục bộ"});Object.assign(row.es.strings,{"Level 1 · 10–15 min": "Nivel 1 · 10–15 min", "🧪 Quick Assign · QA-OVERFIT-01 · 10–15 min": "🧪 Tarea rápida · QA-OVERFIT-01 · 10–15 min", "Fit the training set, fail the future": "Ajusta el entrenamiento, falla en datos nuevos", "Predict which model will fit training data best, compare train and validation error, then explain why generalization can fail.": "Predice qué modelo ajustará mejor los datos de entrenamiento, compara los errores de entrenamiento y validación y explica por qué puede fallar la generalización.", "Which degree will have the lowest training error? Which degree should generalize best?": "¿Qué grado tendrá el menor error de entrenamiento? ¿Qué grado debería generalizar mejor?", "Compare train and validation MSE for a low, medium, and high polynomial degree.": "Compara el MSE de entrenamiento y validación para grados polinómicos bajo, medio y alto.", "Why can training MSE improve while validation MSE gets worse?": "¿Por qué puede mejorar el MSE de entrenamiento mientras empeora el MSE de validación?", "Name an ML task where a perfect training score could be misleading.": "Nombra una tarea de aprendizaje automático en la que una puntuación de entrenamiento perfecta pueda ser engañosa.", "State snapshot": "Instantánea del estado", "Predict": "Predice", "Observe": "Observa", "Explain": "Explica", "Transfer": "Transfiere", "State snapshot appears here.": "La instantánea del estado aparece aquí.", "↻ Refresh state": "↻ Actualizar estado", "📋 Copy packet": "📋 Copiar respuestas", "🖨 Print packet": "🖨 Imprimir respuestas", "Clear local draft": "Borrar borrador local"});})();</script><script src="../../assets/localization-r4.js"></script>
-<div class="v14-version-provenance" data-v14-version-provenance="true" role="contentinfo">AI Playgrounds · v1.9.6</div>
+<script data-quick-assign-locales="1">(function(){var root=window.__AI_PLAYGROUNDS_R4_LOCALES=window.__AI_PLAYGROUNDS_R4_LOCALES||{};var row=root["overfitting"];if(!row)return;Object.assign(row.vi.strings,{"Level 1 · 10–15 min": "Cấp độ 1 · 10–15 phút", "🧪 Quick Assign · QA-OVERFIT-01 · 10–15 min": "🧪 Bài tập nhanh · QA-OVERFIT-01 · 10–15 phút", "Which model would you keep?": "Bạn sẽ giữ mô hình nào?", "Predict which model will fit training data best, compare train and validation error, then explain why generalization can fail.": "Dự đoán mô hình nào khớp dữ liệu huấn luyện tốt nhất, so sánh lỗi huấn luyện và xác thực, rồi giải thích vì sao mô hình có thể không tổng quát hóa được.", "Choose three degrees. Which will fit the training points best? Which would you trust for a new point? Why?": "Chọn ba bậc đa thức. Bậc nào sẽ khớp nhất với các điểm huấn luyện? Bạn sẽ chọn bậc nào để dự đoán một điểm mới? Vì sao?", "Keep the same points. Change only the degree. Record training and validation MSE at each degree. If you resample, start all three readings again.": "Giữ nguyên các điểm và chỉ đổi bậc. Ghi MSE huấn luyện và MSE kiểm định ở mỗi bậc. Nếu lấy mẫu mới, hãy đo lại cả ba bậc.", "Which degree would you keep, and why? If training error fell, did validation error fall too? What could explain a difference?": "Bạn sẽ giữ bậc nào? Vì sao? Nếu sai số huấn luyện giảm, sai số kiểm định có giảm theo không? Điều gì có thể giải thích sự khác biệt?", "You used validation error to choose the degree. Which data would you keep untouched for a final test, and why?": "Bạn đã dùng sai số kiểm định để chọn bậc. Bạn sẽ để riêng dữ liệu nào cho lần đánh giá cuối cùng? Vì sao?", "State snapshot": "Ảnh chụp trạng thái", "Predict": "Dự đoán", "Observe": "Quan sát", "Explain": "Giải thích", "Transfer": "Vận dụng", "State snapshot appears here.": "Ảnh chụp trạng thái xuất hiện ở đây.", "↻ Refresh state": "↻ Cập nhật trạng thái", "📋 Copy packet": "📋 Sao chép bài làm", "🖨 Print packet": "🖨 In bài làm", "Clear local draft": "Xóa bản nháp cục bộ"});Object.assign(row.es.strings,{"Level 1 · 10–15 min": "Nivel 1 · 10–15 min", "🧪 Quick Assign · QA-OVERFIT-01 · 10–15 min": "🧪 Tarea rápida · QA-OVERFIT-01 · 10–15 min", "Which model would you keep?": "¿Con qué modelo te quedarías?", "Predict which model will fit training data best, compare train and validation error, then explain why generalization can fail.": "Predice qué modelo ajustará mejor los datos de entrenamiento, compara los errores de entrenamiento y validación y explica por qué puede fallar la generalización.", "Choose three degrees. Which will fit the training points best? Which would you trust for a new point? Why?": "Elige tres grados. ¿Cuál se ajustará mejor a los puntos de entrenamiento? ¿Cuál elegirías para predecir un punto nuevo? ¿Por qué?", "Keep the same points. Change only the degree. Record training and validation MSE at each degree. If you resample, start all three readings again.": "Usa los mismos puntos y cambia solo el grado. Anota el MSE de entrenamiento y de validación para cada grado. Si cambias de muestra, repite las tres mediciones.", "Which degree would you keep, and why? If training error fell, did validation error fall too? What could explain a difference?": "¿Qué grado conservarías y por qué? Si bajó el error de entrenamiento, ¿bajó también el de validación? ¿Qué podría explicar una diferencia?", "You used validation error to choose the degree. Which data would you keep untouched for a final test, and why?": "Usaste el error de validación para elegir el grado. ¿Qué datos reservarías sin usar para la prueba final y por qué?", "State snapshot": "Instantánea del estado", "Predict": "Predice", "Observe": "Observa", "Explain": "Explica", "Transfer": "Transfiere", "State snapshot appears here.": "La instantánea del estado aparece aquí.", "↻ Refresh state": "↻ Actualizar estado", "📋 Copy packet": "📋 Copiar respuestas", "🖨 Print packet": "🖨 Imprimir respuestas", "Clear local draft": "Borrar borrador local"});})();</script><script src="../../assets/localization-r4.js"></script>
+<div class="v14-version-provenance" data-v14-version-provenance="true" role="contentinfo">AI Playgrounds · v1.9.7</div>
 
 <!-- AI Playgrounds aggregate analytics: canonical host only; no cookies; no third-party script; DNT/GPC and opt-out respected. -->
-<script data-ai-playgrounds-analytics="v1.9.6">
+<script data-ai-playgrounds-analytics="v1.9.7">
 (function () {
   'use strict';
   var CANONICAL_HOST = 'lmdixon23.github.io';
@@ -2657,14 +2837,14 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     count: function (name, title) { sendEvent(name, title); }
   };
 
-  document.addEventListener('click', function (event) {
-    var out = event.target.closest('#analytics-opt-out');
-    var inn = event.target.closest('#analytics-opt-in');
-    if (out) { event.preventDefault(); window.aiPlaygroundsAnalytics.optOut(); return; }
-    if (inn) { event.preventDefault(); window.aiPlaygroundsAnalytics.optIn(); return; }
+  document.addEventListener('click', function (e) {
+    var out = e.target.closest('#analytics-opt-out');
+    var inn = e.target.closest('#analytics-opt-in');
+    if (out) { e.preventDefault(); window.aiPlaygroundsAnalytics.optOut(); return; }
+    if (inn) { e.preventDefault(); window.aiPlaygroundsAnalytics.optIn(); return; }
     if (!enabled) return;
 
-    var link = event.target.closest('a[href]');
+    var link = e.target.closest('a[href]');
     if (link) {
       var href = link.getAttribute('href') || '';
       var app = href.match(/playgrounds\/([^/?#]+)\/?/i);
@@ -2674,11 +2854,11 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     }
 
     if (PAGE_KIND === 'applet') {
-      var control = event.target.closest('main button, main [role="button"], .workspace button, .controls button');
-      if (control && !control.closest('header, nav, footer, .toolbar')) {
-        var key = 'ai-playgrounds-engaged-' + PAGE_SLUG;
-        if (storageGet(sessionStorage, key) !== '1') {
-          storageSet(sessionStorage, key, '1');
+      var c = e.target.closest('main button, main [role="button"], .workspace button, .controls button');
+      if(c && (e.isTrusted||c.__apKey) && !c.closest('header, nav, footer, .toolbar')) {
+        var k = 'ai-playgrounds-engaged-' + PAGE_SLUG;
+        if (storageGet(sessionStorage, k) !== '1') {
+          storageSet(sessionStorage, k, '1');
           sendEvent('engaged/' + clean(PAGE_SLUG), 'First substantive applet interaction: ' + clean(PAGE_SLUG));
         }
       }
@@ -2688,6 +2868,54 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   if (!enabled) return;
   sendPage();
 })();
+</script>
+<!--
+Offline recovery is limited to a trusted reload of the same file entry.
+Restoration fills the form only. The next edit merges against storage. An intact removal
+marker rules it out, even if getItem hides the key. A concurrent Clear
+invalidates a pending transfer. Always allow deletion at quota.
+One owner merges pending edits into the latest packet before legacy
+handlers. An intentionally empty capture stays empty.
+-->
+<script type="application/json" id="classroom-draft-messages">
+{
+  "en": {
+    "localClear": "Cleared here. Storage is full. Check any other open tabs for copies.",
+    "recovered": "Recovered on this page only. Edit an answer to save again, or copy or print your work now.",
+    "confirm": "Clear this lab’s saved answers and captured evidence? This cannot be undone.",
+    "failed": "Your draft could not be saved in this browser. Copy or print it before closing this page.",
+    "cleared": "Local answers and captured evidence cleared.",
+    "removeFailed": "The saved draft could not be cleared. Your answers are still here.",
+    "restoreFailed": "The saved draft could not be read. Copy or print your work before reloading; clear the draft only if you want to discard it."
+  },
+  "zh": {
+    "localClear": "已清除此处的内容。存储空间已满，请检查其他打开的标签页中是否有副本。",
+    "recovered": "仅在本页恢复了作答。修改答案即可重新保存，也可以立即复制或打印。",
+    "confirm": "清除此实验已保存的答案和状态记录？此操作无法撤销。",
+    "failed": "无法在此浏览器中保存草稿。关闭页面前请复制或打印。",
+    "cleared": "已清除本地答案和状态记录。",
+    "removeFailed": "无法清除已保存的草稿。你的答案仍保留在这里。",
+    "restoreFailed": "无法读取已保存的草稿。重新加载前请复制或打印你的内容；只有确认要丢弃草稿时才清除它。"
+  },
+  "vi": {
+    "localClear": "Đã xóa ở đây. Bộ nhớ đã đầy. Hãy kiểm tra xem các thẻ khác đang mở có bản sao hay không.",
+    "recovered": "Bài làm chỉ được khôi phục trên trang này. Hãy sửa một câu trả lời để lưu lại, hoặc sao chép hay in bài ngay.",
+    "confirm": "Xóa câu trả lời đã lưu và bằng chứng đã chụp của bài này? Không thể hoàn tác.",
+    "failed": "Không thể lưu bản nháp trong trình duyệt này. Hãy sao chép hoặc in trước khi đóng trang.",
+    "cleared": "Đã xóa câu trả lời cục bộ và bằng chứng đã chụp.",
+    "removeFailed": "Không thể xóa bản nháp đã lưu. Câu trả lời của bạn vẫn còn ở đây.",
+    "restoreFailed": "Không thể đọc bản nháp đã lưu. Hãy sao chép hoặc in bài trước khi tải lại; chỉ xóa bản nháp nếu muốn bỏ nó."
+  },
+  "es": {
+    "localClear": "Se borró aquí. El almacenamiento está lleno. Comprueba si hay copias en otras pestañas abiertas.",
+    "recovered": "Tu trabajo se recuperó solo en esta página. Edita una respuesta para volver a guardarlo, o copia o imprime tu trabajo ahora.",
+    "confirm": "¿Borrar las respuestas guardadas y la evidencia capturada de este laboratorio? No se puede deshacer.",
+    "failed": "No se pudo guardar el borrador en este navegador. Cópialo o imprímelo antes de cerrar esta página.",
+    "cleared": "Se borraron las respuestas locales y la evidencia capturada.",
+    "removeFailed": "No se pudo borrar el borrador guardado. Tus respuestas siguen aquí.",
+    "restoreFailed": "No se pudo leer el borrador guardado. Copia o imprime tu trabajo antes de recargar; bórralo solo si deseas descartarlo."
+  }
+}
 </script>
 <script id="classroom-draft-runtime">
 (() => {
@@ -2701,14 +2929,9 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   const slug = window.APPLET_LEARNER_PROFILE?.slug;
   const key = original ? 'ai-playgrounds-lab-' + slug : 'ai-playgrounds-quick-assign:' + root.dataset.quickAssignId;
   const locale = () => document.documentElement.lang.toLowerCase().split('-')[0];
-  const COPY = {
-    en: {confirm:'Clear this lab’s saved answers and captured evidence? This cannot be undone.', failed:'Your draft could not be saved in this browser. Copy or print it before closing this page.', cleared:'Local answers and captured evidence cleared.', removeFailed:'The saved draft could not be cleared. Your answers are still here.', restoreFailed:'The saved draft could not be read. Copy or print your work before reloading; clear the draft only if you want to discard it.'},
-    zh: {confirm:'清除此实验已保存的答案和状态记录？此操作无法撤销。', failed:'无法在此浏览器中保存草稿。关闭页面前请复制或打印。', cleared:'已清除本地答案和状态记录。', removeFailed:'无法清除已保存的草稿。你的答案仍保留在这里。', restoreFailed:'无法读取已保存的草稿。重新加载前请复制或打印你的内容；只有确认要丢弃草稿时才清除它。'},
-    vi: {confirm:'Xóa câu trả lời đã lưu và bằng chứng đã chụp của bài này? Không thể hoàn tác.', failed:'Không thể lưu bản nháp trong trình duyệt này. Hãy sao chép hoặc in trước khi đóng trang.', cleared:'Đã xóa câu trả lời cục bộ và bằng chứng đã chụp.', removeFailed:'Không thể xóa bản nháp đã lưu. Câu trả lời của bạn vẫn còn ở đây.', restoreFailed:'Không thể đọc bản nháp đã lưu. Hãy sao chép hoặc in bài trước khi tải lại; chỉ xóa bản nháp nếu muốn bỏ nó.'},
-    es: {confirm:'¿Borrar las respuestas guardadas y la evidencia capturada de este laboratorio? No se puede deshacer.', failed:'No se pudo guardar el borrador en este navegador. Cópialo o imprímelo antes de cerrar esta página.', cleared:'Se borraron las respuestas locales y la evidencia capturada.', removeFailed:'No se pudo borrar el borrador guardado. Tus respuestas siguen aquí.', restoreFailed:'No se pudo leer el borrador guardado. Copia o imprime tu trabajo antes de recargar; bórralo solo si deseas descartarlo.'}
-  };
+  const COPY = JSON.parse(document.getElementById('classroom-draft-messages').textContent);
   const copy = () => COPY[locale()] || COPY.en;
-  const message = name => { if (status) { status.textContent = copy()[name]; status.dataset.draftError = ['failed','removeFailed','restoreFailed'].includes(name) ? name : ''; } };
+  const message = name => { if (status) { status.textContent = copy()[name]; status.dataset.draftError = ['failed','removeFailed','restoreFailed','recovered','localClear'].includes(name) ? name : ''; } };
   new MutationObserver(() => { if (status?.dataset.draftError) message(status.dataset.draftError); }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   const captured = () => !!state && !!state.textContent.trim() && (state.hasAttribute('data-r4-no-translate') || state.dataset.qaStateReady === '1');
   function retainCapture(text, lang) {
@@ -2723,17 +2946,85 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
   const fieldName = field => field.dataset.labAnswer || field.dataset.qaAnswer;
   const dirty = new Set();
   let captureDirty = false, unreadable = false;
-  function readDraft() {
-    const data = JSON.parse(localStorage.getItem(key) || '{}');
+  let expected = false, stored = false, transfer, recovered;
+  const marker = 'ap-reload:' + key;
+  if (location.protocol === 'file:') {
+    try {
+      const entry = window.navigation?.currentEntry;
+      if (entry?.key) {
+        const handoff = entry.getState();
+        if (handoff?.labDraft === key) navigation.updateCurrentEntry({state: null});
+        expected = sessionStorage.getItem(marker) === entry.key &&
+          performance.getEntriesByType('navigation')[0]?.type === 'reload';
+        sessionStorage.removeItem(marker);
+        if (expected && handoff?.labDraft === key && handoff.entry === entry.key &&
+            handoff.path === location.pathname) transfer = handoff;
+        if (!('onpageswap' in window)) window.addEventListener('pagehide', () => {
+          try {
+            if (expected || stored) sessionStorage.setItem(marker, navigation.currentEntry.key);
+          } catch {}
+        });
+        window.addEventListener('pageswap', event => {
+          try {
+            const current = navigation.currentEntry;
+            if (!event.isTrusted || event.activation?.navigationType !== 'reload' ||
+                event.activation.entry?.key !== current.key) return;
+            if (expected || stored) sessionStorage.setItem(marker, current.key);
+            else sessionStorage.removeItem(marker);
+            if (!stored || dirty.size || captureDirty || unreadable ||
+                current.getState() != null) return;
+            const packet = localStorage.getItem(key);
+            if (!packet) return;
+            localStorage.setItem(marker, '1');
+            navigation.updateCurrentEntry({state: {labDraft:key, packet,
+              entry:current.key, path:location.pathname, time:Date.now()}});
+          } catch {}
+        });
+      }
+    } catch {}
+  }
+  function recover() {
+    const handoff = transfer;
+    transfer = undefined;
+    if (localStorage[marker] === 'clear' && !(key in localStorage)) {
+      expected = false;
+      return true;
+    }
+    if (!handoff || dirty.size || captureDirty || unreadable || !Number.isFinite(handoff.time)) return false;
+    const age = Date.now() - handoff.time;
+    if (!(age >= 0 && age < 15000) || typeof handoff.packet !== 'string' ||
+        marker in localStorage || key in localStorage) return false;
+    recovered = parsePacket(handoff.packet);
+    applyDraft(recovered, true);
+    expected = false;
+    message('recovered');
+    return true;
+  }
+
+  function restoreFailed() { unreadable = true; message('restoreFailed'); }
+  function parsePacket(raw) {
+    const data = JSON.parse(raw || '{}');
     if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid draft');
     for (const field of fields) if (data[fieldName(field)] !== undefined && typeof data[fieldName(field)] !== 'string') throw new Error('Invalid answer');
     if (data.__capture !== undefined && typeof data.__capture?.text !== 'string') throw new Error('Invalid capture');
+    return data;
+  }
+  function readDraft(merging = false) {
+    const raw = localStorage.getItem(key);
+    if (merging && recovered && raw === null && !(marker in localStorage) && !(key in localStorage)) return recovered;
+    if (merging && raw === null && (expected || fields.some(field => !dirty.has(fieldName(field)) && field.value) || (!captureDirty && captured()))) throw new Error('Missing draft while merging');
+    const data = parsePacket(raw);
+    if (raw !== null) expected = false;
+    stored = raw !== null;
     unreadable = false;
     return data;
   }
-  function applyDraft(data) {
-    for (const field of fields) if (!dirty.has(fieldName(field))) field.value = data[fieldName(field)] || '';
-    if (!captureDirty) {
+  function applyDraft(data, fillGaps = false) {
+    for (const field of fields) {
+      const name = fieldName(field);
+      if (!dirty.has(name) && (!fillGaps || !field.value)) field.value = data[name] || '';
+    }
+    if (!captureDirty && (!fillGaps || !captured())) {
       if (data.__capture) retainCapture(data.__capture.text, data.__capture.lang);
       else if (captured()) retainCapture('', locale());
     }
@@ -2742,31 +3033,59 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     if (field) dirty.add(fieldName(field));
     captureDirty ||= refresh;
     try {
-      // Merge only this tab's edits into the latest stored packet. A stale tab
-      // must not replace another tab's different answer or explicit capture.
-      const latest = readDraft();
+      const latest = readDraft(true);
       const data = Object.fromEntries(fields.map(field => {
         const name = fieldName(field);
         return [name, dirty.has(name) ? field.value : latest[name] || ''];
       }));
       if (captureDirty && captured()) data.__capture = {text:state.textContent, lang:state.lang};
       else if (!captureDirty && latest.__capture) data.__capture = latest.__capture;
-      localStorage.setItem(key, JSON.stringify(data));
+      const raw = JSON.stringify(data);
+      try { localStorage.setItem(key, raw); }
+      catch (err) {
+        if (err.name !== 'QuotaExceededError' || location.protocol !== 'file:' ||
+            !(marker in localStorage)) throw err;
+        const mark = localStorage[marker];
+        localStorage.removeItem(marker);
+        try { localStorage.setItem(key, raw); }
+        catch (e) { localStorage.setItem(marker, mark); throw e; }
+      }
+      stored = true;
+      applyDraft(data, !recovered);
+      recovered = undefined;
       dirty.clear(); captureDirty = false;
       if (status?.dataset.draftError || Object.values(COPY).some(value => status?.textContent === value.cleared)) { status.textContent=''; delete status.dataset.draftError; }
-    } catch (_) { message('failed'); }
+    } catch { message('failed'); }
   }
-  try { applyDraft(readDraft()); }
-  catch (_) { unreadable = true; message('restoreFailed'); }
+  const captureSave = new MutationObserver(() => {
+    captureSave.disconnect();
+    save(null, true);
+  });
+  try {
+    const initial = readDraft();
+    applyDraft(initial);
+    if (!expected) transfer = undefined;
+    if (!Object.keys(initial).length) {
+      window.addEventListener('pageshow', () => {
+        try {
+          applyDraft(readDraft(), true);
+          if (expected && !recover()) { restoreFailed(); }
+        }
+        catch { restoreFailed(); }
+      }, {once:true});
+    }
+  } catch { restoreFailed(); }
   window.addEventListener('storage', event => {
-    if (event.key !== key && event.key !== null) return;
+    const cleared = event.key === marker && event.newValue === 'clear';
+    if (!cleared && event.key !== key && event.key !== null) return;
     try {
       if (event.storageArea !== localStorage) return;
-      // Read the latest value, not a possibly superseded queued storage event.
+      if (cleared || event.newValue === null) expected = false;
+      transfer = recovered = undefined;
+      if (status?.dataset.draftError === 'recovered') { status.textContent=''; delete status.dataset.draftError; }
       applyDraft(readDraft());
-    } catch (_) { unreadable = true; message('restoreFailed'); }
+    } catch { restoreFailed(); }
   });
-  // One owner saves the complete packet before legacy answer-only handlers run.
   document.addEventListener('input', event => {
     if (!fields.includes(event.target)) return;
     event.stopImmediatePropagation();
@@ -2777,24 +3096,29 @@ h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-chil
     if (!button || !root.contains(button)) return;
     const action = button.dataset.labAction || button.dataset.qaAction;
     if (action === 'refresh' || action === 'refresh-state') {
-      // Capture is synchronous in each native packet; persist its finished result.
-      queueMicrotask(() => save(null, true));
+      if (state) captureSave.observe(state,{childList:true});
       return;
     }
     if (action !== 'clear') return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    if (!fields.some(field => field.value) && !captured() && !unreadable) return;
+    if (!fields.some(field => field.value) && !captured() && !unreadable && !transfer) return;
     if (!window.confirm(copy().confirm)) return;
-    try { localStorage.removeItem(key); }
-    catch (_) { message('removeFailed'); return; }
-    dirty.clear(); captureDirty = false; unreadable = false;
-    for (const field of fields) field.value = '';
-    if (state) {
-      // An empty capture is intentional; do not restore or recapture live results.
-      retainCapture('', locale());
+    let retry = false;
+    try {
+      if (location.protocol === 'file:') {
+        try { localStorage.setItem(marker, 'clear'); } catch { retry = true; }
+      }
+      localStorage.removeItem(key);
+      if (retry) try { localStorage.setItem(marker, 'clear'); retry = false; } catch {}
+      transfer = recovered = undefined;
     }
-    message('cleared');
+    catch { message('removeFailed'); return; }
+    captureSave.disconnect();
+    dirty.clear(); captureDirty = false; unreadable = expected = stored = false;
+    for (const field of fields) field.value = '';
+    if (state) retainCapture('', locale());
+    message(retry ? 'localClear' : 'cleared');
     fields[0]?.focus();
   }, true);
 })();

@@ -2,6 +2,10 @@
 
 This is the reader-facing release index. The [website release history](https://lmdixon23.github.io/ai-playgrounds/release-notes.html) preserves the longer historical narrative. Published tags and download assets are version-specific and are not rewritten to match newer releases.
 
+## v1.9.7
+
+The Overfitting Explorer asks students to compare training and validation errors on the same data before choosing a model. KNN feedback keeps the original result when students switch languages. Other changes improve keyboard navigation, narrow-screen layouts, printed responses, and draft recovery when an offline lab reloads. See the [release notes](RELEASE_NOTES.md) for a classroom example and the limits of offline recovery.
+
 ## v1.9.6
 
 Corrects educational explanations and translated assignment prompts, aligns NN-1 with teacher guidance, improves enlarged-text layouts and dark teaching-text contrast, restores KNN mode-specific control visibility, and displays the current version in every lab.

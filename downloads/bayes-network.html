@@ -2,7 +2,7 @@
 
 <html lang="en">
 <head>
-<!-- Standalone AI Playgrounds v1.9.6 export.
+<!-- Standalone AI Playgrounds v1.9.7 export.
 MIT License
 
 Copyright (c) 2026 Logan M. Dixon
@@ -121,8 +121,9 @@ SOFTWARE.
   .cpt h4 { margin: 0 0 6px; font-family: -apple-system, system-ui, sans-serif;
               color: var(--accent); font-size: 0.85rem; }
   .cpt table { width: 100%; border-collapse: collapse; }
-  .cpt td { padding: 3px 4px; }
-  .cpt input { width: 70px; padding: 2px 4px; background: var(--card); color: var(--fg);
+  .cpt td { padding: 3px 4px; overflow-wrap: anywhere; }
+  /* Keep all three decimal places visible when the parent label wraps. */
+  .cpt input { width: 70px; min-width: calc(5ch + 28px); padding: 2px 4px; background: var(--card); color: var(--fg);
                  border: 1px solid var(--border); border-radius: 3px; font: inherit; font-family: monospace; }
 
   .evidence-section { background: var(--soft); border: 1px solid var(--border);
@@ -149,7 +150,8 @@ SOFTWARE.
                      border-radius: 8px; padding: 14px; margin-bottom: 16px; }
   .infer-section h3 { margin: 0 0 10px; font-size: 0.85rem; color: var(--accent);
                         text-transform: uppercase; letter-spacing: 0.05em; }
-  .infer-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  /* Wrap probability cards as the text grows, even on a wide screen. */
+  .infer-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: 10px; }
   .infer-cell { background: var(--soft); border: 1px solid var(--border);
                   border-radius: 6px; padding: 10px; text-align: center; }
   .infer-cell .name { font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
@@ -185,9 +187,7 @@ SOFTWARE.
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
   }
-  /* Phones: 5 probability cards in one row gets cramped: wrap to a 2/3-up grid. */
   @media (max-width: 560px) {
-    .infer-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
     .evidence-grid { grid-template-columns: 1fr; gap: 4px 6px; }
     .cpt input { width: 100%; box-sizing: border-box; }
   }
@@ -494,12 +494,13 @@ SOFTWARE.
   }
   .a11y-state-grid {
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-columns: fit-content(45%) minmax(0, 1fr);
     gap: 6px 10px;
     margin: 0;
     font-size: 0.84rem;
   }
   .a11y-state-grid dt {
+    overflow-wrap: anywhere;
     color: var(--muted);
     font-weight: 700;
   }
@@ -570,13 +571,15 @@ SOFTWARE.
 </style>
 <style id="learner-interface-style">
 /* Learner-facing terminology, compact glossary, and consistent action hierarchy. */
-.header-actions{align-items:center}.header-more{position:relative}.header-more>summary{list-style:none;cursor:pointer;user-select:none}.header-more>summary::-webkit-details-marker{display:none}.header-more-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:50;min-width:220px;padding:7px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 16px 35px rgba(15,23,42,.18);display:grid;gap:5px}.header-more-menu button{width:100%;text-align:left;justify-content:flex-start;white-space:normal}.key-terms-panel{padding:14px;background:var(--card);border:1px solid var(--border);border-top:0;border-radius:0 0 10px 10px}.key-terms-intro{margin:0 0 10px;color:var(--muted)}.key-terms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.key-term{padding:10px 11px;border:1px solid var(--border);border-radius:9px;background:color-mix(in srgb,var(--card) 97%,var(--accent))}.key-term dt{font-weight:800;color:var(--fg);margin:0 0 3px}.key-term dd{margin:0;color:var(--muted);font-size:.84rem;line-height:1.45}.essay-primer{margin:0 0 22px;padding:15px 17px;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--card) 96%,var(--accent));border-radius:10px}.essay-primer h2{margin:0 0 6px!important;font-size:1.05rem!important}.essay-primer p{margin:0 0 10px!important}.essay-primer h3{margin:12px 0 7px;font-size:.92rem}.essay-primer-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}.essay-primer-terms>div{padding:8px 9px;border:1px solid var(--border);border-radius:8px;background:var(--card)}.essay-primer-terms dt{font-weight:800}.essay-primer-terms dd{margin:2px 0 0;color:var(--muted);font-size:.82rem;line-height:1.4}.scenario-card .scenario-meta{line-height:1.5}.scenario-card .scenario-meta strong{display:block;margin-bottom:2px}.header-actions>.header-png,.header-actions>.header-theme,.header-actions>.header-reset,.header-more>summary{min-height:38px;display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:8px}
+.header-actions{align-items:center;position:relative}.header-more>summary{list-style:none;cursor:pointer;user-select:none}.header-more>summary::-webkit-details-marker{display:none}.header-more-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:50;min-width:220px;padding:7px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 16px 35px rgba(15,23,42,.18);display:grid;gap:5px}.header-more-menu button{width:100%;text-align:left;justify-content:flex-start;white-space:normal}.key-terms-panel{padding:14px;background:var(--card);border:1px solid var(--border);border-top:0;border-radius:0 0 10px 10px}.key-terms-intro{margin:0 0 10px;color:var(--muted)}.key-terms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.key-term{padding:10px 11px;border:1px solid var(--border);border-radius:9px;background:color-mix(in srgb,var(--card) 97%,var(--accent))}.key-term dt{font-weight:800;color:var(--fg);margin:0 0 3px}.key-term dd{margin:0;color:var(--muted);font-size:.84rem;line-height:1.45}.essay-primer{margin:0 0 22px;padding:15px 17px;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--card) 96%,var(--accent));border-radius:10px}.essay-primer h2{margin:0 0 6px!important;font-size:1.05rem!important}.essay-primer p{margin:0 0 10px!important}.essay-primer h3{margin:12px 0 7px;font-size:.92rem}.essay-primer-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}.essay-primer-terms>div{padding:8px 9px;border:1px solid var(--border);border-radius:8px;background:var(--card)}.essay-primer-terms dt{font-weight:800}.essay-primer-terms dd{margin:2px 0 0;color:var(--muted);font-size:.82rem;line-height:1.4}.scenario-card .scenario-meta{line-height:1.5}.scenario-card .scenario-meta strong{display:block;margin-bottom:2px}.header-actions>.header-png,.header-actions>.header-theme,.header-actions>.header-reset,.header-more>summary{min-height:38px;display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:8px}
 @media(max-width:720px){.essay-primer-terms{grid-template-columns:1fr}.header-actions{width:100%;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}.header-actions>button,.header-actions>.header-more,.header-more>summary{width:100%;justify-content:center}.header-more-menu{right:auto;left:0;max-width:min(290px,90vw)}.key-terms-grid{grid-template-columns:1fr}}
 /* Accessible text keeps the lab hue without changing filled controls or plots. */
 body.dark-mode{--accent-text:color-mix(in srgb,var(--fg) 80%,var(--accent))}
-body.dark-mode :is(.page-header .back,.scenario-card h3,.classroom-lab .lab-field label,.essay h2,.essay h3,.essay h4,.visual-card h4,.visual-live strong,.signature-challenge-panel strong,footer a){color:var(--accent-text)}
+body.dark-mode :is(.page-header .back,.scenario-card h3,.classroom-lab .lab-field label,.essay h2,.essay h3,.essay h4,.visual-card h4,.visual-live strong,.signature-challenge-panel strong,footer a,.for-teachers-expander>summary,.accessibility-card h3){color:var(--accent-text)}
 body.dark-mode footer a{color:var(--accent-text)!important}
-.essay h2,.key-terms-intro,.worksheet{overflow-wrap:anywhere}
+body.dark-mode .essay .aha code{background:transparent}
+.signature-challenge-panel>strong{overflow-wrap:anywhere}
+.essay h2,.key-terms-intro,.worksheet,.for-teachers{overflow-wrap:anywhere}
 #tourName{min-width:0;overflow-wrap:anywhere}
 div:has(>#tourName),div:has(>#tourNext){flex-wrap:wrap}
 .slider-block,.mode-tabs,#modeGroup,#initGroup{flex-wrap:wrap;max-width:100%}
@@ -586,7 +589,10 @@ select{min-width:0;max-width:100%}
 h1,h3,.method-tabs button,.stat-item,.key-term,.world-icon-key li>span:last-child{min-width:0;overflow-wrap:anywhere}
 .stats-strip,div:has(>#ngViewW){flex-wrap:wrap;max-width:100%}
 @media(max-width:360px){.visual-live{box-sizing:border-box;min-width:0;white-space:normal;flex-wrap:wrap}.visual-live>span{min-width:0;overflow-wrap:anywhere}}
+body.dark-mode .learning-mode-tab[aria-selected="true"],body[data-ap-modern-parity]:not(.ap-standard-dark) .learning-mode-tab[aria-selected="false"]{color:var(--fg)}
+.learning-mode-tabs .learning-mode-tab[aria-selected="true"]{text-decoration:underline;text-underline-offset:.2em}
 </style>
+
 <style id="learning-modes-style">
 /* Product information architecture and restrained visual hierarchy. */
 .learning-deck{display:contents!important}.learning-mode-shell{margin-top:16px;border-top:1px solid var(--border);padding-top:15px}.learning-mode-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}.learning-mode-head h2{margin:0;font-size:1rem;color:var(--fg)}.learning-mode-head p{margin:2px 0 0;color:var(--muted);font-size:.82rem}.learning-mode-tools{display:flex;gap:8px;flex-wrap:wrap}.learning-mode-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:5px;background:var(--soft);border:1px solid var(--border);border-radius:14px}.learning-mode-tab{min-height:42px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:750;padding:8px 10px}.learning-mode-tab[aria-selected="true"]{background:var(--card);color:var(--accent);box-shadow:0 3px 12px rgba(15,23,42,.08)}.learning-mode-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;align-items:start}.learning-mode-panel[hidden]{display:none}.learning-mode-panel>details{margin:0!important;min-width:0}.learning-mode-panel>details.mode-wide{grid-column:1/-1}.learning-mode-panel>details>summary{background:var(--card)!important;border:1px solid var(--border)!important;border-left:4px solid color-mix(in srgb,var(--accent) 62%,var(--border))!important;border-radius:10px!important;color:var(--fg)!important;font-weight:750!important;padding:10px 12px!important}.learning-mode-panel>details[open]>summary{border-color:color-mix(in srgb,var(--accent) 55%,var(--border))!important}.learning-mode-panel .scenario-gallery-panel,.learning-mode-panel .accessibility-panel,.learning-mode-panel .classroom-lab .lab-panel{background:var(--card)!important}.scenario-card,.accessibility-card{background:color-mix(in srgb,var(--card) 97%,var(--accent))!important;box-shadow:none!important}.scenario-card.applied{background:linear-gradient(145deg,color-mix(in srgb,var(--card) 78%,var(--accent)),color-mix(in srgb,var(--card) 88%,var(--accent-2,#6366f1)))!important;border-color:var(--accent)!important;box-shadow:0 12px 28px rgba(15,23,42,.10)!important}.signature-challenge>div,.signature-challenge .signature-challenge-panel{background:linear-gradient(145deg,color-mix(in srgb,var(--card) 80%,var(--accent)),color-mix(in srgb,var(--card) 90%,var(--accent-2,#6366f1)))!important;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border))!important}.visual-card{background:linear-gradient(180deg,color-mix(in srgb,var(--card) 92%,var(--accent)),var(--card))!important}.featured-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.scenario-card button,.featured-actions button{border:0!important;border-radius:8px!important;background:var(--accent)!important;color:#fff!important;font-weight:750!important;padding:8px 11px!important}.scenario-card button:hover,.featured-actions button:hover{filter:brightness(1.05)}.copy-experiment{font-size:.82rem}.experiment-status{color:var(--muted);font-size:.78rem;min-height:1.2em;margin-top:6px}.mode-intro{grid-column:1/-1;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;color:var(--muted);font-size:.86rem}.mode-intro strong{color:var(--fg)}
@@ -630,7 +636,7 @@ body.dark-mode .r4-language-select {
 }
 
 </style>
-<meta name="ai-playgrounds-version" content="1.9.6">
+<meta name="ai-playgrounds-version" content="1.9.7">
 
 <style id="v14-version-provenance-style">
 .v14-version-provenance{max-width:1180px;margin:22px auto 10px;padding:12px 18px;border-top:1px solid var(--border,#dbe4ee);color:var(--muted,#64748b);font:12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center}
@@ -666,7 +672,7 @@ body.dark-mode .r4-language-select {
 }
 </style>
 </head>
-<body>
+<body id="top">
 <a class="skip-link" href="#main">Skip to applet controls</a>
 <header class="page-header">
 <div class="header-utility">
@@ -708,15 +714,15 @@ body.dark-mode .r4-language-select {
 <label data-i18n="method-label">Inference:</label>
 <div class="group method-tabs">
 <button class="active" data-i18n="m-exact" data-i18n-title="m-exact-title" data-m="exact" title="Compute P(query | evidence) exactly by enumeration. Correct, but exponential in the number of unobserved variables.">Exact (enumeration)</button>
-<button data-i18n="m-ve" data-i18n-title="m-ve-title" data-m="ve" title="Variable elimination: algebraic reformulation of exact inference that reuses intermediate sums. Polynomial in tree-width, much faster than enumeration on networks with structure.">Variable elimination</button>
-<button data-i18n="m-gibbs" data-i18n-title="m-gibbs-title" data-m="gibbs" title="Approximate P(query | evidence) with Gibbs sampling. Scales to large networks but is noisy with few samples.">Gibbs sampling</button>
-<button data-i18n="m-lw" data-i18n-title="m-lw-title" data-m="lw" title="Likelihood weighting: sample non-evidence variables in topological order; weight each sample by Π P(evidence_i | parents_i). Unlike Gibbs, samples never get rejected and there's no burn-in. Often more sample-efficient than Gibbs on rare evidence.">Likelihood weighting</button>
+<button data-i18n="m-ve" data-i18n-title="m-ve-title" data-m="ve" title="Combine probability tables and sum out one variable at a time. The result is exact. Each extra binary variable in a table doubles its rows.">Variable elimination</button>
+<button data-i18n="m-gibbs" data-i18n-title="m-gibbs-title" data-m="gibbs" title="Update one unobserved variable at a time using the current values of the others. Compare the estimate with enumeration.">Gibbs sampling</button>
+<button data-i18n="m-lw" data-i18n-title="m-lw-title" data-m="lw" title="Keep the evidence fixed. Sample the other variables and weight each sample by the product of the probabilities of the observed values given their parents.">Likelihood weighting</button>
 </div>
 <span class="control-row" id="gibbsControls" style="display:none; gap:8px; align-items:center;">
-<label data-i18n="samples-label" data-i18n-title="samples-title" title="More samples = less noisy estimate but slower.">Samples</label>
-<input aria-label="Number of Gibbs sampling iterations" id="nSamples" max="100000" min="100" step="100" style="min-width: 160px" type="range" value="5000"/>
+<label data-i18n="samples-label" data-i18n-title="samples-title" title="Set the sample count for the next run. More samples can reduce variation but take more time.">Samples</label>
+<input aria-label="Number of samples for the next run" id="nSamples" max="100000" min="100" step="100" style="min-width: 160px" type="range" value="5000"/>
 <span id="nSamplesV" style="font-family:monospace;color:var(--accent);font-weight:700">5,000</span>
-<button class="step-btn" data-i18n="resample-btn" data-i18n-title="resample-btn-title" id="resampleBtn" title="Re-run Gibbs with a different random seed.">↻ Re-sample</button>
+<button class="step-btn" data-i18n="resample-btn" data-i18n-title="resample-btn-title" id="resampleBtn" title="Run the selected method again with fresh samples.">↻ Re-sample</button>
 </span>
 </div>
 <div class="net-cpts">
@@ -885,34 +891,34 @@ body.dark-mode .r4-language-select {
 </summary>
 <div style="margin-top:8px; padding:12px 14px; background:var(--card); border:1px solid var(--border); border-radius:6px; font-size:0.88rem; line-height:1.5;">
 <div class="ws-q" id="ws1">
-<p style="margin:0 0 4px;"><strong>Q1.</strong> <span data-i18n="ws1q">Burglary network. Click "John &amp; Mary both call". Note P(Burglary). Now click "Both call + earthquake". P(Burglary) goes:</span></p>
+<p style="margin:0 0 4px;"><strong>Q1.</strong> <span data-i18n="ws1q">John and Mary both call. Keep that evidence and add Earthquake = true. What happens to the probability of Burglary?</span></p>
 <div class="ws-opts" style="display:flex; flex-direction:column; gap:4px; margin:4px 0;">
 <label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="0"/> <span data-i18n="ws1o0">Up: a second alarm cause makes a burglary even more likely.</span></label>
 <label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="1"/> <span data-i18n="ws1o1">Down: the earthquake explains away the alarm, so burglary is less needed.</span></label>
 <label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws1" type="radio" value="2"/> <span data-i18n="ws1o2">Stays the same: burglary and earthquake are independent, so extra evidence can't change it.</span></label>
 </div>
 <button class="step-btn" data-i18n="ws-check" id="ws1btn">Check</button>
-<span id="ws1fb" style="margin-left:6px; font-family:ui-monospace,monospace; font-size:0.85rem;"></span>
+<span id="ws1fb" role="status" aria-atomic="true" style="display:block; color:var(--fg); line-height:1.5; overflow-wrap:anywhere;"></span>
 </div>
 <div class="ws-q" id="ws2" style="margin-top:10px;">
-<p style="margin:0 0 4px;"><strong>Q2.</strong> <span data-i18n="ws2q">Switch to Sprinkler network. Set Wet=T. Now ALSO set Rain=T. P(Sprinkler=T) is:</span></p>
+<p style="margin:0 0 4px;"><strong>Q2.</strong> <span data-i18n="ws2q">In the Sprinkler network, set Wet to true. Then add Rain = true. How does the probability that the sprinkler ran change?</span></p>
 <div class="ws-opts" style="display:flex; flex-direction:column; gap:4px; margin:4px 0;">
 <label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="0"/> <span data-i18n="ws2o0">Higher than with wet grass alone: two confirmed causes stack up.</span></label>
 <label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="1"/> <span data-i18n="ws2o1">Lower than with just wet grass: rain explains the wet grass, so the sprinkler is less needed.</span></label>
 <label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws2" type="radio" value="2"/> <span data-i18n="ws2o2">Unchanged: once the grass is wet, learning about rain tells you nothing about the sprinkler.</span></label>
 </div>
 <button class="step-btn" data-i18n="ws-check" id="ws2btn">Check</button>
-<span id="ws2fb" style="margin-left:6px; font-family:ui-monospace,monospace; font-size:0.85rem;"></span>
+<span id="ws2fb" role="status" aria-atomic="true" style="display:block; color:var(--fg); line-height:1.5; overflow-wrap:anywhere;"></span>
 </div>
 <div class="ws-q" id="ws3" style="margin-top:10px;">
-<p style="margin:0 0 4px;"><strong>Q3.</strong> <span data-i18n="ws3q">Burglary network, "Both call" evidence. Switch inference method from Exact to Gibbs sampling with 5000 samples. The posterior for P(Burglary) compared to Exact is:</span></p>
+<p style="margin:0 0 4px;"><strong>Q3.</strong> <span data-i18n="ws3q">In the Burglary network, both people call. Compare Exact with 5,000 Gibbs samples. What kind of result does Gibbs give?</span></p>
 <div class="ws-opts" style="display:flex; flex-direction:column; gap:4px; margin:4px 0;">
 <label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws3" type="radio" value="0"/> <span data-i18n="ws3o0">An exact match: Gibbs sampling computes the same posterior as enumeration.</span></label>
-<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws3" type="radio" value="1"/> <span data-i18n="ws3o1">Close but noisy: Gibbs approximates the posterior, and the estimate wobbles a bit each re-sample.</span></label>
+<label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws3" type="radio" value="1"/> <span data-i18n="ws3o1">An estimate that can vary from run to run.</span></label>
 <label style="display:flex; gap:6px; align-items:flex-start; cursor:pointer;"><input name="ws3" type="radio" value="2"/> <span data-i18n="ws3o2">Wildly different: sampling methods can't recover this posterior at all.</span></label>
 </div>
 <button class="step-btn" data-i18n="ws-check" id="ws3btn">Check</button>
-<span id="ws3fb" style="margin-left:6px; font-family:ui-monospace,monospace; font-size:0.85rem;"></span>
+<span id="ws3fb" role="status" aria-atomic="true" style="display:block; color:var(--fg); line-height:1.5; overflow-wrap:anywhere;"></span>
 </div>
 </div>
 </details>
@@ -926,15 +932,15 @@ body.dark-mode .r4-language-select {
 <div class="lab-grid">
 <div class="lab-field">
 <label for="lab-predict"><span data-lab-en="Predict" data-lab-zh="预测">Predict</span></label>
-<textarea data-lab-answer="predict" data-lab-en="After observing a common effect, what will happen to belief in one cause if strong evidence for the other cause appears?" data-lab-zh="观察到共同结果后，如果出现另一个原因的强证据，对第一个原因的相信程度会如何变化？" id="lab-predict" placeholder="After observing a common effect, what will happen to belief in one cause if strong evidence for the other cause appears?"></textarea>
+<textarea data-lab-answer="predict" data-lab-en="The alarm has sounded. If you now learn there was an earthquake, how will your estimate of a burglary change? Why?" data-lab-zh="警报响了。如果现在得知发生了地震，你对入室盗窃概率的估计会怎样变化？为什么？" id="lab-predict" placeholder="The alarm has sounded. If you now learn there was an earthquake, how will your estimate of a burglary change? Why?"></textarea>
 </div>
 <div class="lab-field">
 <label for="lab-observe"><span data-lab-en="Observe" data-lab-zh="观察">Observe</span></label>
-<textarea data-lab-answer="observe" data-lab-en="Record the posterior before and after adding evidence for one of two causes of a common effect." data-lab-zh="记录为共同结果的两个原因之一添加证据前后的后验概率。" id="lab-observe" placeholder="Record the posterior before and after adding evidence for one of two causes of a common effect."></textarea>
+<textarea data-lab-answer="observe" data-lab-en="In the burglary network, set Alarm to true. Record the probability of Burglary before and after setting Earthquake to true." data-lab-zh="在入室盗窃网络中把警报设为真。记录把地震设为真之前和之后入室盗窃的概率。" id="lab-observe" placeholder="In the burglary network, set Alarm to true. Record the probability of Burglary before and after setting Earthquake to true."></textarea>
 </div>
 <div class="lab-field">
 <label for="lab-explain"><span data-lab-en="Explain" data-lab-zh="解释">Explain</span></label>
-<textarea data-lab-answer="explain" data-lab-en="Why is this conditional dependence through a common effect, rather than one cause directly suppressing the other?" data-lab-zh="为什么这是通过共同结果产生的条件依赖，而不是一个原因直接抑制另一个原因？" id="lab-explain" placeholder="Why is this conditional dependence through a common effect, rather than one cause directly suppressing the other?"></textarea>
+<textarea data-lab-answer="explain" data-lab-en="What explains the change in your estimate? Trace both causes to the alarm. Does either cause directly affect the other in this network?" data-lab-zh="为什么估计值改变了？沿两条因果路径追踪到警报。在这个网络中，一个原因会直接影响另一个吗？" id="lab-explain" placeholder="What explains the change in your estimate? Trace both causes to the alarm. Does either cause directly affect the other in this network?"></textarea>
 </div>
 <div class="lab-field">
 <label for="lab-transfer"><span data-lab-en="Transfer" data-lab-zh="迁移">Transfer</span></label>
@@ -1130,9 +1136,9 @@ body.dark-mode .r4-language-select {
       'm-exact': 'Exact (enumeration)', 'm-ve': 'Variable elimination', 'm-gibbs': 'Gibbs sampling',
       'm-lw': 'Likelihood weighting',
       'm-exact-title': 'Compute P(query | evidence) exactly by enumeration. Correct, but exponential in the number of unobserved variables.',
-      'm-ve-title': 'Variable elimination: algebraic reformulation of exact inference that reuses intermediate sums. Polynomial in tree-width, much faster than enumeration on networks with structure.',
-      'm-gibbs-title': 'Approximate P(query | evidence) with Gibbs sampling. Scales to large networks but is noisy with few samples.',
-      'm-lw-title': "Likelihood weighting: sample non-evidence variables in topological order; weight each sample by Π P(evidence_i | parents_i). Unlike Gibbs, samples never get rejected and there's no burn-in. Often more sample-efficient than Gibbs on rare evidence.",
+      'm-ve-title': 'Combine probability tables and sum out one variable at a time. The result is exact. Each extra binary variable in a table doubles its rows.',
+      'm-gibbs-title': 'Update one unobserved variable at a time using the current values of the others. Compare the estimate with enumeration.',
+      'm-lw-title': "Keep the evidence fixed. Sample the other variables and weight each sample by the product of the probabilities of the observed values given their parents.",
       'samples-label': 'Samples', 'resample-btn': '↻ Re-sample',
       'net-hint': 'Drag nodes to rearrange. Edges flow parent → child. Green = clamped TRUE, red = clamped FALSE.',
       'scen-label': 'Quick scenarios:',
@@ -1156,9 +1162,9 @@ body.dark-mode .r4-language-select {
       'ws-summary': '📝 Worksheet (3 questions)',
       'ws-check': 'Check',
       'ws-pick': 'Pick an answer first.',
-      'ws1q': 'Burglary network. Click "John & Mary both call". Note P(Burglary). Now click "Both call + earthquake". P(Burglary) goes:',
-      'ws2q': 'Switch to Sprinkler network. Set Wet=T. Now ALSO set Rain=T. P(Sprinkler=T) is:',
-      'ws3q': 'Burglary network, "Both call" evidence. Switch inference method from Exact to Gibbs sampling with 5000 samples. The posterior for P(Burglary) compared to Exact is:',
+      'ws1q': "John and Mary both call. Keep that evidence and add Earthquake = true. What happens to the probability of Burglary?",
+      'ws2q': "In the Sprinkler network, set Wet to true. Then add Rain = true. How does the probability that the sprinkler ran change?",
+      'ws3q': "In the Burglary network, both people call. Compare Exact with 5,000 Gibbs samples. What kind of result does Gibbs give?",
       // --- MCQ: worksheet option labels (ws{n}o{i}) ---
       'ws1o0': 'Up: a second alarm cause makes a burglary even more likely.',
       'ws1o1': 'Down: the earthquake explains away the alarm, so burglary is less needed.',
@@ -1167,34 +1173,34 @@ body.dark-mode .r4-language-select {
       'ws2o1': 'Lower than with just wet grass: rain explains the wet grass, so the sprinkler is less needed.',
       'ws2o2': 'Unchanged: once the grass is wet, learning about rain tells you nothing about the sprinkler.',
       'ws3o0': 'An exact match: Gibbs sampling computes the same posterior as enumeration.',
-      'ws3o1': 'Close but noisy: Gibbs approximates the posterior, and the estimate wobbles a bit each re-sample.',
+      'ws3o1': "An estimate that can vary from run to run.",
       'ws3o2': 'Wildly different: sampling methods can\'t recover this posterior at all.',
       // lesson-tour scenarios (0-based index: tour{i}name / tour{i}desc) ---
       'tour0name': 'Burglary network: nothing observed',
-      'tour0desc': 'Prior beliefs only. P(Burglary) ≈ 0.001, P(Earthquake) ≈ 0.002, P(Alarm) ≈ 0.003. Everything is rare and roughly independent: this is the calm baseline.',
+      'tour0desc': 'No evidence: P(Burglary)=0.001, P(Earthquake)=0.002, P(Alarm)≈0.00252. Burglary and Earthquake are independent roots; other variables depend on their parents.',
       'tour1name': 'John calls → burglary belief jumps',
-      'tour1desc': "Single neighbor reports. P(Burglary | J=T) jumps ~50× from prior. Evidence flows upward against the arrows: that's diagnostic reasoning.",
+      'tour1desc': "John calls: P(Burglary | J=T)≈0.0163, about 16.3× its prior of 0.001. The observed effect provides diagnostic evidence about its cause.",
       'tour2name': 'Both call → burglary belief soars',
-      'tour2desc': 'P(Burglary | J=T, M=T) ≈ 0.28. Two independent corroborating reports of an alarm push the posterior much higher than either alone.',
+      'tour2desc': 'P(Burglary | J=T, M=T)≈0.284. Calls are independent given Alarm, not overall. Both calls raise burglary belief more than either alone.',
       'tour3name': 'Explaining away: earthquake observed',
       'tour3desc': "Add E=T to the both-call evidence. P(Burglary) DROPS because the earthquake already explains the alarm. Two causes 'compete' to explain a common effect. This is the signature pattern that flat probabilistic reasoning can't capture.",
       'tour4name': 'Sprinkler: wet grass, two possible causes',
       'tour4desc': "Switch to Pearl's sprinkler network. Set W=T (wet grass). Both Rain and Sprinkler are plausible. Now also clamp Rain=T: Sprinkler's probability drops. Same explaining-away pattern in a different domain.",
       // worksheet answer-feedback (ws{n}ok / ws{n}no) ---
-      'ws1ok': "Correct. This is 'explaining away' (Pearl): the earthquake provides an alternative cause for the alarm, so P(Burglary) drops. Two causes compete to explain a common effect, even though they were independent before evidence.",
-      'ws1no': "Try 'down'. The earthquake already explains why the alarm sounded: burglary becomes less needed as an explanation.",
-      'ws2ok': 'Right. Same explaining-away pattern. Wet=T raises P(Sprinkler) above prior. Then learning Rain=T explains the wet grass, so P(Sprinkler) drops back toward (but stays slightly above) prior.',
-      'ws2no': "Try 'lower than just wet'. Rain explains the wetness, so sprinkler is less needed.",
-      'ws3ok': 'Correct. With 5000 samples, Gibbs converges to within ~0.01-0.05 of the exact answer. Re-sample a few times to see the variance: Monte Carlo error scales as 1/√N.',
-      'ws3no': "Try 'close but noisy'. Gibbs sampling approximates the posterior; more samples = less noise. 5000 is usually within ~0.05.",
+      'ws1ok': "Both calls suggest the alarm sounded. An earthquake could explain that alarm, so the calls now provide less evidence for a burglary.",
+      'ws1no': "Keep both calls as evidence. What else could have triggered the alarm?",
+      'ws2ok': "Wet grass makes the sprinkler plausible. Knowing it rained gives another explanation, so the estimated probability that the sprinkler ran drops in this network.",
+      'ws2no': "The grass is already known to be wet. How much additional evidence is there for a sprinkler if you also know it rained?",
+      'ws3ok': "Gibbs sampling estimates the posterior from a sequence of dependent samples. Repeat the run and compare with Exact. A fixed sample count gives no fixed error guarantee.",
+      'ws3no': "Leave the evidence alone and sample twice. Which method uses random draws?",
       'dsep-summary': '🔗 d-separation checker (are X and Y independent given evidence?)',
       'dsep-hint': 'Pick two variables and click "Check". The algorithm runs Bayes-Ball on the DAG using the current evidence as the conditioning set. Two variables are independent (d-separated) when no active path connects them.',
       'dsep-x-label': 'X:', 'dsep-y-label': 'Y:',
       'dsep-btn': 'Check d-separation',
       'dsep-empty': '(select X and Y, then click Check)',
       // tooltip translations for main controls + scenario buttons.
-      'samples-title': 'More samples = less noisy estimate but slower.',
-      'resample-btn-title': 'Re-run Gibbs with a different random seed.',
+      'samples-title': 'Set the sample count for the next run. More samples can reduce variation but take more time.',
+      'resample-btn-title': 'Run the selected method again with fresh samples.',
       'scen-nothing-title': 'Clear all evidence.',
       'scen-john-title': 'John calls. Modest evidence of an alarm somewhere upstream.',
       'scen-both-title': 'Both John and Mary call. Strong evidence of an alarm.',
@@ -1217,9 +1223,9 @@ body.dark-mode .r4-language-select {
       'm-exact': '精确(枚举)', 'm-ve': '变量消除', 'm-gibbs': 'Gibbs 采样',
       'm-lw': '似然加权',
       'm-exact-title': '通过枚举精确计算 P(查询 | 证据)。结果正确,但在未观测变量数量上呈指数级。',
-      'm-ve-title': '变量消除--精确推理的代数重排,通过缓存中间求和来复用计算。在树宽上多项式,有结构的网络比枚举快得多。',
-      'm-gibbs-title': '用 Gibbs 采样近似计算 P(查询 | 证据)。可扩展到大网络,但样本少时噪声大。',
-      'm-lw-title': '似然加权--按拓扑顺序对非证据变量采样,每个样本的权重为 Π P(证据_i | 父节点_i)。与 Gibbs 不同,样本永不被拒绝,也无需 burn-in。证据稀有时通常比 Gibbs 更高效。',
+      'm-ve-title': '合并概率表，每次对一个变量求和消元，得到精确结果。表中每增加一个二元变量，行数就会翻倍。',
+      'm-gibbs-title': '根据其他变量的当前取值，每次更新一个未观测变量。将估计值与枚举结果比较。',
+      'm-lw-title': '固定证据，对其余变量采样。对每个观测值，求给定其父节点取值时的条件概率。将这些概率相乘，得到样本权重。',
       'samples-label': '样本数', 'resample-btn': '↻ 重新采样',
       'net-hint': '拖动节点可重新排列。箭头从父节点指向子节点。绿色表示固定为真，红色表示固定为假。',
       'scen-label': '快速场景:',
@@ -1243,9 +1249,9 @@ body.dark-mode .r4-language-select {
       'ws-summary': '📝 练习题(3 题)',
       'ws-check': '核对',
       'ws-pick': '请先选择一个答案。',
-      'ws1q': '入室盗窃(Burglary)网络。点击 "John & Mary both call"。记下 P(Burglary)。再点击 "Both call + earthquake"。此时 P(Burglary) 会:',
-      'ws2q': '切换到洒水器(Sprinkler)网络。设 Wet=T。现在再设 Rain=T。P(Sprinkler=T) 会是:',
-      'ws3q': '入室盗窃网络,"Both call" 证据。把推理方法从 Exact 切换为 5000 样本的 Gibbs 采样。P(Burglary) 的后验与 Exact 相比:',
+      'ws1q': "约翰和玛丽都打来了电话。保留这两条证据，再把地震设为真。入室盗窃的概率怎样变化？",
+      'ws2q': "在洒水器网络中把草地湿设为真，再把下雨设为真。洒水器开过的概率怎样变化？",
+      'ws3q': "在入室盗窃网络中，两人都打来了电话。比较精确计算和 5000 次吉布斯采样。吉布斯采样给出的是什么结果？",
       // --- MCQ:练习题选项(ws{n}o{i})---
       'ws1o0': '上升--多了一个引发警报的原因,会让入室盗窃更有可能。',
       'ws1o1': '下降--地震解释消除了警报,因此不再那么需要入室盗窃来解释。',
@@ -1254,34 +1260,34 @@ body.dark-mode .r4-language-select {
       'ws2o1': '比只有草地湿时更低--下雨解释了草地为何湿,因此不再那么需要洒水器。',
       'ws2o2': '保持不变--草地一旦湿了,得知是否下雨就再也无法告诉你洒水器的情况。',
       'ws3o0': '完全一致--Gibbs 采样算出的后验与枚举相同。',
-      'ws3o1': '接近但有噪声--Gibbs 近似后验,每次重新采样估计都会略有波动。',
+      'ws3o1': "估计值可能随每次运行而变化。",
       'ws3o2': '相差极大--采样方法根本无法恢复这个后验。',
       // 课程导览场景(0 起始索引:tour{i}name / tour{i}desc)---
       'tour0name': '入室盗窃网络:无观测',
-      'tour0desc': '只有先验信念。P(Burglary) ≈ 0.001,P(Earthquake) ≈ 0.002,P(Alarm) ≈ 0.003。一切都很罕见且大致独立--这是平静的基线。',
+      'tour0desc': '无证据：P(B)=0.001，P(E)=0.002，P(A)≈0.00252。入室盗窃与地震是独立根节点，其余变量依赖父节点。',
       'tour1name': 'John 来电 → 入室盗窃信念上升',
-      'tour1desc': '单个邻居报告。P(Burglary | J=T) 比先验跳升约 50 倍。证据逆着箭头向上传播--这就是诊断式推理。',
+      'tour1desc': 'John 来电后，P(Burglary | J=T)≈0.0163，是先验0.001的约16.3倍。结果为原因提供诊断证据。',
       'tour2name': '两人都来电 → 入室盗窃信念飙升',
-      'tour2desc': 'P(Burglary | J=T, M=T) ≈ 0.28。两个相互独立、彼此印证的警报报告,把后验推得比任何单独一个都高得多。',
+      'tour2desc': 'P(Burglary | J=T, M=T)≈0.284。两次来电给定 Alarm 后条件独立，而非无条件独立。同时来电比单独来电更能提高入室盗窃信念。',
       'tour3name': '解释消除:观测到地震',
       'tour3desc': '在两人来电的证据上再加 E=T。P(Burglary) 会下降,因为地震已经解释了警报。两个原因"竞争"去解释同一个共同结果。这正是扁平的概率推理无法捕捉的标志性模式。',
       'tour4name': '洒水器:草地湿了,两个可能原因',
       'tour4desc': '切换到 Pearl 的洒水器网络。设 W=T(草地湿了)。下雨和洒水器都说得通。现在再钳制 Rain=T--洒水器的概率下降。同样的解释消除模式,只是换了个领域。',
       // 练习题答案反馈(ws{n}ok / ws{n}no)---
-      'ws1ok': '正确。这就是"解释消除"(Pearl)--地震为警报提供了另一个原因,所以 P(Burglary) 下降。两个原因竞争去解释同一个共同结果,尽管它们在有证据之前是相互独立的。',
-      'ws1no': '试试"down"。地震已经解释了警报为何响起--入室盗窃作为解释就不那么必要了。',
-      'ws2ok': '对。同样的解释消除模式。Wet=T 把 P(Sprinkler) 抬到先验之上。随后得知 Rain=T 解释了草地为何湿,于是 P(Sprinkler) 回落到接近(但仍略高于)先验。',
-      'ws2no': '试试"lower than just wet"。下雨解释了潮湿,所以洒水器就不那么必要了。',
-      'ws3ok': '正确。在 5000 个样本下,Gibbs 收敛到与精确答案相差约 0.01–0.05。多重新采样几次看看波动--蒙特卡洛误差按 1/√N 缩小。',
-      'ws3no': '试试"close but noisy"。Gibbs 采样近似后验;样本越多噪声越小。5000 通常在 ~0.05 以内。',
+      'ws1ok': "两通电话都表明警报可能响了。地震可以解释警报，因此这两通电话对入室盗窃的支持减弱。",
+      'ws1no': "保留两通电话作为证据。还有什么可能触发警报？",
+      'ws2ok': "湿草地支持洒水器开过的推测。下过雨也能解释草地湿，因此在这个网络中，洒水器开过的概率估计会降低。",
+      'ws2no': "已知草地是湿的。如果还知道下过雨，湿草地还能在多大程度上支持洒水器开启的判断？",
+      'ws3ok': "吉布斯采样用一系列相互依赖的样本估计后验概率。重复运行并与精确结果比较。固定样本数不能保证误差在特定范围内。",
+      'ws3no': "保持证据不变，采样两次。哪种方法用到了随机抽样？",
       'dsep-summary': '🔗 d-分离检查器(给定证据后 X 与 Y 独立吗?)',
       'dsep-hint': '选择两个变量并点击"检查"。算法在当前证据集上对 DAG 运行 Bayes-Ball。两个变量在没有活跃路径相连时是独立的(d-分离)。',
       'dsep-x-label': 'X:', 'dsep-y-label': 'Y:',
       'dsep-btn': '检查 d-分离',
       'dsep-empty': '(选择 X 和 Y,然后点击"检查")',
       // 主要控件与场景按钮的提示翻译。
-      'samples-title': '样本越多估计噪声越小,但运行越慢。',
-      'resample-btn-title': '用不同随机种子重新运行 Gibbs 采样。',
+      'samples-title': '设置下次运行的样本数。增加样本数可能减小波动，但需要更多时间。',
+      'resample-btn-title': '用新样本再次运行所选方法。',
       'scen-nothing-title': '清除所有证据。',
       'scen-john-title': 'John 来电。上游某处有警报的中等证据。',
       'scen-both-title': 'John 与 Mary 都来电。警报的强证据。',
@@ -1356,12 +1362,30 @@ body.dark-mode .r4-language-select {
       });
       const saved = (() => { try { return localStorage.getItem('teacher-notes-open'); } catch (_) { return null; } })();
       const shouldOpen = tp === '1' || saved === '1';
-      document.querySelectorAll('details.for-teachers-expander').forEach(d => {
-        d.open = shouldOpen;
-        d.addEventListener('toggle', () => {
-          try { localStorage.setItem('teacher-notes-open', d.open ? '1' : '0'); } catch (_) {}
-        });
+      const teacherNotes = [...document.querySelectorAll('details.for-teachers-expander')];
+      const teacherLabels = new WeakMap();
+      const labelTeacher = d => {
+        const zh = d.closest('[data-essay-lang="zh"]');
+        const text = zh
+          ? (d.open ? '▾ 收起教师说明（讨论提示与课程联系）' : '▸ 展开教师说明（讨论提示与课程联系）')
+          : (d.open ? '▾ Hide teacher notes (discussion prompts + curriculum)' : '▸ Show teacher notes (discussion prompts + curriculum)');
+        const summary = d.querySelector('summary');
+        if (teacherLabels.get(summary) !== text) {
+          summary.textContent = text;
+          teacherLabels.set(summary, text);
+        }
+      };
+      teacherNotes.forEach(d => { d.open = shouldOpen; labelTeacher(d); });
+      const saveTeacher = open => {
+        try { localStorage.setItem('teacher-notes-open', open ? '1' : '0'); } catch (_) {}
+      };
+      const syncTeacher = new MutationObserver(records => {
+        const open = records[records.length - 1].target.open;
+        teacherNotes.forEach(d => { if (d.open !== open) d.open = open; labelTeacher(d); });
+        saveTeacher(open);
       });
+      teacherNotes.forEach(d => syncTeacher.observe(d, {attributes:true, attributeFilter:['open']}));
+      if (shouldOpen) saveTeacher(true);
     }
   } catch (_) {}
   // D3/SVG upgrade: serialize the SVG element to PNG via an off-screen canvas.
@@ -1646,7 +1670,7 @@ body.dark-mode .r4-language-select {
   }
   // Likelihood weighting (AIMA Ch 14.5). Sample non-evidence variables
   // in topological order from their CPTs; weight each sample by Π P(e_i | parents_i)
-  // over evidence variables. Unlike Gibbs there's no burn-in and no rejected samples.
+  // over evidence variables. This sampler draws a fresh assignment each time.
   // Often more sample-efficient than Gibbs when evidence is rare.
   function likelihoodWeighting(nSamples) {
     // weightedCounts[v] accumulates Σ w * 1[sample[v] = true].
@@ -1906,17 +1930,17 @@ body.dark-mode .r4-language-select {
     } else if (method === 've') {
       const t0 = performance.now();
       post = inferVE();
-      meta = `Variable elimination: computed in ${(performance.now() - t0).toFixed(1)} ms. Same answer as enumeration; saves redundant work by caching intermediate factors.`;
+      meta = `Variable elimination gave an exact result in ${(performance.now() - t0).toFixed(1)} ms.`;
     } else if (method === 'lw') {
       const n = +$('nSamples').value;
       const t0 = performance.now();
       post = likelihoodWeighting(n);
-      meta = `Likelihood weighting, ${n.toLocaleString()} samples: ${(performance.now() - t0).toFixed(0)} ms. Each sample is weighted by P(evidence | parents); unlike Gibbs there's no burn-in and no rejected samples. Re-sample for a new RNG seed.`;
+      meta = `Weighted estimate from ${n.toLocaleString()} samples in ${(performance.now() - t0).toFixed(0)} ms.`;
     } else {
       const n = +$('nSamples').value;
       const t0 = performance.now();
       post = gibbs(n);
-      meta = `Gibbs sampling, ${n.toLocaleString()} samples: ${(performance.now() - t0).toFixed(0)} ms. Results are approximate.`;
+      meta = `Gibbs estimate from ${n.toLocaleString()} samples in ${(performance.now() - t0).toFixed(0)} ms.`;
     }
     renderPosteriors(post, meta);
   }
@@ -2115,7 +2139,7 @@ body.dark-mode .r4-language-select {
     params.set('net', currentPreset);
     params.set('ev', net.vars.map(enc).join(''));
     params.set('m', method);
-    const url = `${location.href.split(/[?#]/)[0]}?${params.toString()}`;
+    const url = `${location.href.split(/[?#]/)[0]}?lang=${document.documentElement.lang.slice(0, 2)}&${params.toString()}`;
     try {
       await navigator.clipboard.writeText(url);
       const btn = document.getElementById('shareLink');
@@ -2136,13 +2160,13 @@ body.dark-mode .r4-language-select {
   // Lesson tour. Five canonical scenarios spanning the three preset networks.
   const LESSON_TOUR = [
     { name: 'Burglary network: nothing observed',
-      description: "Prior beliefs only. P(Burglary) ≈ 0.001, P(Earthquake) ≈ 0.002, P(Alarm) ≈ 0.003. Everything is rare and roughly independent: this is the calm baseline.",
+      description: "No evidence: P(Burglary)=0.001, P(Earthquake)=0.002, P(Alarm)≈0.00252. Burglary and Earthquake are independent roots; other variables depend on their parents.",
       apply: () => { switchNet('burglary'); $('netSel').value = 'burglary'; setEv({}); } },
     { name: 'John calls → burglary belief jumps',
-      description: "Single neighbor reports. P(Burglary | J=T) jumps ~50× from prior. Evidence flows upward against the arrows: that's diagnostic reasoning.",
+      description: "John calls: P(Burglary | J=T)≈0.0163, about 16.3× its prior of 0.001. The observed effect provides diagnostic evidence about its cause.",
       apply: () => { switchNet('burglary'); $('netSel').value = 'burglary'; setEv({J: true}); } },
     { name: 'Both call → burglary belief soars',
-      description: "P(Burglary | J=T, M=T) ≈ 0.28. Two independent corroborating reports of an alarm push the posterior much higher than either alone.",
+      description: "P(Burglary | J=T, M=T)≈0.284. Calls are independent given Alarm, not overall. Both calls raise burglary belief more than either alone.",
       apply: () => { switchNet('burglary'); $('netSel').value = 'burglary'; setEv({J: true, M: true}); } },
     { name: 'Explaining away: earthquake observed',
       description: "Add E=T to the both-call evidence. P(Burglary) DROPS because the earthquake already explains the alarm. Two causes 'compete' to explain a common effect. This is the signature pattern that flat probabilistic reasoning can't capture.",
@@ -2229,40 +2253,35 @@ body.dark-mode .r4-language-select {
   }
   renderScenarioGallery();
 
-  // Worksheet/lab mode: 3 questions with instant ✓/✗ feedback.
-  // Bilingual feedback helper: ws{n}ok / ws{n}no with English inline fallback.
-  function wsMsg(key, en) {
-    const L = (document.documentElement.lang || 'en');
-    return (STRINGS[L] && STRINGS[L][key]) || en;
-  }
-  // MCQ: each question is graded by the selected radio's index, not typed text.
-  // `correct` is the index of the right option (language-agnostic). ok/no are the
-  // existing bilingual feedback keys, with an English inline fallback via wsMsg.
-  const WORKSHEET = [
-    { correct: 1,
-      ok:  ['ws1ok', "Correct. This is 'explaining away' (Pearl): the earthquake provides an alternative cause for the alarm, so P(Burglary) drops. Two causes compete to explain a common effect, even though they were independent before evidence."],
-      no:  ['ws1no', "Try 'down'. The earthquake already explains why the alarm sounded: burglary becomes less needed as an explanation."] },
-    { correct: 1,
-      ok:  ['ws2ok', "Right. Same explaining-away pattern. Wet=T raises P(Sprinkler) above prior. Then learning Rain=T explains the wet grass, so P(Sprinkler) drops back toward (but stays slightly above) prior."],
-      no:  ['ws2no', "Try 'lower than just wet'. Rain explains the wetness, so sprinkler is less needed."] },
-    { correct: 1,
-      ok:  ['ws3ok', "Correct. With 5000 samples, Gibbs converges to within ~0.01-0.05 of the exact answer. Re-sample a few times to see the variance: Monte Carlo error scales as 1/√N."],
-      no:  ['ws3no', "Try 'close but noisy'. Gibbs sampling approximates the posterior; more samples = less noise. 5000 is usually within ~0.05."] },
-  ];
-  WORKSHEET.forEach((q, i) => {
-    const n = i + 1;
-    $(`ws${n}btn`).addEventListener('click', () => {
-      const fb = $(`ws${n}fb`);
-      const picked = document.querySelector(`input[name="ws${n}"]:checked`);
-      if (!picked) {
-        fb.textContent = wsMsg('ws-pick', 'Pick an answer first.');
-        fb.style.color = 'var(--muted)';
-        return;
-      }
-      const ok = Number(picked.value) === q.correct;
-      const [key, en] = ok ? q.ok : q.no;
-      fb.textContent = (ok ? '✓ ' : '✗ ') + wsMsg(key, en);
-      fb.style.color = ok ? '#16a34a' : '#dc2626';
+  // Compare the option value, then render the localized feedback for that choice.
+  const worksheetAnswers = [1, 1, 1];
+  worksheetAnswers.forEach((answer, i) => {
+    const id = 'ws' + (i + 1);
+    const feedback = $(id + 'fb');
+    const nameVerdict = () => {
+      const mark = feedback.querySelector('[role=img]');
+      if (!mark) return;
+      const labels = {en:['Correct','Try again'], zh:['正确','请再试一次'],
+        vi:['Đúng','Hãy thử lại'], es:['Correcto','Inténtalo de nuevo']};
+      const lang = document.documentElement.lang.split('-')[0];
+      mark.setAttribute('aria-label', (labels[lang] || labels.en)[mark.textContent === '✓' ? 0 : 1]);
+    };
+    new MutationObserver(nameVerdict).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+    $(id).addEventListener('change', () => feedback.replaceChildren());
+    $(id + 'btn').addEventListener('click', () => {
+      const choice = $(id).querySelector('input:checked');
+      const correct = choice && Number(choice.value) === answer;
+      const key = choice ? id + (correct ? 'ok' : 'no') : 'ws-pick';
+      const message = document.createElement('span');
+      message.dataset.i18n = key;
+      const lang = document.documentElement.lang.split('-')[0];
+      message.textContent = (STRINGS[lang] || STRINGS.en)[key];
+      if (!choice) return feedback.replaceChildren(message);
+      const mark = document.createElement('span');
+      mark.setAttribute('role', 'img');
+      mark.textContent = correct ? '✓' : '✗';
+      feedback.replaceChildren(mark, ' ', message);
+      nameVerdict();
     });
   });
 })();
@@ -2820,8 +2839,8 @@ body.dark-mode .r4-language-select {
   }
   function restore(){
     const p=new URL(location.href).searchParams;restoring=true;
-    // Native links precede explicit scenarios and saved controls.
-    const nativeState=slug==='cnf-sat'&&p.has('f')||slug==='knn-classifier'&&['k','ds','task','metric','weight','scale','target'].some(k=>p.has(k));
+    // Keep native links.
+    const nativeState=({__proto__:null,'bayes-classifier':'prior,sens,spec,pop','cnf-sat':'f','knn-classifier':'k,ds,task,metric,weight,scale,target','neural-network':'ds,act,h1,h2,lr,feat',convolution:'layer,preset,kernel,learn,ltarget','q-learning-gridworld':'s,algo'}[slug])?.split(',').some(k=>p.has(k));
     const n=Number(p.get('scenario'));if(Number.isInteger(n)&&(p.has('scenario')||!nativeState))panels.explore.querySelector(`.scenario-card[data-scenario-index="${n}"] button`)?.click();
     applyState(decode(p.get('state')||''));
     if(p.get('featured')==='1')sig?.setAttribute('open','');
@@ -2837,15 +2856,24 @@ body.dark-mode .r4-language-select {
     if(!hasContent){details.filter(d=>modeFor(d)==='explore').forEach(d=>panels.explore.appendChild(d))}
   }
   setMode(active,false);ensureExploreContent();
-  setTimeout(()=>{refineCards();window.renderAppletKeyTerms?.();restore();renderModeChrome()},250);
+  setTimeout(()=>{
+    const fragment=location.hash;
+    let anchor=null;
+    try{anchor=fragment?document.getElementById(decodeURIComponent(fragment.slice(1))):null}catch{}
+    const aligned=anchor?.getClientRects().length&&Math.abs(anchor.getBoundingClientRect().top)<=1;
+    refineCards();window.renderAppletKeyTerms?.();restore();renderModeChrome();
+    // Keep an already-aligned fragment through this layout update, without
+    // redirecting a learner who has scrolled away or changing keyboard focus.
+    if(aligned&&anchor.isConnected&&location.hash===fragment)anchor.scrollIntoView({block:'start',behavior:'instant'});
+  },250);
   document.querySelectorAll('button[data-lang]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{setMode(active,false);refineCards();window.refreshLearnerContent?.();renderModeChrome();const u=new URL(location.href);u.searchParams.set('lang',routeLocale());history.replaceState(null,'',u)},25)));
 })();
 </script>
 
 <script id="applet-translation-completion">
 (() => {
-  const exact = {"Skip to applet controls":"跳到交互控件","▸ Show teacher notes (discussion prompts + curriculum)":"▸ 展开教师说明（讨论提示与课程联系）","▾ Hide teacher notes (discussion prompts + curriculum)":"▾ 收起教师说明（讨论提示与课程联系）","idle":"空闲","(empty)":"（空）","(no actions yet)":"（尚无动作）","exploring":"探索中","Bayesian network diagram":"贝叶斯网络图","Five variables: Burglary, Earthquake, Alarm, JohnCalls, MaryCalls: connected by directed edges. Drag nodes to rearrange. Tab through to access each variable.":"五个变量：入室盗窃、地震、警报、约翰来电和玛丽来电，由有向边连接。拖动节点可重新排列，使用 Tab 键可逐一访问变量。","Drag nodes to rearrange. Edges point from parent to child. Green = clamped TRUE, red = clamped FALSE.":"拖动节点可重新排列。箭头从父节点指向子节点。绿色表示固定为真，红色表示固定为假。","Drag nodes to rearrange. Edges flow parent → child. Green = clamped TRUE, red = clamped FALSE.":"拖动节点可重新排列。箭头从父节点指向子节点。绿色表示固定为真，红色表示固定为假。","unconditional":"无条件","Burglary":"入室盗窃","Earthquake":"地震","Alarm":"警报","JohnCalls":"John 来电","MaryCalls":"Mary 来电","(select X and Y, then click Check)":"（选择 X 和 Y，然后点击“检查”）"};
-  const rules = [["^Exact inference by enumeration: computed in ([0-9.]+) ms\\.$","枚举法精确推理：用时 $1 毫秒。"]].map(([source,target])=>[new RegExp(source),target]);
+  const exact = {"Number of samples for the next run":"下次运行的样本数","Skip to applet controls":"跳到交互控件","▸ Show teacher notes (discussion prompts + curriculum)":"▸ 展开教师说明（讨论提示与课程联系）","▾ Hide teacher notes (discussion prompts + curriculum)":"▾ 收起教师说明（讨论提示与课程联系）","idle":"空闲","(empty)":"（空）","(no actions yet)":"（尚无动作）","exploring":"探索中","Bayesian network diagram":"贝叶斯网络图","Five variables: Burglary, Earthquake, Alarm, JohnCalls, MaryCalls: connected by directed edges. Drag nodes to rearrange. Tab through to access each variable.":"五个变量：入室盗窃、地震、警报、约翰来电和玛丽来电，由有向边连接。拖动节点可重新排列，使用 Tab 键可逐一访问变量。","Drag nodes to rearrange. Edges point from parent to child. Green = clamped TRUE, red = clamped FALSE.":"拖动节点可重新排列。箭头从父节点指向子节点。绿色表示固定为真，红色表示固定为假。","Drag nodes to rearrange. Edges flow parent → child. Green = clamped TRUE, red = clamped FALSE.":"拖动节点可重新排列。箭头从父节点指向子节点。绿色表示固定为真，红色表示固定为假。","unconditional":"无条件","Burglary":"入室盗窃","Earthquake":"地震","Alarm":"警报","JohnCalls":"John 来电","MaryCalls":"Mary 来电","(select X and Y, then click Check)":"（选择 X 和 Y，然后点击“检查”）"};
+  const rules = [["^Variable elimination gave an exact result in ([0-9.]+) ms\\.$","变量消元得到精确结果，用时 $1 毫秒。"],["^Weighted estimate from (.+?) samples in ([0-9.]+) ms\\.$","加权估计使用了 $1 个样本，用时 $2 毫秒。"],["^Gibbs estimate from (.+?) samples in ([0-9.]+) ms\\.$","Gibbs 估计使用了 $1 个样本，用时 $2 毫秒。"],["^Exact inference by enumeration: computed in ([0-9.]+) ms\\.$","枚举法精确推理：用时 $1 毫秒。"]].map(([source,target])=>[new RegExp(source),target]);
   const currentLanguage=()=>((document.documentElement.lang||'en').startsWith('zh')?'zh':'en');
   const excluded=node=>node.parentElement && node.parentElement.closest('script,style,noscript,[data-essay-lang="en"]');
   const applyRule=text=>{
@@ -2888,7 +2916,7 @@ body.dark-mode .r4-language-select {
 <!-- suite-guided-challenge-v2:start -->
 <style>
 /* suite-guided-challenge-v2: diagnostic prediction-before-reveal layer */
-.suite-guided-shell{margin:0 0 14px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:color-mix(in srgb,var(--card) 96%,var(--accent));font-family:-apple-system,system-ui,sans-serif}.suite-guided-modebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.suite-guided-mode-label{font-size:.8rem;font-weight:750;color:var(--muted);margin-right:2px}.suite-guided-modebar button,.suite-guided-actions button,.suite-guided-reset,.suite-guided-transfer-wrap button{min-height:38px;padding:7px 11px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;font-size:.84rem;cursor:pointer}.suite-guided-modebar button[aria-pressed="true"],.suite-guided-actions button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:750}.suite-guided-panel{margin-top:12px;border-top:1px solid var(--border);padding-top:12px}.suite-guided-panel[hidden]{display:none!important}.suite-guided-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.suite-guided-heading strong{display:block;color:var(--accent);font-size:1rem}.suite-guided-heading p{margin:4px 0 0;color:var(--muted);font-size:.86rem;line-height:1.45;max-width:880px}.suite-guided-reset{white-space:nowrap}.suite-guided-status{margin:10px 0;padding:9px 11px;border-left:4px solid var(--accent);border-radius:7px;background:var(--soft);font-size:.84rem;color:var(--fg)}.suite-guided-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.suite-guided-field{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:.8rem;font-weight:650}.suite-guided-field input,.suite-guided-field select,.suite-guided-field textarea,.suite-guided-explain-wrap textarea{width:100%;padding:8px 9px;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--fg);font:inherit;font-size:.88rem}.suite-guided-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.suite-guided-actions button:disabled,.suite-guided-transfer-wrap button:disabled{opacity:.45;cursor:not-allowed}.suite-guided-hidden-note{margin-top:10px;padding:10px;border:1px dashed var(--border);border-radius:8px;color:var(--muted);font-size:.82rem}.suite-guided-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.suite-guided-comparison>div{padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--card)}.suite-guided-comparison strong{display:block;color:var(--accent);font-size:.8rem;margin-bottom:5px}.suite-guided-comparison pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--fg);font:inherit;font-size:.82rem}.suite-guided-explain-wrap{display:flex;flex-direction:column;gap:5px;margin-top:10px;color:var(--muted);font-size:.8rem;font-weight:700}.suite-guided-transfer-wrap{margin-top:10px;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--soft)}.suite-guided-transfer-wrap p{margin:0 0 8px;color:var(--muted);font-size:.82rem}.suite-guided-native>.guided-challenge{margin-top:0}.suite-guided-knn-extension{margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}[data-guided-concealed="1"]{visibility:hidden!important}@media(max-width:680px){.suite-guided-fields,.suite-guided-comparison{grid-template-columns:1fr}.suite-guided-heading{flex-direction:column}.suite-guided-reset{width:100%}.suite-guided-modebar button{flex:1 1 140px}}@media(prefers-reduced-motion:reduce){.suite-guided-shell *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+.suite-guided-shell{margin:0 0 14px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:color-mix(in srgb,var(--card) 96%,var(--accent));font-family:-apple-system,system-ui,sans-serif}.suite-guided-modebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.suite-guided-mode-label{font-size:.8rem;font-weight:750;color:var(--muted);margin-right:2px}.suite-guided-modebar button,.suite-guided-actions button,.suite-guided-reset,.suite-guided-transfer-wrap button{min-height:38px;padding:7px 11px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;font-size:.84rem;cursor:pointer}.suite-guided-modebar button[aria-pressed="true"],.suite-guided-actions button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:750}.suite-guided-panel{margin-top:12px;border-top:1px solid var(--border);padding-top:12px}.suite-guided-panel[hidden],.suite-guided-comparison[hidden],.suite-guided-explain-wrap[hidden]{display:none!important}.suite-guided-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.suite-guided-heading strong{display:block;color:var(--accent);font-size:1rem}.suite-guided-heading p{margin:4px 0 0;color:var(--muted);font-size:.86rem;line-height:1.45;max-width:880px}.suite-guided-reset{white-space:nowrap}.suite-guided-status{margin:10px 0;padding:9px 11px;border-left:4px solid var(--accent);border-radius:7px;background:var(--soft);font-size:.84rem;color:var(--fg)}.suite-guided-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.suite-guided-field{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:.8rem;font-weight:650}.suite-guided-field input,.suite-guided-field select,.suite-guided-field textarea,.suite-guided-explain-wrap textarea{width:100%;padding:8px 9px;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--fg);font:inherit;font-size:.88rem}.suite-guided-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.suite-guided-actions button:disabled,.suite-guided-transfer-wrap button:disabled{opacity:.45;cursor:not-allowed}.suite-guided-hidden-note{margin-top:10px;padding:10px;border:1px dashed var(--border);border-radius:8px;color:var(--muted);font-size:.82rem}.suite-guided-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.suite-guided-comparison>div{padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--card)}.suite-guided-comparison strong{display:block;color:var(--accent);font-size:.8rem;margin-bottom:5px}.suite-guided-comparison pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--fg);font:inherit;font-size:.82rem}.suite-guided-explain-wrap{display:flex;flex-direction:column;gap:5px;margin-top:10px;color:var(--muted);font-size:.8rem;font-weight:700}.suite-guided-transfer-wrap{margin-top:10px;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--soft)}.suite-guided-transfer-wrap p{margin:0 0 8px;color:var(--muted);font-size:.82rem}.suite-guided-native>.guided-challenge{margin-top:0}.suite-guided-knn-extension{margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}[data-guided-concealed="1"]{visibility:hidden!important}@media(max-width:680px){.suite-guided-fields,.suite-guided-comparison{grid-template-columns:1fr}.suite-guided-heading{flex-direction:column}.suite-guided-reset{width:100%}.suite-guided-modebar button{flex:1 1 140px}}@media(prefers-reduced-motion:reduce){.suite-guided-shell *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 </style>
 <script>
@@ -3161,6 +3189,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let mode = 'explore';
   let state = 'inactive';
+  let stateRevision = 0;
   let stateHistory = ['inactive'];
   let lockedPrediction = null;
   let actualSnapshot = '';
@@ -3220,6 +3249,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const explain = q('[data-guided-explanation]');
 
   function setState(next) {
+    stateRevision += 1;
     state = next;
     shell.dataset.guidedState = next;
     stateHistory.push(next);
@@ -3518,6 +3548,7 @@ document.addEventListener('DOMContentLoaded', () => {
       setState('reset');
       requestAnimationFrame(() => { if (state === 'reset') setState('inactive'); });
     } else {
+      stateRevision += 1;
       state = 'inactive'; shell.dataset.guidedState = state; q('.suite-guided-status').textContent = c().states.inactive;
     }
   }
@@ -3534,30 +3565,36 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   let knnNative = null, knnCompare = null, knnExplain = null, knnTransfer = null;
+  function clearKnnSurface() {
+    if (knnExplain) {
+      knnExplain.value = '';
+      knnExplain.closest('.suite-guided-explain-wrap').hidden = true;
+    }
+    if (knnTransfer) {
+      knnTransfer.disabled = true;
+      knnTransfer.closest('.suite-guided-transfer-wrap').hidden = true;
+    }
+    if (knnCompare) knnCompare.disabled = true;
+  }
+
   function inferKnnState() {
     if (!knnNative) return;
-    const result = document.querySelector('#guidedResult');
-    const lock = document.querySelector('#guidedLock');
-    const reveal = document.querySelector('#guidedReveal');
-    if (result && !result.hidden && result.textContent.trim()) {
-      if (state !== 'compared') setState('revealed');
-      if (knnCompare) knnCompare.disabled = false;
-    } else if (reveal && !reveal.disabled) {
-      setState('locked');
-    } else if (lock && !lock.disabled) {
-      setState('prediction-complete-unlocked');
+    const next = knnNative.dataset.knnGuidedState;
+    if (next === 'revealed') {
+      if (state !== 'compared' && state !== 'revealed') setState('revealed');
+      if (knnCompare) knnCompare.disabled = state === 'compared';
+    } else if (['inactive','awaiting-prediction','prediction-complete-unlocked','locked'].includes(next)) {
+      clearKnnSurface();
+      if (state !== next && !(state === 'reset' && next === 'inactive')) setState(next);
     }
   }
 
   function resetKnn(recordReset = true) {
     document.querySelector('#guidedReset')?.click();
-    if (knnExplain) knnExplain.value = '';
-    if (knnTransfer) knnTransfer.disabled = true;
-    if (knnCompare) knnCompare.disabled = true;
-    q('.suite-guided-explain-wrap').hidden = true; q('.suite-guided-transfer-wrap').hidden = true;
+    clearKnnSurface();
     if (recordReset) {
       setState('reset'); requestAnimationFrame(() => { if (state === 'reset') setState('inactive'); });
-    } else { state = 'inactive'; shell.dataset.guidedState = state; }
+    } else { stateRevision += 1; state = 'inactive'; shell.dataset.guidedState = state; }
   }
 
   function setupKnn() {
@@ -3579,12 +3616,11 @@ document.addEventListener('DOMContentLoaded', () => {
       knnTransfer.textContent = c().transfer;
     };
     renderKnnCopy(); document.querySelectorAll('button[data-lang]').forEach(button=>button.addEventListener('click',()=>setTimeout(renderKnnCopy,80)));
-    document.querySelector('#guidedStart')?.addEventListener('click', () => setTimeout(() => setState('awaiting-prediction'), 0));
-    document.querySelector('#guidedLock')?.addEventListener('click', () => setTimeout(inferKnnState, 0));
-    document.querySelector('#guidedReveal')?.addEventListener('click', () => setTimeout(inferKnnState, 0));
-    document.querySelector('#guidedReset')?.addEventListener('click', () => setTimeout(() => { if (state !== 'reset') setState('inactive'); }, 0));
+    ['#guidedStart','#guidedReset'].forEach(sel => document.querySelector(sel)?.addEventListener('click', () => {
+      clearKnnSurface(); inferKnnState();
+    }));
     const mo = new MutationObserver(inferKnnState);
-    ['#guidedLock','#guidedReveal','#guidedResult'].forEach(sel => { const el = document.querySelector(sel); if (el) mo.observe(el,{attributes:true,childList:true,subtree:true}); });
+    mo.observe(knnNative,{attributes:true,attributeFilter:['data-knn-guided-state']});
     knnCompare.addEventListener('click', () => {
       if (state !== 'revealed') return; knnCompare.disabled = true;
       extension.querySelector('.suite-guided-explain-wrap').hidden = false; extension.querySelector('.suite-guided-transfer-wrap').hidden = false;
@@ -3597,9 +3633,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const metric = document.querySelector('#metricSel');
       if (metric) { metric.value = metric.value === 'euclidean' ? 'manhattan' : 'euclidean'; metric.dispatchEvent(new Event('change',{bubbles:true})); }
       document.querySelector('#guidedStart')?.click();
-      knnExplain.value = ''; knnTransfer.disabled = true; knnCompare.disabled = true;
-      extension.querySelector('.suite-guided-explain-wrap').hidden = true; extension.querySelector('.suite-guided-transfer-wrap').hidden = true;
-      setState('awaiting-prediction');
+      clearKnnSurface(); inferKnnState();
     });
   }
 
@@ -3609,10 +3643,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('button[data-lang]').forEach(button => button.addEventListener('click', () => {
     const stateBeforeLanguageChange = state;
+    const revisionBeforeLanguageChange = stateRevision;
     const predictionBeforeLanguageChange = lockedPrediction ? JSON.parse(JSON.stringify(lockedPrediction)) : null;
     const liveFieldSnapshot = {};
     genericFieldElements().forEach(el => liveFieldSnapshot[el.dataset.guidedField] = el.value);
     setTimeout(() => {
+      // A learner action after the locale click owns the newer state. Repaint
+      // that state instead of resurrecting a reset or replacing a new answer.
+      if (stateRevision !== revisionBeforeLanguageChange) {
+        renderCopy();
+        if (slug === 'knn-classifier') inferKnnState();
+        return;
+      }
       state = stateBeforeLanguageChange;
       shell.dataset.guidedState = stateBeforeLanguageChange;
       if (predictionBeforeLanguageChange) lockedPrediction = predictionBeforeLanguageChange;
@@ -3674,11 +3716,11 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     "vi": {
       "title": "Bayesian Network | AI Playgrounds",
-      "description": "Sử dụng biểu đồ để kết nối một số sự kiện không chắc chắn.Thêm bằng chứng, cập nhật xác suất và quan sát xem một lời giải thích có thể làm giảm niềm tin vào một lời giải thích khác như thế nào."
+      "description": "Dùng đồ thị để liên kết các sự kiện chưa chắc chắn. Thêm bằng chứng và quan sát sự thay đổi của các xác suất. Khi nào một cách giải thích có thể làm giảm xác suất của một cách giải thích khác?"
     },
     "es": {
       "title": "Bayesian Network | AI Playgrounds",
-      "description": "Utilice una gráfica para conectar varios eventos inciertos.Agregue evidencia, actualice probabilidades y observe cómo una explicación puede reducir la creencia en otra explicación."
+      "description": "Usa un grafo para relacionar varios sucesos inciertos. Añade evidencia y observa cómo cambian las probabilidades. ¿Cuándo puede una explicación reducir la probabilidad de otra?"
     }
   },
   "vi": {
@@ -3774,7 +3816,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "[data-knn-guided-explain]": "[dữ liệu-knn-hướng dẫn-giải thích]",
       "[data-suite-mode=\"explore\"]": "[data-suite-mode=\"khám phá\"]",
       "[data-suite-mode=\"guided\"]": "[data-suite-mode=\"guided\"]",
-      "A Bayesian network represents a joint probability distribution with a directed acyclic graph. In the classic burglary network, burglary (B) and earthquake (E) can trigger an alarm (A), and John (J) and Mary (M) may call after hearing it. The graph and its conditional probability tables let you ask questions such as P(B | J): the probability of a burglary given that John called.": "Mạng Bayes biểu thị phân bố xác suất chung với biểu đồ chu kỳ có hướng.Trong mạng chống trộm cổ điển, vụ trộm (B) và trận động đất (E) có thể kích hoạt báo động (A), John (J) và Mary (M) có thể gọi sau khi nghe thấy.Biểu đồ và các bảng xác suất có điều kiện của nó cho phép bạn đặt các câu hỏi như P(B | J): xác suất xảy ra một vụ trộm nếu John đã gọi điện.",
+      "A Bayesian network represents a joint probability distribution with a directed acyclic graph. In the classic burglary network, burglary (B) and earthquake (E) can trigger an alarm (A), and John (J) and Mary (M) may call after hearing it. The graph and its conditional probability tables let you ask questions such as P(B | J): the probability of a burglary given that John called.": "Mạng Bayes biểu diễn một phân bố xác suất đồng thời bằng một đồ thị có hướng không chu trình. Trong mạng mô hình hóa vụ trộm kinh điển, vụ trộm (B) và động đất (E) có thể kích hoạt báo động (A), còn John (J) và Mary (M) có thể gọi sau khi nghe thấy báo động. Đồ thị và các bảng xác suất có điều kiện cho phép đặt những câu hỏi như P(B | J): xác suất xảy ra vụ trộm khi biết John đã gọi điện.",
       "A Bayesian network separates the structure of a problem from the numbers used to describe it. Learn the graph and table terms before reading the probability updates.": "Mạng Bayes tách cấu trúc của một vấn đề khỏi các con số được sử dụng để mô tả nó.Tìm hiểu các thuật ngữ biểu đồ và bảng trước khi đọc các cập nhật xác suất.",
       "A calculation that sums over all compatible hidden-variable assignments to obtain the posterior exactly.": "Một phép tính tổng hợp tất cả các phép gán biến ẩn tương thích để thu được giá trị sau một cách chính xác.",
       "A connected graph does not mean every variable always influences every other variable after evidence is observed.": "Biểu đồ được kết nối không có nghĩa là mọi biến luôn ảnh hưởng đến mọi biến khác sau khi quan sát được bằng chứng.",
@@ -3790,11 +3832,11 @@ document.addEventListener('DOMContentLoaded', () => {
       "Add E=T to the both-call evidence. P(Burglary) DROPS because the earthquake already explains the alarm. Two causes 'compete' to explain a common effect. This is the signature pattern that flat probabilistic reasoning can't capture.": "Thêm E=T vào bằng chứng của cả hai cuộc gọi.P(Trộm cắp) GIẢM vì trận động đất đã giải thích được cảnh báo.Hai nguyên nhân “cạnh tranh” để giải thích một hiệu ứng chung.Đây là mẫu chữ ký mà lý luận xác suất phẳng không thể nắm bắt được.",
       "Add earthquake evidence. Which posterior changes most, and why?": "Thêm bằng chứng về động đất. Xác suất hậu nghiệm nào thay đổi nhiều nhất, và vì sao?",
       "Alarm variable. Press Enter to cycle evidence: unset, true, false.": "Biến báo động.Nhấn Enter để xoay vòng bằng chứng: không đặt, đúng, sai.",
-      "An arrow points from a parent variable to a child whose probability table is conditioned on that parent. Here, the alarm table depends on burglary and earthquake, while each call table depends on the alarm. An arrow may be given a causal interpretation when the model and data justify it, but the mathematical role of the graph is to encode factorization and conditional independence.": "Một mũi tên chỉ từ biến cha mẹ tới biến con có bảng xác suất phụ thuộc vào biến cha mẹ đó.Ở đây, bảng báo động phụ thuộc vào vụ trộm và động đất, trong khi mỗi bảng gọi lại phụ thuộc vào báo động.Một mũi tên có thể được đưa ra cách giải thích nhân quả khi mô hình và dữ liệu chứng minh nó, nhưng vai trò toán học của đồ thị là mã hóa hệ số hóa và tính độc lập có điều kiện.",
+      "An arrow points from a parent variable to a child whose probability table is conditioned on that parent. Here, the alarm table depends on burglary and earthquake, while each call table depends on the alarm. An arrow may be given a causal interpretation when the model and data justify it, but the mathematical role of the graph is to encode factorization and conditional independence.": "Một mũi tên đi từ biến cha tới biến con có bảng xác suất lấy biến cha đó làm điều kiện. Ở đây, bảng xác suất báo động phụ thuộc vào vụ trộm và động đất, còn mỗi bảng xác suất cuộc gọi phụ thuộc vào báo động. Mũi tên có thể được diễn giải theo quan hệ nhân quả khi mô hình và dữ liệu cho phép, nhưng vai trò toán học của đồ thị là mã hóa sự phân tích thành tích và tính độc lập có điều kiện.",
       "An earthquake explains away a burglary": "Động đất giải thích được vụ trộm",
       "An exact match: Gibbs sampling computes the same posterior as enumeration.": "Kết quả khớp chính xác: Lấy mẫu Gibbs tính toán kết quả tương tự như phép liệt kê.",
       "Apply at least one scenario. Record the evidence and the posterior probabilities that changed most.": "Áp dụng ít nhất một kịch bản.Ghi lại bằng chứng và xác suất sau thay đổi nhiều nhất.",
-      "Approximate P(query | evidence) with Gibbs sampling. Scales to large networks but is noisy with few samples.": "P(truy vấn | bằng chứng) gần đúng với lấy mẫu Gibbs.Quy mô đến các mạng lớn nhưng ồn ào với ít mẫu.",
+      "Update one unobserved variable at a time using the current values of the others. Compare the estimate with enumeration.": "Cập nhật từng biến chưa quan sát dựa trên giá trị hiện tại của các biến còn lại. So sánh ước lượng với kết quả liệt kê.",
       "Approximate updated position of Centroid 1": "Vị trí cập nhật gần đúng của Centroid 1",
       "aria-hidden": "aria-ẩn",
       "aria-label": "nhãn aria",
@@ -3814,9 +3856,9 @@ document.addEventListener('DOMContentLoaded', () => {
       "Both call → burglary belief soars": "Cả hai gọi → niềm tin trộm cắp tăng cao",
       "Both John and Mary call. Strong evidence of an alarm.": "Cả John và Mary đều gọi.Bằng chứng mạnh mẽ về một báo động.",
       "Burglary 0.10% Earthquake 0.20% Alarm 0.25% JohnCalls 5.21% MaryCalls 1.17%": "Trộm cắp 0,10% Động đất 0,20% Báo động 0,25% JohnCalls 5,21% MaryCalls 1,17%",
-      "Burglary and earthquake are independent before evidence in this network. After observing their common effect, they become dependent: evidence for one cause can reduce belief in the other. This collider pattern is called explaining away.": "Vụ trộm và động đất là độc lập trước bằng chứng trong mạng lưới này.Sau khi quan sát tác động chung của chúng, chúng trở nên phụ thuộc: bằng chứng cho một nguyên nhân có thể làm giảm niềm tin vào nguyên nhân kia.Mô hình máy va chạm này được gọi là giải thích đi.",
-      "Burglary network, \"Both call\" evidence. Switch inference method from Exact to Gibbs sampling with 5000 samples. The posterior for P(Burglary) compared to Exact is:": "Mạng lưới trộm, bằng chứng \"Cả hai gọi\".Chuyển phương pháp suy luận từ lấy mẫu Exact sang Gibbs với 5000 mẫu.Phần sau của P(Burglary) so với Exact là:",
-      "Burglary network. Click \"John & Mary both call\". Note P(Burglary). Now click \"Both call + earthquake\". P(Burglary) goes:": "Mạng lưới trộm cắp.Nhấp vào \"John & Mary đều gọi\".Lưu ý P (Trộm cắp).Bây giờ bấm vào \"Cả hai cuộc gọi + trận động đất\".P(Trộm cắp) đi:",
+      "Burglary and earthquake are independent before evidence in this network. After observing their common effect, they become dependent: evidence for one cause can reduce belief in the other. This collider pattern is called explaining away.": "Trong mạng này, vụ trộm và động đất độc lập khi chưa có bằng chứng. Sau khi quan sát kết quả chung của chúng, chúng trở nên phụ thuộc: bằng chứng cho một nguyên nhân có thể làm giảm niềm tin vào nguyên nhân kia. Mẫu suy luận tại nút hội tụ (collider) này được gọi là hiệu ứng giải thích loại trừ (explaining away).",
+      "In the Burglary network, both people call. Compare Exact with 5,000 Gibbs samples. What kind of result does Gibbs give?": "Trong mạng báo trộm, cả hai người đều gọi. So sánh kết quả chính xác với 5.000 mẫu Gibbs. Lấy mẫu Gibbs cho loại kết quả nào?",
+      "John and Mary both call. Keep that evidence and add Earthquake = true. What happens to the probability of Burglary?": "John và Mary đều gọi. Giữ hai bằng chứng đó và thêm thông tin có động đất. Xác suất có trộm thay đổi thế nào?",
       "Burglary network: nothing observed": "Mạng lưới trộm: không quan sát thấy gì",
       "Burglary variable. Press Enter to cycle evidence: unset, true, false.": "Biến trộm.Nhấn Enter để xoay vòng bằng chứng: không đặt, đúng, sai. Nút",
       "button,input,select,textarea": ",nhập,chọn,vùng văn bản Nút",
@@ -3841,7 +3883,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "Clamp Earthquake = FALSE": "Kẹp động đất = FALSE",
       "Classify a frontier square before the move": "Phân loại ô biên giới trước khi di chuyển",
       "Clear all evidence and read the burglary, earthquake, alarm, and call probabilities.": "Xóa tất cả bằng chứng và đọc xác suất xảy ra vụ trộm, động đất, báo động và cuộc gọi.",
-      "Close but noisy: Gibbs approximates the posterior, and the estimate wobbles a bit each re-sample.": "Đóng nhưng ồn ào: Gibbs gần đúng với phần sau và ước tính dao động một chút sau mỗi lần lấy mẫu lại.",
+      "An estimate that can vary from run to run.": "Một ước lượng có thể thay đổi giữa các lần chạy.",
       "cnf-sat": "cnf-sat",
       "Comparison recorded. Explain any discrepancy before trying the transfer case.": "Đã ghi lại so sánh.Giải thích bất kỳ sự khác biệt nào trước khi thử trường hợp chuyển nhượng.",
       "Compute P(query | evidence) exactly by enumeration. Correct, but exponential in the number of unobserved variables.": "Tính P(truy vấn | bằng chứng) chính xác bằng cách liệt kê.Đúng, nhưng theo cấp số nhân về số lượng các biến không quan sát được.",
@@ -3850,8 +3892,8 @@ document.addEventListener('DOMContentLoaded', () => {
       "Conditionally independent": "Độc lập có điều kiện",
       "Copy a link that reopens the current settings in another browser.": "Sao chép liên kết mở lại cài đặt hiện tại trong trình duyệt khác.",
       "Copy an <iframe> snippet for embedding in an LMS. Strips header/essay so only the interactive area shows.": "Sao chép đoạn mã <iframe> để nhúng vào LMS.Loại bỏ tiêu đề/bài luận để chỉ hiển thị khu vực tương tác.",
-      "Correct. This is 'explaining away' (Pearl): the earthquake provides an alternative cause for the alarm, so P(Burglary) drops. Two causes compete to explain a common effect, even though they were independent before evidence.": "Đúng.Đây là 'giải thích' (Pearl): trận động đất cung cấp một nguyên nhân thay thế cho cảnh báo, do đó P (Trộm) giảm xuống.Hai nguyên nhân cạnh tranh nhau để giải thích một kết quả chung, mặc dù chúng độc lập trước bằng chứng.",
-      "Correct. With 5000 samples, Gibbs converges to within ~0.01-0.05 of the exact answer. Re-sample a few times to see the variance: Monte Carlo error scales as 1/√N.": "Đúng.Với 5000 mẫu, Gibbs hội tụ trong khoảng ~ 0,01-0,05 câu trả lời chính xác.Lấy mẫu lại một vài lần để xem phương sai: Sai số Monte Carlo có thang đo là 1/√N.",
+      "Both calls suggest the alarm sounded. An earthquake could explain that alarm, so the calls now provide less evidence for a burglary.": "Hai cuộc gọi gợi ý chuông đã reo. Động đất có thể giải thích tiếng chuông nên các cuộc gọi giờ ít ủng hộ giả thuyết có trộm hơn.",
+      "Gibbs sampling estimates the posterior from a sequence of dependent samples. Repeat the run and compare with Exact. A fixed sample count gives no fixed error guarantee.": "Lấy mẫu Gibbs ước lượng hậu nghiệm từ các mẫu phụ thuộc nhau. Chạy lại và so với kết quả chính xác. Số mẫu cố định không bảo đảm một mức sai số cụ thể.",
       "Could learning one cause make another cause less likely?": "Biết rằng một nguyên nhân đã xảy ra có thể làm xác suất của nguyên nhân khác giảm đi không?",
       "d-sep": "d-tháng 9",
       "D-separation": "Tách D",
@@ -3871,23 +3913,23 @@ document.addEventListener('DOMContentLoaded', () => {
       "Evidence: click T / F / ? per variable": "Bằng chứng: nhấn vào T/F/ ?mỗi biến",
       "Exact inference and Gibbs sampling": "Suy luận chính xác và lấy mẫu Gibbs",
       "Exact inference by enumeration: computed in 0.2 ms.": "Suy luận chính xác bằng cách liệt kê: được tính trong 0,2 mili giây.",
-      "Exact inference sums or eliminates the possible values of unobserved variables to normalize the posterior. Enumeration is easy in this five-variable network, but its worst-case work grows exponentially with the number and structure of variables. More efficient exact methods, such as variable elimination or junction-tree algorithms, exploit the graph structure but can still be expensive.": "Tổng suy luận chính xác hoặc loại bỏ các giá trị có thể có của các biến không quan sát được để chuẩn hóa hậu thế.Việc liệt kê rất dễ dàng trong mạng năm biến này, nhưng công việc trong trường hợp xấu nhất của nó sẽ tăng theo cấp số nhân với số lượng và cấu trúc của các biến.Các phương pháp chính xác hiệu quả hơn, chẳng hạn như thuật toán loại bỏ biến hoặc cây nối, khai thác cấu trúc đồ thị nhưng vẫn có thể tốn kém.",
+      "Exact inference sums or eliminates the possible values of unobserved variables to normalize the posterior. Enumeration is easy in this five-variable network, but its worst-case work grows exponentially with the number and structure of variables. More efficient exact methods, such as variable elimination or junction-tree algorithms, exploit the graph structure but can still be expensive.": "Suy luận chính xác thực hiện phép lấy tổng hoặc khử trên các giá trị có thể có của những biến chưa được quan sát để chuẩn hóa phân bố hậu nghiệm. Việc liệt kê rất dễ trong mạng năm biến này, nhưng khối lượng tính toán trong trường hợp xấu nhất tăng theo cấp số nhân theo số lượng và cấu trúc của các biến. Các phương pháp chính xác hiệu quả hơn, chẳng hạn như khử biến hoặc thuật toán cây nối, khai thác cấu trúc đồ thị nhưng vẫn có thể tốn kém.",
       "Expected comparison rule": "Quy tắc so sánh dự kiến",
       "Explain how the conditional probability tables create the calm baseline.": "Giải thích cách các bảng xác suất có điều kiện tạo ra đường cơ sở ổn định.",
-      "Explain how the observed earthquake already accounts for the alarm and calls.": "Giải thích tại sao trận động đất quan sát được lại là nguyên nhân dẫn đến cảnh báo và cuộc gọi.",
-      "Explain that the model treats the two call mechanisms as conditionally independent given Alarm, so observing both can jointly strengthen belief in Alarm.": "Giải thích rằng mô hình coi hai cơ chế cuộc gọi là Báo động độc lập có điều kiện, do đó, việc quan sát cả hai có thể cùng nhau củng cố niềm tin vào Báo thức.",
+      "Explain how the observed earthquake already accounts for the alarm and calls.": "Giải thích cách bằng chứng động đất đã cung cấp một lời giải thích cho báo động và các cuộc gọi.",
+      "Explain that the model treats the two call mechanisms as conditionally independent given Alarm, so observing both can jointly strengthen belief in Alarm.": "Giải thích rằng mô hình coi hai cơ chế gọi điện là độc lập có điều kiện khi biết trạng thái Báo động; vì vậy, quan sát cả hai cuộc gọi có thể cùng củng cố niềm tin rằng Báo động đã xảy ra.",
       "Explain why a possible effect can provide diagnostic evidence about its cause.": "Giải thích tại sao một tác động có thể cung cấp bằng chứng chẩn đoán về nguyên nhân của nó.",
       "Explain why the two causes compete to explain the same wet grass.": "Giải thích vì sao hai nguyên nhân cạnh tranh giải thích cùng một cỏ ướt.",
       "Explaining away: earthquake observed": "Giải thích: đã quan sát thấy trận động đất",
       "Five variables: Burglary, Earthquake, Alarm, JohnCalls, MaryCalls: connected by directed edges. Drag nodes to rearrange. Tab through to access each variable.": "Năm biến: Trộm, Động đất, Báo động, JohnCalls, MaryCalls: được kết nối bằng các cạnh có hướng.Kéo các nút để sắp xếp lại.Tab qua để truy cập từng biến.",
       "For the prepared population, predict the true-positive and false-positive counts before the posterior probability is revealed.": "Đối với nhóm dân số đã chuẩn bị, hãy dự đoán số lượng dương tính thật và dương tính giả trước khi xác suất sau được tiết lộ.",
-      "Gibbs sampling approximates the posterior by repeatedly resampling one unobserved variable from its conditional distribution given the current values of the others. More samples usually reduce visible sampling noise, although successive samples are correlated and convergence depends on the model. A finite sample is an estimate, not an exact answer.": "Việc lấy mẫu Gibbs xấp xỉ kết quả sau bằng cách liên tục lấy mẫu lại một biến không được quan sát từ phân bố có điều kiện của nó dựa trên các giá trị hiện tại của các biến khác.Nhiều mẫu hơn thường làm giảm nhiễu lấy mẫu nhìn thấy được, mặc dù các mẫu liên tiếp có tương quan và độ hội tụ phụ thuộc vào mô hình.Mẫu hữu hạn là ước tính chứ không phải là câu trả lời chính xác.",
+      "Gibbs sampling approximates the posterior by repeatedly resampling one unobserved variable from its conditional distribution given the current values of the others. More samples usually reduce visible sampling noise, although successive samples are correlated and convergence depends on the model. A finite sample is an estimate, not an exact answer.": "Lấy mẫu Gibbs xấp xỉ phân bố hậu nghiệm bằng cách liên tục lấy mẫu lại một biến chưa được quan sát từ phân bố có điều kiện của nó khi biết các giá trị hiện tại của những biến còn lại. Nhiều mẫu hơn thường làm giảm nhiễu lấy mẫu có thể thấy được, mặc dù các mẫu liên tiếp có tương quan và sự hội tụ phụ thuộc vào mô hình. Một tập mẫu hữu hạn cho một ước tính, không phải câu trả lời chính xác.",
       "Higher than with wet grass alone: two confirmed causes stack up.": "Cao hơn so với chỉ cỏ ướt: có hai nguyên nhân được xác nhận chồng lên nhau.",
       "hill-climbing": "leo đồi",
       "How can adding evidence make a hypothesis less likely?": "Làm cách nào việc thêm bằng chứng có thể khiến giả thuyết ít có khả năng xảy ra hơn?",
       "How can evidence travel against the direction of an arrow?": "Làm thế nào bằng chứng có thể đi ngược hướng mũi tên?",
       "How did the graph structure make one variable evidence for another?": "Cấu trúc biểu đồ tạo ra một biến bằng chứng cho một biến khác như thế nào?",
-      "How does explaining away appear in a different network?": "Làm thế nào để giải thích xuất hiện ở một mạng khác?",
+      "How does explaining away appear in a different network?": "Hiện tượng một nguyên nhân làm giảm xác suất của nguyên nhân còn lại khi đã biết kết quả xuất hiện như thế nào trong một mạng khác?",
       "If an alarm sounds, which possible causes become more likely?": "Nếu cảnh báo kêu, nguyên nhân nào có nhiều khả năng xảy ra hơn?",
       "Inference recomputes beliefs by combining local conditional tables with the evidence.": "Suy luận tính toán lại niềm tin bằng cách kết hợp các bảng điều kiện cục bộ với bằng chứng.",
       "Inspect the revealed visual result.": "Kiểm tra kết quả trực quan được hiển thị.",
@@ -3900,9 +3942,9 @@ document.addEventListener('DOMContentLoaded', () => {
       "KNN neighbor prediction challenge": "Thử thách dự đoán hàng xóm KNN",
       "KNN 邻居预测挑战": "KNN 邻居预测挑战",
       "knn-classifier": "phân loại knn",
-      "Larger Bayesian networks may learn their probability tables or even parts of their structure from data. Practical inference can use variable elimination, belief propagation, Monte Carlo methods, or variational approximations. This applet isolates the central idea: a graph specifies how a joint distribution factors, and evidence changes beliefs throughout that structure.": "Mạng Bayesian lớn hơn có thể tìm hiểu các bảng xác suất hoặc thậm chí các phần cấu trúc của chúng từ dữ liệu.Suy luận thực tế có thể sử dụng phương pháp loại bỏ biến, truyền bá niềm tin, phương pháp Monte Carlo hoặc xấp xỉ biến phân.Applet này tách biệt ý tưởng trung tâm: một biểu đồ chỉ rõ cách thức các yếu tố phân phối chung và bằng chứng thay đổi niềm tin trong toàn bộ cấu trúc đó.",
+      "Larger Bayesian networks may learn their probability tables or even parts of their structure from data. Practical inference can use variable elimination, belief propagation, Monte Carlo methods, or variational approximations. This applet isolates the central idea: a graph specifies how a joint distribution factors, and evidence changes beliefs throughout that structure.": "Các mạng Bayes lớn hơn có thể học các bảng xác suất hoặc thậm chí một phần cấu trúc của chúng từ dữ liệu. Suy luận trong thực tế có thể dùng khử biến, lan truyền niềm tin, các phương pháp Monte Carlo hoặc xấp xỉ biến phân. Applet này tách riêng ý tưởng cốt lõi: đồ thị xác định cách phân bố đồng thời được phân tích thành tích, còn bằng chứng làm thay đổi niềm tin trong toàn bộ cấu trúc đó.",
       "Learning of an earthquake LOWERS your belief in a burglary: even though the two are independent without evidence. That's \"explaining away,\" and it's visible here in one slider.": "Biết về một trận động đất làm giảm niềm tin của bạn vào một vụ trộm: mặc dù cả hai đều độc lập mà không có bằng chứng.Đó là \"giải thích\" và nó hiển thị ở đây trong một thanh trượt.",
-      "Likelihood weighting: sample non-evidence variables in topological order; weight each sample by Π P(evidence_i | parents_i). Unlike Gibbs, samples never get rejected and there's no burn-in. Often more sample-efficient than Gibbs on rare evidence.": "Trọng số khả năng: lấy mẫu các biến không bằng chứng theo thứ tự tôpô;cân mỗi mẫu bằng Π P(evidence_i | parent_i).Không giống như Gibbs, các mẫu không bao giờ bị từ chối và không có hiện tượng burn-in.Thường có hiệu quả mẫu cao hơn Gibbs trên bằng chứng hiếm.",
+      "Keep the evidence fixed. Sample the other variables and weight each sample by the product of the probabilities of the observed values given their parents.": "Giữ nguyên bằng chứng và lấy mẫu các biến còn lại. Trọng số của mỗi mẫu là tích các xác suất của từng giá trị đã quan sát khi biết giá trị của các nút cha tương ứng.",
       "Literal, branch, or contradiction source": "Nguồn theo nghĩa đen, nhánh hoặc mâu thuẫn",
       "Logan M. Dixon ·": "Logan M. Dixon ·",
       "Lower than with just wet grass: rain explains the wet grass, so the sprinkler is less needed.": "Thấp hơn so với chỉ cỏ ướt: mưa giải thích cho cỏ ướt nên ít cần phun nước hơn.",
@@ -3913,7 +3955,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "Memory or tabu status changes the choice": "Trạng thái bộ nhớ hoặc tabu thay đổi lựa chọn",
       "Model relation: conditioning on the common effect Alarm makes Burglary and Earthquake dependent; this is explaining away.": "Mối quan hệ mô hình: điều hòa theo hiệu ứng chung Báo động khiến cho Chống trộm và Động đất phụ thuộc;điều này đang giải thích đi.",
       "Model relation: JohnCalls and MaryCalls are conditionally independent given Alarm.": "Mối quan hệ mô hình: JohnCalls và MaryCalls độc lập có điều kiện với Cảnh báo.",
-      "More samples = less noisy estimate but slower.": "Nhiều mẫu hơn = ước tính ít nhiễu hơn nhưng chậm hơn.",
+      "Set the sample count for the next run. More samples can reduce variation but take more time.": "Đặt số mẫu cho lần chạy tiếp theo. Nhiều mẫu hơn có thể giảm dao động nhưng cần thêm thời gian.",
       "Name a real situation where one explanation can lower the probability of another explanation.": "Đặt tên cho một tình huống thực tế trong đó một lời giải thích có thể làm giảm khả năng xảy ra lời giải thích khác.",
       "Network: Burglary (AIMA, 5 vars) Inference metadata: Exact inference by enumeration: computed in 0.2 ms. Posteriors: Burglary 0.10% Earthquake 0.20% Alarm 0.25% JohnCalls 5.21% MaryCalls 1.17% D-separation: (select X and Y, then click Check)": "Mạng: Trộm cắp (AIMA, 5 vars) Siêu dữ liệu suy luận: Suy luận chính xác theo bảng liệt kê: được tính trong 0,2 mili giây.Phía sau: Trộm 0,10% Động đất 0,20% Báo động 0,25% JohnCalls 5,21% MaryCalls 1,17% D-tách: (chọn X và Y, sau đó bấm Kiểm tra)",
       "Network: Burglary (AIMA, 5 vars) Samples: 5,000 Inference metadata: Exact inference by enumeration: computed in 0.2 ms. Posteriors: Burglary 0.10% Earthquake 0.20% Alarm 0.25% JohnCalls 5.21% MaryCalls 1.17% D-separation result: (select X and Y, then click Check)": "Mạng: Trộm cắp (AIMA, 5 vars) Mẫu: 5.000 Siêu dữ liệu suy luận: Suy luận chính xác theo bảng liệt kê: được tính trong 0,2 mili giây.Phía sau: Trộm 0,10% Động đất 0,20% Báo động 0,25% JohnCalls 5,21% MaryCalls 1,17% Kết quả phân tách D: (chọn X và Y rồi bấm Kiểm tra)",
@@ -3921,11 +3963,11 @@ document.addEventListener('DOMContentLoaded', () => {
       "Next frontier state or coordinate": "Trạng thái hoặc tọa độ biên giới tiếp theo",
       "No improving move is accepted": "Không chấp nhận động thái cải thiện nào",
       "Not enough information yet": "Chưa đủ thông tin",
-      "Number of Gibbs sampling iterations": "Số lần lặp lấy mẫu Gibbs",
+      "Number of samples for the next run": "Số mẫu cho lần chạy tiếp theo",
       "Observe John calling, then observe both calls. Why does the second call add evidence?": "Quan sát John gọi, rồi quan sát cả hai cuộc gọi. Vì sao cuộc gọi thứ hai cung cấp thêm bằng chứng?",
       "Observed variables are fixed, so uncertainty shifts to the variables still hidden.": "Các biến được quan sát là cố định, do đó, sự không chắc chắn sẽ chuyển sang các biến vẫn bị ẩn.",
       "One phone call changes burglary belief": "Một cuộc điện thoại thay đổi niềm tin về vụ trộm",
-      "P(Burglary | J=T, M=T) ≈ 0.28. Two independent corroborating reports of an alarm push the posterior much higher than either alone.": "P(Vụ trộm | J=T, M=T) ≈ 0,28.Hai báo cáo chứng thực độc lập về một báo động đã đẩy phần sau lên cao hơn nhiều so với một trong hai.",
+      "P(Burglary | J=T, M=T)≈0.284. Calls are independent given Alarm, not overall. Both calls raise burglary belief more than either alone.": "P(Trộm | J=T, M=T)≈0,284. Hai cuộc gọi độc lập có điều kiện khi biết Báo động, không độc lập vô điều kiện. Cả hai cuộc gọi làm tăng xác suất hậu nghiệm của vụ trộm hơn từng cuộc gọi riêng.",
       "Pick a scenario, predict what should happen, then apply it and compare the result with your prediction.": "Chọn một kịch bản, dự đoán điều gì sẽ xảy ra, sau đó áp dụng kịch bản đó và so sánh kết quả với dự đoán của bạn.",
       "Pick two variables and click \"Check\". The algorithm runs Bayes-Ball on the DAG using the current evidence as the conditioning set. Two variables are independent (d-separated) when no active path connects them.": "Chọn hai biến và nhấp vào \"Kiểm tra\".Thuật toán chạy Bayes-Ball trên DAG bằng cách sử dụng bằng chứng hiện tại làm tập điều kiện.Hai biến độc lập (được phân tách bằng d) khi không có đường dẫn hoạt động nào kết nối chúng.",
       "Post-exploration prompts:": "Lời nhắc sau khám phá:",
@@ -3940,7 +3982,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "Predict the next frontier move": "Dự đoán bước đi tiếp theo của biên giới",
       "Predict the next move outcome": "Dự đoán kết quả nước đi tiếp theo",
       "Predict the representational change": "Dự đoán sự thay đổi mang tính đại diện",
-      "Predict train versus validation movement": "Dự đoán chuyển động của đoàn tàu so với xác nhận",
+      "Predict train versus validation movement": "Dự đoán sự thay đổi của sai số huấn luyện và sai số kiểm định",
       "Predict what will happen to the sprinkler probability after rain is confirmed.": "Dự đoán điều gì sẽ xảy ra với xác suất phun nước sau khi mưa được xác nhận.",
       "Predict whether the burglary probability will rise a little or by many times.": "Dự đoán xác suất trộm cắp sẽ tăng lên ít hay nhiều lần.",
       "Predict whether the second report will add weak or strong evidence.": "Dự đoán liệu báo cáo thứ hai sẽ bổ sung bằng chứng yếu hay mạnh.",
@@ -3958,25 +4000,28 @@ document.addEventListener('DOMContentLoaded', () => {
       "Prediction complete. Lock it before the result can be revealed.": "Dự đoán hoàn tất.Khóa nó trước khi kết quả có thể được tiết lộ.",
       "Prediction locked and immutable. The underlying applet step has run while the result remains hidden.": "Dự đoán bị khóa và không thể thay đổi.Bước applet cơ bản đã chạy trong khi kết quả vẫn bị ẩn.",
       "prediction-complete-unlocked": "dự đoán-hoàn thành-mở khóa",
-      "Prior beliefs only. P(Burglary) ≈ 0.001, P(Earthquake) ≈ 0.002, P(Alarm) ≈ 0.003. Everything is rare and roughly independent: this is the calm baseline.": "Chỉ những niềm tin trước đây.P(Trộm cắp) ≈ 0,001, P(Động đất) ≈ 0,002, P(Báo động) ≈ 0,003.Mọi thứ đều hiếm hoi và gần như độc lập: đây là đường cơ sở bình tĩnh.",
+      "No evidence: P(Burglary)=0.001, P(Earthquake)=0.002, P(Alarm)≈0.00252. Burglary and Earthquake are independent roots; other variables depend on their parents.": "Chưa có bằng chứng: P(Trộm)=0,001, P(Động đất)=0,002, P(Báo động)≈0,00252. Trộm và Động đất là hai nút gốc độc lập; các biến khác phụ thuộc vào nút cha.",
       "q-learning-gridworld": "q-learning-gridworld",
       "Raise the burglary prior in the table. Which conclusions change because the prior changed rather than because the evidence changed?": "Tăng xác suất tiên nghiệm của vụ trộm trong bảng. Những kết luận nào thay đổi do tiên nghiệm thay đổi, chứ không phải do bằng chứng thay đổi?",
-      "Re-run Gibbs with a different random seed.": "Chạy lại Gibbs với một hạt giống ngẫu nhiên khác.",
+      "Run the selected method again with fresh samples.": "Chạy lại phương pháp đã chọn với các mẫu mới.",
       "Reduced motion and non-visual support": "Giảm chuyển động và hỗ trợ không trực quan",
       "Reduced-motion settings are honored where possible. The current state is also available as text, so the main result does not depend only on color, animation, or spatial position.": "Cài đặt giảm chuyển động được tôn trọng nếu có thể.Trạng thái hiện tại cũng có sẵn dưới dạng văn bản, vì vậy kết quả chính không chỉ phụ thuộc vào màu sắc, hoạt ảnh hoặc vị trí không gian.",
       "Reset CPTs to AIMA defaults and clear all evidence.": "Đặt lại CPT về mặc định AIMA và xóa mọi bằng chứng.",
-      "Right. Same explaining-away pattern. Wet=T raises P(Sprinkler) above prior. Then learning Rain=T explains the wet grass, so P(Sprinkler) drops back toward (but stays slightly above) prior.": "Đúng rồi.Mô hình giải thích tương tự.Wet=T tăng P(Sprinkler) lên trên mức trước đó.Sau đó học Rain=T giải thích về cỏ ướt, do đó P(Sprinkler) lùi về phía trước (nhưng vẫn ở trên một chút).",
+      "Wet grass makes the sprinkler plausible. Knowing it rained gives another explanation, so the estimated probability that the sprinkler ran drops in this network.": "Cỏ ướt gợi ý vòi tưới đã bật. Mưa cũng giải thích được điều đó, nên trong mạng này xác suất ước lượng vòi tưới đã bật giảm.",
       "Run Gibbs sampling several times at 1,000 samples, then at 50,000. Separate sampling variation from a change in the underlying model.": "Chạy lấy mẫu Gibbs nhiều lần với 1.000 mẫu, rồi với 50.000 mẫu. Phân biệt biến động do lấy mẫu với thay đổi của mô hình bên dưới.",
       "Scenario 1: Start from the prior probabilities": "Kịch bản 1: Bắt đầu từ xác suất trước đó",
       "Scenario 2: One phone call changes burglary belief": "Kịch bản 2: Một cuộc điện thoại làm thay đổi niềm tin về vụ trộm",
-      "Scenario 3: Two reports are conditionally independent given the alarm": "Kịch bản 3: Hai báo cáo độc lập có điều kiện với cảnh báo",
-      "Scenario 4: An earthquake explains away a burglary": "Kịch bản 4: Động đất giải thích được vụ trộm",
+      "Scenario 3: Two reports are conditionally independent given the alarm": "Kịch bản 3: Hai cuộc gọi độc lập có điều kiện khi biết trạng thái Báo động",
+      "Scenario 4: An earthquake explains away a burglary": "Kịch bản 4: Bằng chứng động đất làm giảm xác suất giả thuyết trộm",
       "Scenario 5: Wet grass has two possible causes": "Kịch bản 5: Cỏ ướt có hai nguyên nhân có thể xảy ra",
       "search-pathfinding": "tìm đường dẫn tìm kiếm",
       "Set both John and Mary calls to true while leaving the possible causes unobserved.": "Đặt cả lệnh gọi John và Mary thành true trong khi không quan sát các nguyên nhân có thể xảy ra.",
       "Set evidence, compare posteriors, then explain how conditional dependence and explaining away changed the inference.": "Đặt bằng chứng, so sánh hậu nghiệm, sau đó giải thích sự phụ thuộc có điều kiện và giải thích đã thay đổi suy luận như thế nào.",
-      "Set John calls to true, then compare the burglary posterior with its prior probability.": "Đặt lệnh gọi John thành true, sau đó so sánh hậu quả của vụ trộm với xác suất trước đó.",
-      "Single neighbor reports. P(Burglary | J=T) jumps ~50× from prior. Evidence flows upward against the arrows: that's diagnostic reasoning.": "Báo cáo hàng xóm duy nhất.P(Trộm | J=T) nhảy ~50× so với trước đó.Bằng chứng đi ngược chiều mũi tên: đó là lý luận mang tính chẩn đoán.",
+      "Set John calls to true, then compare the burglary posterior with its prior probability.": "Đặt bằng chứng “John gọi điện” thành đúng, rồi so sánh xác suất hậu nghiệm của vụ trộm với xác suất tiên nghiệm.",
+      "Step": "Bước",
+      "← Prev": "← Trước",
+      "Next →": "Tiếp →",
+      "John calls: P(Burglary | J=T)≈0.0163, about 16.3× its prior of 0.001. The observed effect provides diagnostic evidence about its cause.": "John gọi điện: P(Trộm | J=T)≈0,0163, gấp khoảng 16,3 lần xác suất tiên nghiệm 0,001. Quan sát kết quả cung cấp bằng chứng chẩn đoán về nguyên nhân.",
       "Sprinkler (Pearl, 4 vars)": "Bình phun nước (Ngọc trai, 4 bình)",
       "Sprinkler: wet grass, two possible causes": "Máy phun nước: cỏ ướt, có 2 nguyên nhân có thể xảy ra",
       "Start featured experiment": "Bắt đầu thử nghiệm nổi bật",
@@ -4019,7 +4064,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "suite-guided-transfer-wrap": "bộ-hướng dẫn-chuyển-quấn",
       "Switch between classic Bayesian networks. Each has its own variables, parents, and conditional probability tables.": "Chuyển đổi giữa các mạng Bayesian cổ điển.Mỗi cái có các biến, cha mẹ và bảng xác suất có điều kiện riêng.",
       "Switch to Pearl's sprinkler network. Set W=T (wet grass). Both Rain and Sprinkler are plausible. Now also clamp Rain=T: Sprinkler's probability drops. Same explaining-away pattern in a different domain.": "Chuyển sang mạng lưới phun nước của Pearl.Đặt W=T (cỏ ướt).Cả Rain và Sprinkler đều hợp lý.Bây giờ cũng kẹp Rain=T: Xác suất của Sprinkler giảm xuống.Mô hình giải thích tương tự trong một miền khác.",
-      "Switch to Sprinkler network. Set Wet=T. Now ALSO set Rain=T. P(Sprinkler=T) is:": "Chuyển sang mạng Sprinkler.Đặt Ướt=T.Bây giờ CŨNG đặt Rain=T.P(Tưới nước=T) là:",
+      "In the Sprinkler network, set Wet to true. Then add Rain = true. How does the probability that the sprinkler ran change?": "Trong mạng vòi tưới, đặt cỏ ướt là đúng. Sau đó thêm thông tin có mưa. Xác suất vòi tưới đã bật thay đổi thế nào?",
       "Switch to the sprinkler network, observe wet grass, then add evidence that it rained.": "Chuyển sang mạng phun nước, quan sát cỏ ướt, sau đó thêm bằng chứng cho thấy trời đang mưa.",
       "Terms used in this explanation": "Các thuật ngữ được sử dụng trong phần giải thích này",
       "Text and keyboard support": "Hỗ trợ văn bản và bàn phím",
@@ -4030,14 +4075,14 @@ document.addEventListener('DOMContentLoaded', () => {
       "The input image and kernel stay visible. Before the output is revealed, predict the value of the center output cell and list the input-by-kernel products that contribute to its multiply-and-sum.": "Hình ảnh đầu vào và hạt nhân vẫn hiển thị.Trước khi đầu ra được tiết lộ, hãy dự đoán giá trị của ô đầu ra ở giữa và liệt kê các sản phẩm đầu vào theo hạt nhân góp phần vào phép nhân và tổng của nó.",
       "The prepared applet step is unavailable. Reset the challenge instead of revealing a fabricated result.": "Bước applet đã chuẩn bị không khả dụng.Đặt lại thử thách thay vì tiết lộ kết quả bịa đặt.",
       "The relevant result is hidden until you lock a prediction and reveal it.": "Kết quả liên quan bị ẩn cho đến khi bạn khóa dự đoán và hiển thị dự đoán đó.",
-      "The safe rule is the local Markov property: given its parents, a node is conditionally independent of its non-descendants. A missing arrow by itself does not prove that two arbitrary variables are independent; the conclusion depends on the full graph and on which variables are observed.": "Quy tắc an toàn là thuộc tính Markov cục bộ: với cha mẹ của nó, một nút có điều kiện độc lập với các nút không phải là con cháu của nó.Bản thân một mũi tên bị thiếu không chứng minh được rằng hai biến tùy ý là độc lập;kết luận phụ thuộc vào biểu đồ đầy đủ và các biến được quan sát.",
+      "The safe rule is the local Markov property: given its parents, a node is conditionally independent of its non-descendants. A missing arrow by itself does not prove that two arbitrary variables are independent; the conclusion depends on the full graph and on which variables are observed.": "Quy tắc đáng tin cậy là tính chất Markov cục bộ: khi đã biết các nút cha, một nút độc lập có điều kiện với các nút không phải hậu duệ của nó. Việc thiếu một mũi tên tự nó không chứng minh rằng hai biến tùy ý độc lập; kết luận phụ thuộc vào toàn bộ đồ thị và vào những biến đã được quan sát.",
       "The visual region is focusable and described by the state summary below.": "Vùng trực quan có thể lấy tiêu điểm và được mô tả bằng phần tóm tắt trạng thái bên dưới.",
       "Toggle dark / light theme (saved across all playgrounds).": "Chuyển đổi chủ đề tối / sáng (được lưu trên tất cả các sân chơi).",
       "Toggle dark or light theme": "Chuyển đổi chủ đề tối hoặc sáng",
       "Transfer: change the closeness rule and predict the neighbors again.": "Chuyển: thay đổi quy tắc gần và dự đoán lại các hàng xóm.",
-      "Try 'close but noisy'. Gibbs sampling approximates the posterior; more samples = less noise. 5000 is usually within ~0.05.": "Hãy thử 'gần nhưng ồn ào'.Lấy mẫu Gibbs gần đúng với phần sau;nhiều mẫu hơn = ít tiếng ồn hơn.5000 thường nằm trong khoảng ~ 0,05.",
-      "Try 'down'. The earthquake already explains why the alarm sounded: burglary becomes less needed as an explanation.": "Hãy thử 'xuống'.Trận động đất đã giải thích tại sao chuông báo động vang lên: vụ trộm không còn cần thiết để giải thích nữa.",
-      "Try 'lower than just wet'. Rain explains the wetness, so sprinkler is less needed.": "Hãy thử 'thấp hơn chỉ ướt'.Mưa giải thích cho sự ẩm ướt nên ít cần phun nước hơn.",
+      "Leave the evidence alone and sample twice. Which method uses random draws?": "Giữ nguyên bằng chứng và lấy mẫu hai lần. Phương pháp nào dùng phép lấy mẫu ngẫu nhiên?",
+      "Keep both calls as evidence. What else could have triggered the alarm?": "Giữ cả hai cuộc gọi làm bằng chứng. Còn điều gì có thể kích hoạt chuông báo?",
+      "The grass is already known to be wet. How much additional evidence is there for a sprinkler if you also know it rained?": "Bạn đã biết cỏ ướt. Nếu còn biết trời đã mưa, cỏ ướt cho thêm bao nhiêu bằng chứng về vòi tưới?",
       "Two reports are conditionally independent given the alarm": "Hai báo cáo độc lập có điều kiện đưa ra cảnh báo",
       "Unchanged: once the grass is wet, learning about rain tells you nothing about the sprinkler.": "Không thay đổi: khi cỏ ướt, việc tìm hiểu về mưa sẽ không cho bạn biết gì về vòi phun nước.",
       "Unobserved: let inference compute Alarm": "Không quan sát được: hãy tính toán suy luận Báo động",
@@ -4046,13 +4091,13 @@ document.addEventListener('DOMContentLoaded', () => {
       "Unobserved: let inference compute JohnCalls": "Không quan sát được: hãy suy luận tính toán JohnCalls",
       "Unobserved: let inference compute MaryCalls": "Không quan sát được: hãy suy luận tính toán MaryCalls",
       "Up: a second alarm cause makes a burglary even more likely.": "Lên: nguyên nhân báo động thứ hai khiến khả năng xảy ra vụ trộm càng cao hơn.",
-      "Use a graph to connect several uncertain events. Add evidence, update probabilities, and observe how one explanation can reduce belief in another explanation.": "Sử dụng biểu đồ để kết nối một số sự kiện không chắc chắn.Thêm bằng chứng, cập nhật xác suất và quan sát xem một lời giải thích có thể làm giảm niềm tin vào một lời giải thích khác như thế nào.",
+      "Use a graph to connect several uncertain events. Add evidence, update probabilities, and observe how one explanation can reduce belief in another explanation.": "Dùng đồ thị để liên kết các sự kiện chưa chắc chắn. Thêm bằng chứng và quan sát sự thay đổi của các xác suất. Khi nào một cách giải thích có thể làm giảm xác suất của một cách giải thích khác?",
       "Use as a 2–3 minute predict → run → explain prompt.": "Sử dụng làm lời nhắc dự đoán trong 2 - 3 phút → chạy → giải thích lời nhắc.",
       "Use Enter or Space on buttons, and arrow keys on sliders or select controls.": "Sử dụng Enter hoặc Space trên các nút và phím mũi tên trên thanh trượt hoặc điều khiển chọn.",
       "Use Tab and Shift+Tab to move through controls.": "Sử dụng Tab và Shift+Tab để di chuyển qua các điều khiển.",
       "Use the native KNN challenge: place a query, select exactly k predicted neighbors and a class, then lock before reveal.": "Sử dụng thử thách KNN gốc: đặt truy vấn, chọn chính xác k hàng xóm được dự đoán và một lớp, sau đó khóa trước khi hiển thị.",
       "Use this layer when the visual display, color, animation, or pointer interaction is hard to inspect. It gives a keyboard path and a text summary of the current applet state.": "Sử dụng lớp này khi khó kiểm tra hiển thị hình ảnh, màu sắc, hoạt ảnh hoặc tương tác con trỏ.Nó cung cấp đường dẫn bàn phím và bản tóm tắt văn bản về trạng thái applet hiện tại.",
-      "Variable elimination: algebraic reformulation of exact inference that reuses intermediate sums. Polynomial in tree-width, much faster than enumeration on networks with structure.": "Loại bỏ biến: xây dựng lại đại số của suy luận chính xác sử dụng lại tổng trung gian.Đa thức về chiều rộng cây, nhanh hơn nhiều so với liệt kê trên các mạng có cấu trúc.",
+      "Combine probability tables and sum out one variable at a time. The result is exact. Each extra binary variable in a table doubles its rows.": "Kết hợp các bảng xác suất rồi lần lượt lấy tổng để loại từng biến. Kết quả là chính xác. Thêm một biến nhị phân vào bảng sẽ làm số hàng tăng gấp đôi.",
       "Watch the network as a dependency machine: structure defines possible influence, evidence fixes observed variables, inference updates beliefs, and d-separation explains when information cannot pass.": "Xem mạng như một cỗ máy phụ thuộc: cấu trúc xác định mức độ ảnh hưởng có thể xảy ra, bằng chứng sửa chữa các biến được quan sát, cập nhật suy luận niềm tin và phân tách d giải thích khi thông tin không thể truyền qua.",
       "Wet grass has two possible causes": "Cỏ ướt có hai nguyên nhân có thể xảy ra",
       "What does the network believe before any evidence is entered?": "Mạng tin vào điều gì trước khi đưa ra bất kỳ bằng chứng nào?",
@@ -4103,6 +4148,21 @@ document.addEventListener('DOMContentLoaded', () => {
       "🧭 Visual explanation": "🧭 Giải thích trực quan"
     },
     "patterns": [
+      {
+        "source": "Variable elimination gave an exact result in ([0-9.]+) ms\\.",
+        "target": "Loại biến cho kết quả chính xác trong $1 ms.",
+        "flags": "g"
+      },
+      {
+        "source": "Weighted estimate from (.+?) samples in ([0-9.]+) ms\\.",
+        "target": "Ước lượng có trọng số dùng $1 mẫu trong $2 ms.",
+        "flags": "g"
+      },
+      {
+        "source": "Gibbs estimate from (.+?) samples in ([0-9.]+) ms\\.",
+        "target": "Ước lượng Gibbs dùng $1 mẫu trong $2 ms.",
+        "flags": "g"
+      },
       {
         "source": "Exact inference by enumeration: computed in ([0-9.]+) ms\\.",
         "target": "Suy luận chính xác bằng phép liệt kê: tính trong $1 ms.",
@@ -4233,7 +4293,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "[data-knn-guided-explain]": "[explicación-guiada-de-datos-knn]",
       "[data-suite-mode=\"explore\"]": "[modo-suite-datos=\"explorar\"]",
       "[data-suite-mode=\"guided\"]": "[modo-suite-datos=\"guiado\"]",
-      "A Bayesian network represents a joint probability distribution with a directed acyclic graph. In the classic burglary network, burglary (B) and earthquake (E) can trigger an alarm (A), and John (J) and Mary (M) may call after hearing it. The graph and its conditional probability tables let you ask questions such as P(B | J): the probability of a burglary given that John called.": "Una red bayesiana representa una distribución de probabilidad conjunta con un gráfico acíclico dirigido.En la red de robo clásica, el robo (B) y el terremoto (E) pueden activar una alarma (A), y John (J) y Mary (M) pueden llamar después de escucharla.El gráfico y sus tablas de probabilidad condicional le permiten hacer preguntas como P(B | J): la probabilidad de un robo dado que John llamó.",
+      "A Bayesian network represents a joint probability distribution with a directed acyclic graph. In the classic burglary network, burglary (B) and earthquake (E) can trigger an alarm (A), and John (J) and Mary (M) may call after hearing it. The graph and its conditional probability tables let you ask questions such as P(B | J): the probability of a burglary given that John called.": "Una red bayesiana representa una distribución de probabilidad conjunta con un grafo acíclico dirigido. En la red de robo clásica, el robo (B) y el terremoto (E) pueden activar una alarma (A), y John (J) y Mary (M) pueden llamar después de escucharla. El grafo y sus tablas de probabilidad condicional le permiten hacer preguntas como P(B | J): la probabilidad de un robo dado que John llamó.",
       "A Bayesian network separates the structure of a problem from the numbers used to describe it. Learn the graph and table terms before reading the probability updates.": "Una red bayesiana separa la estructura de un problema de los números utilizados para describirlo.Conozca los términos del gráfico y la tabla antes de leer las actualizaciones de probabilidad.",
       "A calculation that sums over all compatible hidden-variable assignments to obtain the posterior exactly.": "Un cálculo que suma todas las asignaciones de variables ocultas compatibles para obtener la posterior exactamente.",
       "A connected graph does not mean every variable always influences every other variable after evidence is observed.": "Un gráfico conectado no significa que cada variable siempre influye en todas las demás variables después de observar la evidencia.",
@@ -4249,11 +4309,11 @@ document.addEventListener('DOMContentLoaded', () => {
       "Add E=T to the both-call evidence. P(Burglary) DROPS because the earthquake already explains the alarm. Two causes 'compete' to explain a common effect. This is the signature pattern that flat probabilistic reasoning can't capture.": "Agregue E=T a la evidencia de ambas llamadas.P(Robo) CAE porque el terremoto ya explica la alarma.Dos causas \"compiten\" para explicar un efecto común.Éste es el patrón característico que el razonamiento probabilístico plano no puede capturar.",
       "Add earthquake evidence. Which posterior changes most, and why?": "Añade evidencia de terremoto. ¿Qué probabilidad posterior cambia más y por qué?",
       "Alarm variable. Press Enter to cycle evidence: unset, true, false.": "Variable de alarma.Presione Entrar para alternar la evidencia: no configurada, verdadera, falsa.",
-      "An arrow points from a parent variable to a child whose probability table is conditioned on that parent. Here, the alarm table depends on burglary and earthquake, while each call table depends on the alarm. An arrow may be given a causal interpretation when the model and data justify it, but the mathematical role of the graph is to encode factorization and conditional independence.": "Una flecha apunta desde una variable principal a un hijo cuya tabla de probabilidad está condicionada a ese padre.Aquí, la tabla de alarmas depende de robo y terremoto, mientras que cada tabla de llamadas depende de la alarma.A una flecha se le puede dar una interpretación causal cuando el modelo y los datos la justifican, pero la función matemática del gráfico es codificar la factorización y la independencia condicional.",
+      "An arrow points from a parent variable to a child whose probability table is conditioned on that parent. Here, the alarm table depends on burglary and earthquake, while each call table depends on the alarm. An arrow may be given a causal interpretation when the model and data justify it, but the mathematical role of the graph is to encode factorization and conditional independence.": "Una flecha apunta desde una variable padre a una variable hija cuya tabla de probabilidad está condicionada a ese padre. Aquí, la tabla de la alarma depende del robo y del terremoto, mientras que cada tabla de llamadas depende de la alarma. A una flecha se le puede dar una interpretación causal cuando el modelo y los datos la justifican, pero la función matemática del grafo es codificar la factorización y la independencia condicional.",
       "An earthquake explains away a burglary": "Un terremoto explica un robo",
       "An exact match: Gibbs sampling computes the same posterior as enumeration.": "Una coincidencia exacta: el muestreo de Gibbs calcula el mismo posterior que la enumeración.",
       "Apply at least one scenario. Record the evidence and the posterior probabilities that changed most.": "Aplicar al menos un escenario.Registre la evidencia y las probabilidades posteriores que más cambiaron.",
-      "Approximate P(query | evidence) with Gibbs sampling. Scales to large networks but is noisy with few samples.": "P aproximada (consulta | evidencia) con muestreo de Gibbs.Se adapta a redes grandes pero es ruidoso con pocas muestras.",
+      "Update one unobserved variable at a time using the current values of the others. Compare the estimate with enumeration.": "Actualiza una variable no observada a la vez según los valores actuales de las demás. Compara la estimación con la enumeración.",
       "Approximate updated position of Centroid 1": "Posición actualizada aproximada del centroide 1",
       "aria-hidden": "aria-oculta",
       "aria-label": "etiqueta-aria",
@@ -4273,9 +4333,9 @@ document.addEventListener('DOMContentLoaded', () => {
       "Both call → burglary belief soars": "Ambas llamadas → la creencia en robo se dispara",
       "Both John and Mary call. Strong evidence of an alarm.": "Tanto John como Mary llaman.Fuerte evidencia de una alarma.",
       "Burglary 0.10% Earthquake 0.20% Alarm 0.25% JohnCalls 5.21% MaryCalls 1.17%": "Robo 0,10% Terremoto 0,20% Alarma 0,25% JohnCalls 5,21% MaryCalls 1,17%",
-      "Burglary and earthquake are independent before evidence in this network. After observing their common effect, they become dependent: evidence for one cause can reduce belief in the other. This collider pattern is called explaining away.": "Robo y terremoto son independientes ante la evidencia en esta red.Después de observar su efecto común, se vuelven dependientes: la evidencia de una causa puede reducir la creencia en la otra.Este patrón de colisionador se llama explicación.",
-      "Burglary network, \"Both call\" evidence. Switch inference method from Exact to Gibbs sampling with 5000 samples. The posterior for P(Burglary) compared to Exact is:": "Red de robos, \"Ambos llaman\" evidencia.Cambie el método de inferencia de muestreo Exacto a Gibbs con 5000 muestras.El resultado posterior de P(Robo) comparado con Exact es:",
-      "Burglary network. Click \"John & Mary both call\". Note P(Burglary). Now click \"Both call + earthquake\". P(Burglary) goes:": "Red de robos.Haga clic en \"John y Mary ambos llaman\".Nota P (Robo).Ahora haga clic en \"Ambas llamadas + terremoto\".P(Robo) dice:",
+      "Burglary and earthquake are independent before evidence in this network. After observing their common effect, they become dependent: evidence for one cause can reduce belief in the other. This collider pattern is called explaining away.": "Robo y terremoto son independientes antes de observar evidencia en esta red. Después de observar su efecto común, se vuelven dependientes: la evidencia de una causa puede reducir la creencia en la otra. Este patrón de inferencia en un colisionador se conoce como explaining away, o explicación alternativa.",
+      "In the Burglary network, both people call. Compare Exact with 5,000 Gibbs samples. What kind of result does Gibbs give?": "En la red de robo, ambas personas llaman. Compara el cálculo exacto con 5000 muestras de Gibbs. ¿Qué tipo de resultado da el muestreo?",
+      "John and Mary both call. Keep that evidence and add Earthquake = true. What happens to the probability of Burglary?": "John y Mary llaman. Conserva ambas evidencias y añade que hubo un terremoto. ¿Cómo cambia la probabilidad de robo?",
       "Burglary network: nothing observed": "Red de robos: no se observó nada",
       "Burglary variable. Press Enter to cycle evidence: unset, true, false.": "Variable robo.Presione Entrar para alternar la evidencia: no configurada, verdadera, falsa.",
       "button,input,select,textarea": "botón,entrada,seleccionar,área de texto Botón",
@@ -4300,7 +4360,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "Clamp Earthquake = FALSE": "Terremoto de abrazadera = FALSO",
       "Classify a frontier square before the move": "Clasificar una casilla fronteriza antes del movimiento",
       "Clear all evidence and read the burglary, earthquake, alarm, and call probabilities.": "Borre todas las pruebas y lea las probabilidades de robo, terremoto, alarma y llamada.",
-      "Close but noisy: Gibbs approximates the posterior, and the estimate wobbles a bit each re-sample.": "Cercano pero ruidoso: Gibbs aproxima la parte posterior y la estimación se tambalea un poco en cada nueva muestra.",
+      "An estimate that can vary from run to run.": "Una estimación que puede variar de una ejecución a otra.",
       "cnf-sat": "cnf-sáb",
       "Comparison recorded. Explain any discrepancy before trying the transfer case.": "Comparación registrada.Explique cualquier discrepancia antes de intentar el caso de transferencia.",
       "Compute P(query | evidence) exactly by enumeration. Correct, but exponential in the number of unobserved variables.": "Calcula P(consulta | evidencia) exactamente por enumeración.Correcto, pero exponencial en el número de variables no observadas.",
@@ -4309,8 +4369,8 @@ document.addEventListener('DOMContentLoaded', () => {
       "Conditionally independent": "Condicionalmente independiente",
       "Copy a link that reopens the current settings in another browser.": "Copie un enlace que vuelva a abrir la configuración actual en otro navegador.",
       "Copy an <iframe> snippet for embedding in an LMS. Strips header/essay so only the interactive area shows.": "Copie un fragmento de <iframe> para incrustarlo en un LMS.Elimina el encabezado/ensayo para que solo se muestre el área interactiva.",
-      "Correct. This is 'explaining away' (Pearl): the earthquake provides an alternative cause for the alarm, so P(Burglary) drops. Two causes compete to explain a common effect, even though they were independent before evidence.": "Correcto.Esto es una 'explicación' (Pearl): el terremoto proporciona una causa alternativa para la alarma, por lo que P(Robo) disminuye.Dos causas compiten para explicar un efecto común, aunque eran independientes ante la evidencia.",
-      "Correct. With 5000 samples, Gibbs converges to within ~0.01-0.05 of the exact answer. Re-sample a few times to see the variance: Monte Carlo error scales as 1/√N.": "Correcto.Con 5000 muestras, Gibbs converge entre ~0,01 y 0,05 de la respuesta exacta.Vuelva a muestrear varias veces para ver la varianza: el error de Monte Carlo escala como 1/√N.",
+      "Both calls suggest the alarm sounded. An earthquake could explain that alarm, so the calls now provide less evidence for a burglary.": "Las dos llamadas sugieren que sonó la alarma. Un terremoto podría explicarla, así que las llamadas aportan menos evidencia de un robo.",
+      "Gibbs sampling estimates the posterior from a sequence of dependent samples. Repeat the run and compare with Exact. A fixed sample count gives no fixed error guarantee.": "El muestreo de Gibbs estima la probabilidad posterior con muestras dependientes. Repite la ejecución y compara con el cálculo exacto. Fijar el número de muestras no garantiza un margen de error.",
       "Could learning one cause make another cause less likely?": "¿Saber que ocurrió una causa puede hacer menos probable otra causa?",
       "d-sep": "d-septiembre",
       "D-separation": "Separación D",
@@ -4330,7 +4390,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "Evidence: click T / F / ? per variable": "Evidencia: haga clic en V/F/?por variable",
       "Exact inference and Gibbs sampling": "Inferencia exacta y muestreo de Gibbs",
       "Exact inference by enumeration: computed in 0.2 ms.": "Inferencia exacta por enumeración: calculada en 0,2 ms.",
-      "Exact inference sums or eliminates the possible values of unobserved variables to normalize the posterior. Enumeration is easy in this five-variable network, but its worst-case work grows exponentially with the number and structure of variables. More efficient exact methods, such as variable elimination or junction-tree algorithms, exploit the graph structure but can still be expensive.": "La inferencia exacta suma o elimina los posibles valores de variables no observadas para normalizar la posterior.La enumeración es fácil en esta red de cinco variables, pero su trabajo en el peor de los casos crece exponencialmente con el número y la estructura de las variables.Los métodos exactos más eficientes, como la eliminación de variables o los algoritmos de árbol de unión, explotan la estructura del gráfico, pero aún así pueden resultar costosos.",
+      "Exact inference sums or eliminates the possible values of unobserved variables to normalize the posterior. Enumeration is easy in this five-variable network, but its worst-case work grows exponentially with the number and structure of variables. More efficient exact methods, such as variable elimination or junction-tree algorithms, exploit the graph structure but can still be expensive.": "La inferencia exacta suma o elimina los posibles valores de variables no observadas para normalizar la posterior. La enumeración es fácil en esta red de cinco variables, pero su trabajo en el peor de los casos crece exponencialmente con el número y la estructura de las variables. Los métodos exactos más eficientes, como la eliminación de variables o los algoritmos de árbol de unión, explotan la estructura del grafo, pero aun así pueden resultar costosos.",
       "Expected comparison rule": "Regla de comparación esperada",
       "Explain how the conditional probability tables create the calm baseline.": "Explique cómo las tablas de probabilidad condicional crean la línea base de calma.",
       "Explain how the observed earthquake already accounts for the alarm and calls.": "Explique cómo el terremoto observado ya explica la alarma y las llamadas.",
@@ -4340,13 +4400,13 @@ document.addEventListener('DOMContentLoaded', () => {
       "Explaining away: earthquake observed": "Explicaciones: se observó terremoto",
       "Five variables: Burglary, Earthquake, Alarm, JohnCalls, MaryCalls: connected by directed edges. Drag nodes to rearrange. Tab through to access each variable.": "Cinco variables: Robo, Terremoto, Alarma, JohnCalls, MaryCalls: conectadas por bordes dirigidos.Arrastre los nodos para reorganizarlos.Desplácese para acceder a cada variable.",
       "For the prepared population, predict the true-positive and false-positive counts before the posterior probability is revealed.": "Para la población preparada, prediga los recuentos de verdaderos positivos y falsos positivos antes de que se revele la probabilidad posterior.",
-      "Gibbs sampling approximates the posterior by repeatedly resampling one unobserved variable from its conditional distribution given the current values of the others. More samples usually reduce visible sampling noise, although successive samples are correlated and convergence depends on the model. A finite sample is an estimate, not an exact answer.": "El muestreo de Gibbs se aproxima al posterior remuestreando repetidamente una variable no observada a partir de su distribución condicional dados los valores actuales de las demás.Más muestras suelen reducir el ruido de muestreo visible, aunque las muestras sucesivas están correlacionadas y la convergencia depende del modelo.Una muestra finita es una estimación, no una respuesta exacta.",
+      "Gibbs sampling approximates the posterior by repeatedly resampling one unobserved variable from its conditional distribution given the current values of the others. More samples usually reduce visible sampling noise, although successive samples are correlated and convergence depends on the model. A finite sample is an estimate, not an exact answer.": "El muestreo de Gibbs aproxima la distribución posterior remuestreando repetidamente una variable no observada a partir de su distribución condicional dados los valores actuales de las demás. Más muestras suelen reducir el ruido de muestreo visible, aunque las muestras sucesivas están correlacionadas y la convergencia depende del modelo. Una muestra finita proporciona una estimación, no una respuesta exacta.",
       "Higher than with wet grass alone: two confirmed causes stack up.": "Más alto que solo con césped mojado: se acumulan dos causas confirmadas.",
       "hill-climbing": "escalada de colinas",
       "How can adding evidence make a hypothesis less likely?": "¿Cómo puede la adición de evidencia hacer que una hipótesis sea menos probable?",
       "How can evidence travel against the direction of an arrow?": "¿Cómo puede la evidencia viajar en contra de la dirección de una flecha?",
       "How did the graph structure make one variable evidence for another?": "¿Cómo la estructura del gráfico hizo que una variable fuera evidencia de otra?",
-      "How does explaining away appear in a different network?": "¿Cómo aparece la explicación en una red diferente?",
+      "How does explaining away appear in a different network?": "¿Cómo aparece el efecto de explicar un resultado con una causa y reducir la probabilidad de otra en una red diferente?",
       "If an alarm sounds, which possible causes become more likely?": "Si suena una alarma, ¿qué posibles causas se vuelven más probables?",
       "Inference recomputes beliefs by combining local conditional tables with the evidence.": "La inferencia vuelve a calcular las creencias combinando tablas condicionales locales con la evidencia.",
       "Inspect the revealed visual result.": "Inspeccione el resultado visual revelado.",
@@ -4359,9 +4419,9 @@ document.addEventListener('DOMContentLoaded', () => {
       "KNN neighbor prediction challenge": "Desafío de predicción de vecinos KNN",
       "KNN 邻居预测挑战": "KNN 邻居预测挑战",
       "knn-classifier": "clasificador-knn",
-      "Larger Bayesian networks may learn their probability tables or even parts of their structure from data. Practical inference can use variable elimination, belief propagation, Monte Carlo methods, or variational approximations. This applet isolates the central idea: a graph specifies how a joint distribution factors, and evidence changes beliefs throughout that structure.": "Las redes bayesianas más grandes pueden aprender sus tablas de probabilidad o incluso partes de su estructura a partir de datos.La inferencia práctica puede utilizar eliminación de variables, propagación de creencias, métodos de Monte Carlo o aproximaciones variacionales.Este subprograma aísla la idea central: un gráfico especifica cómo se factoriza una distribución conjunta y la evidencia cambia las creencias en toda esa estructura.",
+      "Larger Bayesian networks may learn their probability tables or even parts of their structure from data. Practical inference can use variable elimination, belief propagation, Monte Carlo methods, or variational approximations. This applet isolates the central idea: a graph specifies how a joint distribution factors, and evidence changes beliefs throughout that structure.": "Las redes bayesianas más grandes pueden aprender sus tablas de probabilidad o incluso partes de su estructura a partir de datos. La inferencia práctica puede utilizar eliminación de variables, propagación de creencias, métodos de Monte Carlo o aproximaciones variacionales. Este subprograma aísla la idea central: un grafo especifica cómo se factoriza una distribución conjunta y la evidencia cambia las creencias en toda esa estructura.",
       "Learning of an earthquake LOWERS your belief in a burglary: even though the two are independent without evidence. That's \"explaining away,\" and it's visible here in one slider.": "Enterarse de un terremoto DISMINUYE su creencia en un robo: aunque los dos son independientes sin evidencia.Eso es \"explicar\" y es visible aquí en un control deslizante.",
-      "Likelihood weighting: sample non-evidence variables in topological order; weight each sample by Π P(evidence_i | parents_i). Unlike Gibbs, samples never get rejected and there's no burn-in. Often more sample-efficient than Gibbs on rare evidence.": "Ponderación de probabilidad: muestra de variables sin evidencia en orden topológico;ponderar cada muestra por Π P(evidencia_i | padres_i).A diferencia de Gibbs, las muestras nunca se rechazan y no hay quemado.A menudo, con pruebas poco comunes, es más eficiente en cuanto a muestras que Gibbs.",
+      "Keep the evidence fixed. Sample the other variables and weight each sample by the product of the probabilities of the observed values given their parents.": "Fija la evidencia y toma muestras de las demás variables. El peso de cada muestra es el producto de las probabilidades de los valores observados dados los valores de sus respectivos nodos padres.",
       "Literal, branch, or contradiction source": "Fuente literal, rama o contradicción",
       "Logan M. Dixon ·": "Logan M. Dixon ·",
       "Lower than with just wet grass: rain explains the wet grass, so the sprinkler is less needed.": "Más bajo que con solo césped mojado: la lluvia explica el césped mojado, por lo que el aspersor es menos necesario.",
@@ -4372,7 +4432,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "Memory or tabu status changes the choice": "El estado de memoria o tabú cambia la elección",
       "Model relation: conditioning on the common effect Alarm makes Burglary and Earthquake dependent; this is explaining away.": "Relación del modelo: condicionamiento al efecto común La alarma hace dependiente el Robo y el Terremoto;esto es una explicación.",
       "Model relation: JohnCalls and MaryCalls are conditionally independent given Alarm.": "Relación del modelo: JohnCalls y MaryCalls son condicionalmente independientes dada la alarma.",
-      "More samples = less noisy estimate but slower.": "Más muestras = estimación menos ruidosa pero más lenta.",
+      "Set the sample count for the next run. More samples can reduce variation but take more time.": "Elige el número de muestras para la próxima ejecución. Aumentarlo puede reducir la variación, pero lleva más tiempo.",
       "Name a real situation where one explanation can lower the probability of another explanation.": "Nombra una situación real en la que una explicación puede reducir la probabilidad de otra explicación.",
       "Network: Burglary (AIMA, 5 vars) Inference metadata: Exact inference by enumeration: computed in 0.2 ms. Posteriors: Burglary 0.10% Earthquake 0.20% Alarm 0.25% JohnCalls 5.21% MaryCalls 1.17% D-separation: (select X and Y, then click Check)": "Red: Robo (AIMA, 5 vars) Metadatos de inferencia: Inferencia exacta por enumeración: calculada en 0,2 ms.Posteriores: Robo 0,10% Terremoto 0,20% Alarma 0,25% JohnCalls 5,21% MaryCalls 1,17% Separación D: (seleccione X e Y, luego haga clic en Verificar)",
       "Network: Burglary (AIMA, 5 vars) Samples: 5,000 Inference metadata: Exact inference by enumeration: computed in 0.2 ms. Posteriors: Burglary 0.10% Earthquake 0.20% Alarm 0.25% JohnCalls 5.21% MaryCalls 1.17% D-separation result: (select X and Y, then click Check)": "Red: Robo (AIMA, 5 vars) Muestras: 5000 Metadatos de inferencia: Inferencia exacta por enumeración: calculada en 0,2 ms.Posteriores: Robo 0,10% Terremoto 0,20% Alarma 0,25% JohnCalls 5,21% MaryCalls 1,17% Resultado de separación D: (seleccione X e Y, luego haga clic en Verificar)",
@@ -4380,11 +4440,11 @@ document.addEventListener('DOMContentLoaded', () => {
       "Next frontier state or coordinate": "Próximo estado fronterizo o coordenada",
       "No improving move is accepted": "No se acepta ningún movimiento de mejora",
       "Not enough information yet": "Aún no hay suficiente información",
-      "Number of Gibbs sampling iterations": "Número de iteraciones de muestreo de Gibbs",
+      "Number of samples for the next run": "Número de muestras para la próxima ejecución",
       "Observe John calling, then observe both calls. Why does the second call add evidence?": "Observa la llamada de John y después ambas llamadas. ¿Por qué la segunda llamada aporta evidencia adicional?",
       "Observed variables are fixed, so uncertainty shifts to the variables still hidden.": "Las variables observadas son fijas, por lo que la incertidumbre se desplaza hacia las variables aún ocultas.",
       "One phone call changes burglary belief": "Una llamada telefónica cambia la creencia en robo",
-      "P(Burglary | J=T, M=T) ≈ 0.28. Two independent corroborating reports of an alarm push the posterior much higher than either alone.": "P(Robo | J=T, M=T) ≈ 0,28.Dos informes independientes que corroboran una alarma empujan el trasero mucho más alto que cualquiera de los dos por separado.",
+      "P(Burglary | J=T, M=T)≈0.284. Calls are independent given Alarm, not overall. Both calls raise burglary belief more than either alone.": "P(Robo | J=T, M=T)≈0,284. Las llamadas son condicionalmente independientes dada Alarma, no independientes en general. Ambas elevan la probabilidad posterior de robo más que cada una por separado.",
       "Pick a scenario, predict what should happen, then apply it and compare the result with your prediction.": "Elija un escenario, prediga lo que debería suceder, luego aplíquelo y compare el resultado con su predicción.",
       "Pick two variables and click \"Check\". The algorithm runs Bayes-Ball on the DAG using the current evidence as the conditioning set. Two variables are independent (d-separated) when no active path connects them.": "Elija dos variables y haga clic en \"Verificar\".El algoritmo ejecuta Bayes-Ball en el DAG utilizando la evidencia actual como conjunto de condicionamiento.Dos variables son independientes (separadas por d) cuando ninguna ruta activa las conecta.",
       "Post-exploration prompts:": "Indicaciones posteriores a la exploración:",
@@ -4399,7 +4459,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "Predict the next frontier move": "Predecir el próximo movimiento fronterizo",
       "Predict the next move outcome": "Predecir el resultado del próximo movimiento",
       "Predict the representational change": "Predecir el cambio representacional",
-      "Predict train versus validation movement": "Predecir tren versus movimiento de validación",
+      "Predict train versus validation movement": "Predice cómo cambiarán los errores de entrenamiento y validación",
       "Predict what will happen to the sprinkler probability after rain is confirmed.": "Prediga qué sucederá con la probabilidad de los aspersores después de que se confirme la lluvia.",
       "Predict whether the burglary probability will rise a little or by many times.": "Predice si la probabilidad de robo aumentará un poco o muchas veces.",
       "Predict whether the second report will add weak or strong evidence.": "Prediga si el segundo informe agregará evidencia débil o sólida.",
@@ -4417,25 +4477,28 @@ document.addEventListener('DOMContentLoaded', () => {
       "Prediction complete. Lock it before the result can be revealed.": "Predicción completa.Ciérrelo antes de que se pueda revelar el resultado.",
       "Prediction locked and immutable. The underlying applet step has run while the result remains hidden.": "Predicción bloqueada e inmutable.El paso del subprograma subyacente se ha ejecutado mientras el resultado permanece oculto.",
       "prediction-complete-unlocked": "predicción-completa-desbloqueada",
-      "Prior beliefs only. P(Burglary) ≈ 0.001, P(Earthquake) ≈ 0.002, P(Alarm) ≈ 0.003. Everything is rare and roughly independent: this is the calm baseline.": "Sólo creencias previas.P(Robo) ≈ 0,001, P(Terremoto) ≈ 0,002, P(Alarma) ≈ 0,003.Todo es raro y más o menos independiente: esta es la base de la calma.",
+      "No evidence: P(Burglary)=0.001, P(Earthquake)=0.002, P(Alarm)≈0.00252. Burglary and Earthquake are independent roots; other variables depend on their parents.": "Sin evidencia: P(Robo)=0,001, P(Terremoto)=0,002, P(Alarma)≈0,00252. Robo y Terremoto son raíces independientes; las demás variables dependen de sus padres.",
       "q-learning-gridworld": "q-learning-gridworld",
       "Raise the burglary prior in the table. Which conclusions change because the prior changed rather than because the evidence changed?": "Aumenta en la tabla la probabilidad previa de robo. ¿Qué conclusiones cambian por cambiar la previa, y no por cambiar la evidencia?",
-      "Re-run Gibbs with a different random seed.": "Vuelva a ejecutar Gibbs con una semilla aleatoria diferente.",
+      "Run the selected method again with fresh samples.": "Vuelve a ejecutar el método seleccionado con muestras nuevas.",
       "Reduced motion and non-visual support": "Movimiento reducido y soporte no visual",
       "Reduced-motion settings are honored where possible. The current state is also available as text, so the main result does not depend only on color, animation, or spatial position.": "Las configuraciones de movimiento reducido se respetan siempre que sea posible.El estado actual también está disponible como texto, por lo que el resultado principal no depende sólo del color, la animación o la posición espacial.",
       "Reset CPTs to AIMA defaults and clear all evidence.": "Restablezca los CPT a los valores predeterminados de AIMA y borre toda la evidencia.",
-      "Right. Same explaining-away pattern. Wet=T raises P(Sprinkler) above prior. Then learning Rain=T explains the wet grass, so P(Sprinkler) drops back toward (but stays slightly above) prior.": "Correcto.El mismo patrón de explicación.Mojado=T eleva P(aspersor) por encima del anterior.Luego, aprender Lluvia = T explica el césped mojado, por lo que P (aspersor) vuelve a caer hacia (pero permanece ligeramente arriba) anterior.",
+      "Wet grass makes the sprinkler plausible. Knowing it rained gives another explanation, so the estimated probability that the sprinkler ran drops in this network.": "El césped mojado sugiere que funcionó el aspersor. La lluvia ofrece otra explicación, así que en esta red baja la probabilidad estimada de que funcionara el aspersor.",
       "Run Gibbs sampling several times at 1,000 samples, then at 50,000. Separate sampling variation from a change in the underlying model.": "Ejecuta varias veces el muestreo de Gibbs con 1.000 muestras y después con 50.000. Distingue la variación del muestreo de un cambio en el modelo subyacente.",
       "Scenario 1: Start from the prior probabilities": "Escenario 1: comenzar desde las probabilidades anteriores",
       "Scenario 2: One phone call changes burglary belief": "Escenario 2: Una llamada telefónica cambia la creencia en robo",
       "Scenario 3: Two reports are conditionally independent given the alarm": "Escenario 3: Dos informes son condicionalmente independientes dada la alarma",
-      "Scenario 4: An earthquake explains away a burglary": "Escenario 4: Un terremoto explica un robo",
+      "Scenario 4: An earthquake explains away a burglary": "Escenario 4: Un terremoto reduce la probabilidad de la hipótesis de robo",
       "Scenario 5: Wet grass has two possible causes": "Escenario 5: El pasto mojado tiene dos causas posibles",
       "search-pathfinding": "búsqueda-pathfinding",
       "Set both John and Mary calls to true while leaving the possible causes unobserved.": "Establezca las llamadas de John y Mary en verdaderas sin observar las posibles causas.",
       "Set evidence, compare posteriors, then explain how conditional dependence and explaining away changed the inference.": "Establezca evidencia, compare posteriores, luego explique cómo la dependencia condicional y la explicación cambiaron la inferencia.",
-      "Set John calls to true, then compare the burglary posterior with its prior probability.": "Establezca las llamadas de John en verdaderas y luego compare el robo posterior con su probabilidad anterior.",
-      "Single neighbor reports. P(Burglary | J=T) jumps ~50× from prior. Evidence flows upward against the arrows: that's diagnostic reasoning.": "Informes de un solo vecino.P(Robo | J=T) salta ~50× desde antes.La evidencia fluye hacia arriba contra las flechas: eso es razonamiento diagnóstico.",
+      "Set John calls to true, then compare the burglary posterior with its prior probability.": "Establece la evidencia «John llama» como verdadera y compara la probabilidad posterior de robo con su probabilidad previa.",
+      "Step": "Paso",
+      "← Prev": "← Anterior",
+      "Next →": "Siguiente →",
+      "John calls: P(Burglary | J=T)≈0.0163, about 16.3× its prior of 0.001. The observed effect provides diagnostic evidence about its cause.": "John llama: P(Robo | J=T)≈0,0163, unas 16,3 veces la probabilidad previa de 0,001. Observar un efecto aporta evidencia diagnóstica sobre su causa.",
       "Sprinkler (Pearl, 4 vars)": "Aspersor (Perla, 4 vars)",
       "Sprinkler: wet grass, two possible causes": "Aspersor: pasto mojado, dos posibles causas",
       "Start featured experiment": "Iniciar experimento destacado",
@@ -4478,7 +4541,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "suite-guided-transfer-wrap": "envoltura-de-transferencia-guiada-de-suite",
       "Switch between classic Bayesian networks. Each has its own variables, parents, and conditional probability tables.": "Cambiar entre redes bayesianas clásicas.Cada uno tiene sus propias variables, padres y tablas de probabilidad condicional.",
       "Switch to Pearl's sprinkler network. Set W=T (wet grass). Both Rain and Sprinkler are plausible. Now also clamp Rain=T: Sprinkler's probability drops. Same explaining-away pattern in a different domain.": "Cambiar a la red de rociadores de Pearl.Establezca W=T (césped mojado).Tanto la lluvia como los aspersores son plausibles.Ahora también fije Rain=T: la probabilidad de los aspersores disminuye.El mismo patrón de explicación en un dominio diferente.",
-      "Switch to Sprinkler network. Set Wet=T. Now ALSO set Rain=T. P(Sprinkler=T) is:": "Cambiar a red de rociadores.Establecer húmedo = T.Ahora TAMBIÉN configure Rain=T.P(aspersor=T) es:",
+      "In the Sprinkler network, set Wet to true. Then add Rain = true. How does the probability that the sprinkler ran change?": "En la red del aspersor, indica que el césped está mojado. Luego añade que llovió. ¿Cómo cambia la probabilidad de que funcionara el aspersor?",
       "Switch to the sprinkler network, observe wet grass, then add evidence that it rained.": "Cambie a la red de rociadores, observe el pasto mojado y luego agregue evidencia de que llovió.",
       "Terms used in this explanation": "Términos utilizados en esta explicación",
       "Text and keyboard support": "Soporte de texto y teclado",
@@ -4489,14 +4552,14 @@ document.addEventListener('DOMContentLoaded', () => {
       "The input image and kernel stay visible. Before the output is revealed, predict the value of the center output cell and list the input-by-kernel products that contribute to its multiply-and-sum.": "La imagen de entrada y el kernel permanecen visibles.Antes de que se revele el resultado, prediga el valor de la celda de salida central y enumere los productos de entrada por núcleo que contribuyen a su multiplicación y suma.",
       "The prepared applet step is unavailable. Reset the challenge instead of revealing a fabricated result.": "El paso del subprograma preparado no está disponible.Restablezca el desafío en lugar de revelar un resultado inventado.",
       "The relevant result is hidden until you lock a prediction and reveal it.": "El resultado relevante está oculto hasta que bloquea una predicción y la revela.",
-      "The safe rule is the local Markov property: given its parents, a node is conditionally independent of its non-descendants. A missing arrow by itself does not prove that two arbitrary variables are independent; the conclusion depends on the full graph and on which variables are observed.": "La regla segura es la propiedad local de Markov: dados sus padres, un nodo es condicionalmente independiente de sus no descendientes.Una flecha faltante por sí sola no prueba que dos variables arbitrarias sean independientes;la conclusión depende del gráfico completo y de las variables que se observen.",
+      "The safe rule is the local Markov property: given its parents, a node is conditionally independent of its non-descendants. A missing arrow by itself does not prove that two arbitrary variables are independent; the conclusion depends on the full graph and on which variables are observed.": "La regla segura es la propiedad local de Markov: dados sus padres, un nodo es condicionalmente independiente de sus no descendientes. Una flecha faltante por sí sola no prueba que dos variables arbitrarias sean independientes; la conclusión depende del grafo completo y de las variables que se observen.",
       "The visual region is focusable and described by the state summary below.": "La región visual se puede enfocar y se describe en el resumen de estado a continuación.",
       "Toggle dark / light theme (saved across all playgrounds).": "Alternar tema oscuro/claro (guardado en todos los parques infantiles).",
       "Toggle dark or light theme": "Alternar tema oscuro o claro",
       "Transfer: change the closeness rule and predict the neighbors again.": "Transferir: cambia la regla de cercanía y vuelve a predecir los vecinos.",
-      "Try 'close but noisy'. Gibbs sampling approximates the posterior; more samples = less noise. 5000 is usually within ~0.05.": "Pruebe \"cerca pero ruidosa\".El muestreo de Gibbs se aproxima a la parte posterior;más muestras = menos ruido.5000 suele estar dentro de ~0,05.",
-      "Try 'down'. The earthquake already explains why the alarm sounded: burglary becomes less needed as an explanation.": "Pruebe 'abajo'.El terremoto ya explica por qué sonó la alarma: el robo se vuelve menos necesario como explicación.",
-      "Try 'lower than just wet'. Rain explains the wetness, so sprinkler is less needed.": "Intente \"más bajo que simplemente mojado\".La lluvia explica la humedad, por lo que se necesitan menos aspersores.",
+      "Leave the evidence alone and sample twice. Which method uses random draws?": "Conserva la evidencia y toma dos muestras de la distribución. ¿Qué método usa sorteos aleatorios?",
+      "Keep both calls as evidence. What else could have triggered the alarm?": "Mantén las dos llamadas como evidencia. ¿Qué otra cosa pudo activar la alarma?",
+      "The grass is already known to be wet. How much additional evidence is there for a sprinkler if you also know it rained?": "Ya sabes que el césped está mojado. Si también sabes que llovió, ¿cuánta evidencia aporta el césped mojado a favor del aspersor?",
       "Two reports are conditionally independent given the alarm": "Dos informes son condicionalmente independientes dada la alarma.",
       "Unchanged: once the grass is wet, learning about rain tells you nothing about the sprinkler.": "Sin cambios: una vez que el césped está mojado, aprender sobre la lluvia no te dice nada sobre el aspersor.",
       "Unobserved: let inference compute Alarm": "No observado: dejar que la inferencia calcule la alarma",
@@ -4505,13 +4568,13 @@ document.addEventListener('DOMContentLoaded', () => {
       "Unobserved: let inference compute JohnCalls": "No observado: dejar que la inferencia calcule JohnCalls",
       "Unobserved: let inference compute MaryCalls": "No observado: dejar que la inferencia calcule MaryCalls",
       "Up: a second alarm cause makes a burglary even more likely.": "Arriba: una segunda causa de alarma aumenta aún más la probabilidad de robo.",
-      "Use a graph to connect several uncertain events. Add evidence, update probabilities, and observe how one explanation can reduce belief in another explanation.": "Utilice una gráfica para conectar varios eventos inciertos.Agregue evidencia, actualice probabilidades y observe cómo una explicación puede reducir la creencia en otra explicación.",
+      "Use a graph to connect several uncertain events. Add evidence, update probabilities, and observe how one explanation can reduce belief in another explanation.": "Usa un grafo para relacionar varios sucesos inciertos. Añade evidencia y observa cómo cambian las probabilidades. ¿Cuándo puede una explicación reducir la probabilidad de otra?",
       "Use as a 2–3 minute predict → run → explain prompt.": "Úselo como mensaje de predicción → ejecución → explicación de 2 a 3 minutos.",
       "Use Enter or Space on buttons, and arrow keys on sliders or select controls.": "Utilice Intro o Espacio en los botones y las teclas de flecha en los controles deslizantes o seleccione controles.",
       "Use Tab and Shift+Tab to move through controls.": "Utilice Tab y Shift+Tab para moverse por los controles.",
       "Use the native KNN challenge: place a query, select exactly k predicted neighbors and a class, then lock before reveal.": "Utilice el desafío KNN nativo: realice una consulta, seleccione exactamente k vecinos predichos y una clase, luego bloquee antes de revelar.",
       "Use this layer when the visual display, color, animation, or pointer interaction is hard to inspect. It gives a keyboard path and a text summary of the current applet state.": "Utilice esta capa cuando la visualización, el color, la animación o la interacción del puntero sean difíciles de inspeccionar.Proporciona una ruta de teclado y un resumen de texto del estado actual del subprograma.",
-      "Variable elimination: algebraic reformulation of exact inference that reuses intermediate sums. Polynomial in tree-width, much faster than enumeration on networks with structure.": "Eliminación de variables: reformulación algebraica de inferencia exacta que reutiliza sumas intermedias.Polinomio en ancho de árbol, mucho más rápido que la enumeración en redes con estructura.",
+      "Combine probability tables and sum out one variable at a time. The result is exact. Each extra binary variable in a table doubles its rows.": "Combina tablas de probabilidades y elimina una variable a la vez sumando sobre sus valores. El resultado es exacto. Cada variable binaria adicional duplica las filas de la tabla.",
       "Watch the network as a dependency machine: structure defines possible influence, evidence fixes observed variables, inference updates beliefs, and d-separation explains when information cannot pass.": "Observe la red como una máquina de dependencia: la estructura define la posible influencia, la evidencia corrige las variables observadas, la inferencia actualiza las creencias y la separación d explica cuándo la información no puede pasar.",
       "Wet grass has two possible causes": "El pasto mojado tiene dos posibles causas",
       "What does the network believe before any evidence is entered?": "¿Qué cree la red antes de introducir cualquier evidencia?",
@@ -4563,6 +4626,21 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     "patterns": [
       {
+        "source": "Variable elimination gave an exact result in ([0-9.]+) ms\\.",
+        "target": "La eliminación de variables dio un resultado exacto en $1 ms.",
+        "flags": "g"
+      },
+      {
+        "source": "Weighted estimate from (.+?) samples in ([0-9.]+) ms\\.",
+        "target": "Estimación ponderada con $1 muestras en $2 ms.",
+        "flags": "g"
+      },
+      {
+        "source": "Gibbs estimate from (.+?) samples in ([0-9.]+) ms\\.",
+        "target": "Estimación de Gibbs con $1 muestras en $2 ms.",
+        "flags": "g"
+      },
+      {
         "source": "Exact inference by enumeration: computed in ([0-9.]+) ms\\.",
         "target": "Inferencia exacta por enumeración: calculada en $1 ms.",
         "flags": "g"
@@ -4603,7 +4681,7 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 </script>
-<script data-quick-assign-locales="1">(function(){var root=window.__AI_PLAYGROUNDS_R4_LOCALES=window.__AI_PLAYGROUNDS_R4_LOCALES||{};var row=root["bayes-network"];if(!row)return;Object.assign(row.vi.strings,{"Level 1 · 10–15 min": "Cấp độ 1 · 10–15 phút", "🧪 Quick Assign · QA-BN-01 · 10–15 min": "🧪 Bài tập nhanh · QA-BN-01 · 10–15 phút", "Explaining away": "Hiện tượng giải thích loại trừ", "Predict the posteriors of two causes, add evidence for one cause, then explain why belief in the other can decrease.": "Dự đoán posterior của hai nguyên nhân, thêm bằng chứng cho một nguyên nhân rồi giải thích vì sao niềm tin vào nguyên nhân kia có thể giảm.", "After observing a common effect, what will happen to belief in one cause if strong evidence for the other cause appears?": "Sau khi quan sát hiệu ứng chung, điều gì sẽ xảy ra với nguyên nhân B nếu sau đó có bằng chứng mạnh cho nguyên nhân A?", "Record the posterior before and after adding evidence for one of two causes of a common effect.": "Ghi lại posterior trước và sau khi thêm bằng chứng cho một nguyên nhân chung của cùng hiệu ứng.", "Why is this conditional dependence through a common effect, rather than one cause directly suppressing the other?": "Vì sao thay đổi này là phụ thuộc có điều kiện qua hiệu ứng chung chứ không phải A trực tiếp làm giảm B?", "Describe another case where two competing explanations of the same evidence can explain one another away.": "Mô tả một ví dụ khác trong đó hai lời giải thích cạnh tranh cho cùng một bằng chứng có thể giải thích loại trừ nhau.", "State snapshot": "Ảnh chụp trạng thái", "Predict": "Dự đoán", "Observe": "Quan sát", "Explain": "Giải thích", "Transfer": "Vận dụng", "State snapshot appears here.": "Ảnh chụp trạng thái xuất hiện ở đây.", "↻ Refresh state": "↻ Cập nhật trạng thái", "📋 Copy packet": "📋 Sao chép bài làm", "🖨 Print packet": "🖨 In bài làm", "Clear local draft": "Xóa bản nháp cục bộ"});Object.assign(row.es.strings,{"Level 1 · 10–15 min": "Nivel 1 · 10–15 min", "🧪 Quick Assign · QA-BN-01 · 10–15 min": "🧪 Tarea rápida · QA-BN-01 · 10–15 min", "Explaining away": "Explicación alternativa", "Predict the posteriors of two causes, add evidence for one cause, then explain why belief in the other can decrease.": "Predice los posteriores de dos causas, añade evidencia para una causa y explica por qué puede bajar la creencia en la otra.", "After observing a common effect, what will happen to belief in one cause if strong evidence for the other cause appears?": "Tras observar el efecto común, ¿qué ocurrirá con la causa B si después aparece evidencia fuerte para la causa A?", "Record the posterior before and after adding evidence for one of two causes of a common effect.": "Registra el posterior antes y después de añadir evidencia para una de dos causas de un efecto común.", "Why is this conditional dependence through a common effect, rather than one cause directly suppressing the other?": "¿Por qué el cambio es dependencia condicional a través del efecto común y no que A reduzca directamente B?", "Describe another case where two competing explanations of the same evidence can explain one another away.": "Describe otro caso en que dos explicaciones competidoras de la misma evidencia puedan explicarse mutuamente.", "State snapshot": "Instantánea del estado", "Predict": "Predice", "Observe": "Observa", "Explain": "Explica", "Transfer": "Transfiere", "State snapshot appears here.": "La instantánea del estado aparece aquí.", "↻ Refresh state": "↻ Actualizar estado", "📋 Copy packet": "📋 Copiar respuestas", "🖨 Print packet": "🖨 Imprimir respuestas", "Clear local draft": "Borrar borrador local"});})();</script><script>
+<script data-quick-assign-locales="1">(function(){var root=window.__AI_PLAYGROUNDS_R4_LOCALES=window.__AI_PLAYGROUNDS_R4_LOCALES||{};var row=root["bayes-network"];if(!row)return;Object.assign(row.vi.strings,{"Level 1 · 10–15 min": "Cấp độ 1 · 10–15 phút", "🧪 Quick Assign · QA-BN-01 · 10–15 min": "🧪 Bài tập nhanh · QA-BN-01 · 10–15 phút", "Explaining away": "Hiện tượng giải thích loại trừ", "Predict the posteriors of two causes, add evidence for one cause, then explain why belief in the other can decrease.": "Dự đoán posterior của hai nguyên nhân, thêm bằng chứng cho một nguyên nhân rồi giải thích vì sao niềm tin vào nguyên nhân kia có thể giảm.", "The alarm has sounded. If you now learn there was an earthquake, how will your estimate of a burglary change? Why?": "Chuông báo động đã reo. Nếu biết vừa có động đất, bạn sẽ thay đổi ước tính xác suất có trộm như thế nào? Vì sao?", "In the burglary network, set Alarm to true. Record the probability of Burglary before and after setting Earthquake to true.": "Trong mạng báo trộm, đặt Báo động là đúng. Ghi xác suất có trộm trước và sau khi đặt Động đất là đúng.", "What explains the change in your estimate? Trace both causes to the alarm. Does either cause directly affect the other in this network?": "Vì sao ước lượng thay đổi? Lần theo hai nguyên nhân tới chuông báo. Trong mạng này, nguyên nhân nào tác động trực tiếp đến nguyên nhân kia không?", "Describe another case where two competing explanations of the same evidence can explain one another away.": "Mô tả một ví dụ khác trong đó hai lời giải thích cạnh tranh cho cùng một bằng chứng có thể giải thích loại trừ nhau.", "State snapshot": "Ảnh chụp trạng thái", "Predict": "Dự đoán", "Observe": "Quan sát", "Explain": "Giải thích", "Transfer": "Vận dụng", "State snapshot appears here.": "Ảnh chụp trạng thái xuất hiện ở đây.", "↻ Refresh state": "↻ Cập nhật trạng thái", "📋 Copy packet": "📋 Sao chép bài làm", "🖨 Print packet": "🖨 In bài làm", "Clear local draft": "Xóa bản nháp cục bộ"});Object.assign(row.es.strings,{"Level 1 · 10–15 min": "Nivel 1 · 10–15 min", "🧪 Quick Assign · QA-BN-01 · 10–15 min": "🧪 Tarea rápida · QA-BN-01 · 10–15 min", "Explaining away": "Explicación alternativa", "Predict the posteriors of two causes, add evidence for one cause, then explain why belief in the other can decrease.": "Predice los posteriores de dos causas, añade evidencia para una causa y explica por qué puede bajar la creencia en la otra.", "The alarm has sounded. If you now learn there was an earthquake, how will your estimate of a burglary change? Why?": "Ha sonado la alarma. Si ahora sabes que hubo un terremoto, ¿cómo cambiará tu estimación de la probabilidad de un robo? ¿Por qué?", "In the burglary network, set Alarm to true. Record the probability of Burglary before and after setting Earthquake to true.": "En la red de robo, marca Alarma como verdadera. Anota la probabilidad de robo antes y después de marcar Terremoto como verdadero.", "What explains the change in your estimate? Trace both causes to the alarm. Does either cause directly affect the other in this network?": "¿Qué explica el cambio en tu estimación? Sigue ambas causas hasta la alarma. ¿Influye directamente una en la otra en esta red?", "Describe another case where two competing explanations of the same evidence can explain one another away.": "Describe otro caso en que dos explicaciones competidoras de la misma evidencia puedan explicarse mutuamente.", "State snapshot": "Instantánea del estado", "Predict": "Predice", "Observe": "Observa", "Explain": "Explica", "Transfer": "Transfiere", "State snapshot appears here.": "La instantánea del estado aparece aquí.", "↻ Refresh state": "↻ Actualizar estado", "📋 Copy packet": "📋 Copiar respuestas", "🖨 Print packet": "🖨 Imprimir respuestas", "Clear local draft": "Borrar borrador local"});})();</script><script>
 (() => {
   'use strict';
   // v1.6.1: preserve canonical source text across VI/ES round trips, refresh native layers before overlay activation, and cancel superseded locale timers.
@@ -4615,6 +4693,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const rootData = window.__AI_PLAYGROUNDS_R4_LOCALES || {};
   rootData.common = rootData.common || {};
   rootData.common.vi = Object.assign({
+    "Keyboard path": "Hướng dẫn bàn phím",
+    "Text state summary": "Tóm tắt trạng thái bằng văn bản",
+    "▾ Hide teacher notes (discussion prompts + curriculum)": "▾ Ẩn ghi chú của giáo viên (lời nhắc thảo luận + chương trình giảng dạy)",
     "↺ Reset all": "↺ Đặt lại",
     "↺ New world": "↺ Thế giới mới",
     "Before you read": "Trước khi đọc",
@@ -4674,6 +4755,9 @@ document.addEventListener('DOMContentLoaded', () => {
     'Wumpus World': 'Thế giới Wumpus'
   }, rootData.common.vi || {});
   rootData.common.es = Object.assign({
+    "Keyboard path": "Uso del teclado",
+    "Text state summary": "Resumen del estado en texto",
+    "▾ Hide teacher notes (discussion prompts + curriculum)": "▾ Ocultar notas del profesor (indicaciones de discusión + plan de estudios)",
     "↺ Reset all": "↺ Restablecer",
     "↺ New world": "↺ Nuevo mundo",
     "Before you read": "Antes de leer",
@@ -4856,20 +4940,124 @@ document.addEventListener('DOMContentLoaded', () => {
     return originalAttrs.get(el);
   }
 
+  // The original labs render these names in English before the VI/ES overlay.
+  // Match complete field names only. A label such as "Loss" can also be input.
+  const summaryLabels = {
+    'Algorithm': ['Thuật toán', 'Algoritmo'],
+    'Status': ['Trạng thái', 'Estado'],
+    'Path length': ['Độ dài đường đi', 'Longitud de la ruta'],
+    'Problem': ['Bài toán', 'Problema'],
+    'Iteration': ['Lần lặp', 'Iteración'],
+    'Current cost': ['Chi phí hiện tại', 'Costo actual'],
+    'Best cost': ['Chi phí tốt nhất', 'Mejor costo'],
+    'Acceptance': ['Chấp nhận', 'Aceptación'],
+    'Strategy': ['Chiến lược', 'Estrategia'],
+    'Score': ['Điểm', 'Puntuación'],
+    'Step': ['Bước', 'Paso'],
+    'Gold': ['Vàng', 'Oro'],
+    'Reasoning': ['Lập luận', 'Razonamiento'],
+    'Input': ['Đầu vào', 'Entrada'],
+    'CNF stage': ['Giai đoạn CNF', 'Etapa de CNF'],
+    'SAT output': ['Kết quả SAT', 'Resultado de SAT'],
+    'DPLL step': ['Bước DPLL', 'Paso de DPLL'],
+    'Resolution output': ['Kết quả hợp giải', 'Resultado de la resolución'],
+    'Prior': ['Xác suất tiên nghiệm', 'Probabilidad a priori'],
+    'Sensitivity': ['Độ nhạy', 'Sensibilidad'],
+    'Specificity': ['Độ đặc hiệu', 'Especificidad'],
+    'Posterior after positive': ['Xác suất sau kết quả dương tính', 'Probabilidad posterior tras un positivo'],
+    'Posterior after negative': ['Xác suất sau kết quả âm tính', 'Probabilidad posterior tras un negativo'],
+    'Network': ['Mạng', 'Red'],
+    'Inference metadata': ['Thông tin suy luận', 'Datos de inferencia'],
+    'Posteriors': ['Xác suất hậu nghiệm', 'Probabilidades posteriores'],
+    'D-separation': ['Phân tách d', 'Separación d'],
+    'Metric': ['Độ đo khoảng cách', 'Métrica de distancia'],
+    'Weighting': ['Cách tính trọng số', 'Ponderación'],
+    'X scale': ['Tỉ lệ trục X', 'Escala del eje X'],
+    'Cross-validation': ['Kiểm định chéo', 'Validación cruzada'],
+    'Degree': ['Bậc đa thức', 'Grado del polinomio'],
+    'Regularization': ['Điều chuẩn', 'Regularización'],
+    'Sample size': ['Cỡ mẫu', 'Tamaño de la muestra'],
+    'Train MSE': ['MSE trên tập huấn luyện', 'MSE de entrenamiento'],
+    'Validation MSE': ['MSE trên tập xác thực', 'MSE de validación'],
+    'Dataset': ['Tập dữ liệu', 'Conjunto de datos'],
+    'Hidden layer 1': ['Lớp ẩn 1', 'Capa oculta 1'],
+    'Hidden layer 2': ['Lớp ẩn 2', 'Capa oculta 2'],
+    'Epoch': ['Vòng huấn luyện', 'Época'],
+    'Loss': ['Giá trị mất mát', 'Pérdida'],
+    'Accuracy': ['Tỉ lệ dự đoán đúng', 'Exactitud'],
+    'Phase': ['Giai đoạn', 'Fase'],
+    'Inertia': ['Quán tính', 'Inercia'],
+    'Silhouette': ['Hệ số silhouette', 'Coeficiente de silueta'],
+    'Layer mode': ['Chế độ lớp', 'Modo de capa'],
+    'Kernel': ['Bộ lọc', 'Núcleo'],
+    'Stride': ['Bước trượt', 'Paso'],
+    'Padding': ['Đệm biên', 'Relleno'],
+    'Window math': ['Phép tính trong cửa sổ', 'Cálculo en la ventana'],
+    'Alpha': ['Tốc độ học (α)', 'Tasa de aprendizaje (α)'],
+    'Gamma': ['Hệ số chiết khấu (γ)', 'Factor de descuento (γ)'],
+    'Epsilon': ['Epsilon (ε)', 'Épsilon (ε)'],
+  };
+  const summaryValues = {
+    'exploring': ['Đang khám phá', 'En exploración'],
+    '🏆 exploring (has gold)': ['🏆 Đang khám phá (đã lấy vàng)', '🏆 En exploración (con el oro)'],
+    '🏆 gold': ['🏆 vàng', '🏆 oro'],
+    '✓ won (climbed out with gold)': ['✓ Thắng (đã ra khỏi hang cùng vàng)', '✓ Victoria (salió con el oro)'],
+    'climbed out empty-handed': ['Đã ra khỏi hang tay không', 'Salió sin oro'],
+    '☠ fell into pit': ['☠ Rơi xuống hố', '☠ Cayó en un pozo'],
+    '☠ eaten by wumpus': ['☠ Bị Wumpus ăn thịt', '☠ El wumpus se comió al agente'],
+    'stuck (no safe move)': ['Bị kẹt (không có bước đi an toàn)', 'Sin salida (ningún movimiento seguro)'],
+    '✗ UNSAT (no satisfying assignment)': ['✗ UNSAT (không có phép gán thỏa mãn)', '✗ UNSAT (ninguna asignación satisface la fórmula)'],
+    'Ready': ['Sẵn sàng', 'Listo'],
+    'Points reassigned': ['Đã gán lại các điểm', 'Puntos reasignados'],
+    'Centroids updated': ['Đã cập nhật các tâm cụm', 'Centroides actualizados'],
+    'Converged ✓': ['Đã hội tụ ✓', 'Convergencia alcanzada ✓'],
+    'Identity': ['Bộ lọc đồng nhất', 'Identidad'],
+  };
+
+  function feedbackText(el, source) {
+    if (!el || (current !== 'vi' && current !== 'es')) return null;
+    const index = current === 'vi' ? 0 : 1;
+    if (el.dataset?.i18n === 'ws-pick' && el.closest('.ws-q')) {
+      return index === 0 ? 'Hãy chọn một đáp án trước.' : 'Primero elige una respuesta.';
+    }
+    if (el.id === 'a11yLiveRegion' && source.startsWith('State summary updated: ')) {
+      // The lab replaces its grid before it announces the same fields. Read those
+      // pairs in order instead of parsing delimiters in a learner's formula.
+      const labels = document.querySelectorAll('#a11yStateSummary dt');
+      if (!labels.length || Array.from(labels).some(label => label.nextElementSibling?.tagName !== 'DD')) return null;
+      const prefix = index === 0 ? 'Đã cập nhật trạng thái: ' : 'Estado actualizado: ';
+      return prefix + Array.from(labels, label =>
+        label.textContent + ': ' + label.nextElementSibling.textContent).join('; ');
+    }
+    if (el.parentElement?.id !== 'a11yStateSummary') return null;
+    if (el.tagName === 'DT') return summaryLabels[source]?.[index] ?? data[current]?.strings?.[source] ?? source;
+    if (el.tagName !== 'DD') return null;
+    const field = el.previousElementSibling?.firstChild;
+    if (field && textSource(field) === 'Input') return source;
+    if (Object.hasOwn(summaryValues, source)) return summaryValues[source][index];
+    if (/^Stage \d+ \/ \d+$/.test(source)) return source.replace('Stage', index === 0 ? 'Giai đoạn' : 'Etapa');
+    if (/^Step \d+ \/ \d+$/.test(source)) return source.replace('Step', index === 0 ? 'Bước' : 'Paso');
+    return null;
+  }
+
   function translateTextNode(node) {
     if (skipNode(node)) return;
     const live = node.nodeValue || '';
     if (!originalText.has(node)) originalText.set(node, live);
     const source = textSource(node);
     const footerKey = node.parentElement?.closest('footer [data-i18n]')?.dataset.i18n;
-    // Match formatted teacher prose only; retain source and outer whitespace.
-    const proseKey = node.parentElement?.closest('.for-teachers')
-      ? source.replace(/\s+/g, ' ').trim() : null;
+    // Normalize lookup whitespace only in owned prose; preserve source bytes.
+    const teacher = node.parentElement?.closest('.for-teachers');
+    const articleBody = node.parentElement?.closest('article.essay')
+      && !node.parentElement?.closest('.essay-primer,details,textarea,input,[contenteditable]');
+    const proseKey = teacher || articleBody ? source.replace(/\s+/g, ' ').trim() : null;
     const proseMap = proseKey === null ? null
-      : Object.assign({}, mapFor(current), data[current]?.teacher || {}, teacherLabels[current] || {});
+      : Object.assign({}, mapFor(current), teacher ? data[current]?.teacher || {} : {},
+        teacher ? teacherLabels[current] || {} : {});
     const prose = proseMap && Object.prototype.hasOwnProperty.call(proseMap, proseKey)
       ? source.replace(/\S(?:[\s\S]*\S)?/, () => proseMap[proseKey]) : null;
-    const translated = footerLabels[current]?.[footerKey] || prose || translateString(source);
+    const translated = feedbackText(node.parentElement, source)
+      ?? (footerLabels[current]?.[footerKey] || prose || translateString(source));
     if (translated !== live) {
       lastAppliedText.set(node, translated);
       applying = true;
@@ -5204,7 +5392,7 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 </script>
-<div class="v14-version-provenance" data-v14-version-provenance="true" role="contentinfo">AI Playgrounds · v1.9.6</div>
+<div class="v14-version-provenance" data-v14-version-provenance="true" role="contentinfo">AI Playgrounds · v1.9.7</div>
 
 <script id="bayes-engagement-excellence-runtime">
 (()=>{'use strict';
@@ -5225,7 +5413,7 @@ init();
 </script>
 
 <!-- AI Playgrounds aggregate analytics: canonical host only; no cookies; no third-party script; DNT/GPC and opt-out respected. -->
-<script data-ai-playgrounds-analytics="v1.9.6">
+<script data-ai-playgrounds-analytics="v1.9.7">
 (function () {
   'use strict';
   var CANONICAL_HOST = 'lmdixon23.github.io';
@@ -5309,14 +5497,14 @@ init();
     count: function (name, title) { sendEvent(name, title); }
   };
 
-  document.addEventListener('click', function (event) {
-    var out = event.target.closest('#analytics-opt-out');
-    var inn = event.target.closest('#analytics-opt-in');
-    if (out) { event.preventDefault(); window.aiPlaygroundsAnalytics.optOut(); return; }
-    if (inn) { event.preventDefault(); window.aiPlaygroundsAnalytics.optIn(); return; }
+  document.addEventListener('click', function (e) {
+    var out = e.target.closest('#analytics-opt-out');
+    var inn = e.target.closest('#analytics-opt-in');
+    if (out) { e.preventDefault(); window.aiPlaygroundsAnalytics.optOut(); return; }
+    if (inn) { e.preventDefault(); window.aiPlaygroundsAnalytics.optIn(); return; }
     if (!enabled) return;
 
-    var link = event.target.closest('a[href]');
+    var link = e.target.closest('a[href]');
     if (link) {
       var href = link.getAttribute('href') || '';
       var app = href.match(/playgrounds\/([^/?#]+)\/?/i);
@@ -5326,11 +5514,11 @@ init();
     }
 
     if (PAGE_KIND === 'applet') {
-      var control = event.target.closest('main button, main [role="button"], .workspace button, .controls button');
-      if (control && !control.closest('header, nav, footer, .toolbar')) {
-        var key = 'ai-playgrounds-engaged-' + PAGE_SLUG;
-        if (storageGet(sessionStorage, key) !== '1') {
-          storageSet(sessionStorage, key, '1');
+      var c = e.target.closest('main button, main [role="button"], .workspace button, .controls button');
+      if(c && (e.isTrusted||c.__apKey) && !c.closest('header, nav, footer, .toolbar')) {
+        var k = 'ai-playgrounds-engaged-' + PAGE_SLUG;
+        if (storageGet(sessionStorage, k) !== '1') {
+          storageSet(sessionStorage, k, '1');
           sendEvent('engaged/' + clean(PAGE_SLUG), 'First substantive applet interaction: ' + clean(PAGE_SLUG));
         }
       }
@@ -5340,6 +5528,54 @@ init();
   if (!enabled) return;
   sendPage();
 })();
+</script>
+<!--
+Offline recovery is limited to a trusted reload of the same file entry.
+Restoration fills the form only. The next edit merges against storage. An intact removal
+marker rules it out, even if getItem hides the key. A concurrent Clear
+invalidates a pending transfer. Always allow deletion at quota.
+One owner merges pending edits into the latest packet before legacy
+handlers. An intentionally empty capture stays empty.
+-->
+<script type="application/json" id="classroom-draft-messages">
+{
+  "en": {
+    "localClear": "Cleared here. Storage is full. Check any other open tabs for copies.",
+    "recovered": "Recovered on this page only. Edit an answer to save again, or copy or print your work now.",
+    "confirm": "Clear this lab’s saved answers and captured evidence? This cannot be undone.",
+    "failed": "Your draft could not be saved in this browser. Copy or print it before closing this page.",
+    "cleared": "Local answers and captured evidence cleared.",
+    "removeFailed": "The saved draft could not be cleared. Your answers are still here.",
+    "restoreFailed": "The saved draft could not be read. Copy or print your work before reloading; clear the draft only if you want to discard it."
+  },
+  "zh": {
+    "localClear": "已清除此处的内容。存储空间已满，请检查其他打开的标签页中是否有副本。",
+    "recovered": "仅在本页恢复了作答。修改答案即可重新保存，也可以立即复制或打印。",
+    "confirm": "清除此实验已保存的答案和状态记录？此操作无法撤销。",
+    "failed": "无法在此浏览器中保存草稿。关闭页面前请复制或打印。",
+    "cleared": "已清除本地答案和状态记录。",
+    "removeFailed": "无法清除已保存的草稿。你的答案仍保留在这里。",
+    "restoreFailed": "无法读取已保存的草稿。重新加载前请复制或打印你的内容；只有确认要丢弃草稿时才清除它。"
+  },
+  "vi": {
+    "localClear": "Đã xóa ở đây. Bộ nhớ đã đầy. Hãy kiểm tra xem các thẻ khác đang mở có bản sao hay không.",
+    "recovered": "Bài làm chỉ được khôi phục trên trang này. Hãy sửa một câu trả lời để lưu lại, hoặc sao chép hay in bài ngay.",
+    "confirm": "Xóa câu trả lời đã lưu và bằng chứng đã chụp của bài này? Không thể hoàn tác.",
+    "failed": "Không thể lưu bản nháp trong trình duyệt này. Hãy sao chép hoặc in trước khi đóng trang.",
+    "cleared": "Đã xóa câu trả lời cục bộ và bằng chứng đã chụp.",
+    "removeFailed": "Không thể xóa bản nháp đã lưu. Câu trả lời của bạn vẫn còn ở đây.",
+    "restoreFailed": "Không thể đọc bản nháp đã lưu. Hãy sao chép hoặc in bài trước khi tải lại; chỉ xóa bản nháp nếu muốn bỏ nó."
+  },
+  "es": {
+    "localClear": "Se borró aquí. El almacenamiento está lleno. Comprueba si hay copias en otras pestañas abiertas.",
+    "recovered": "Tu trabajo se recuperó solo en esta página. Edita una respuesta para volver a guardarlo, o copia o imprime tu trabajo ahora.",
+    "confirm": "¿Borrar las respuestas guardadas y la evidencia capturada de este laboratorio? No se puede deshacer.",
+    "failed": "No se pudo guardar el borrador en este navegador. Cópialo o imprímelo antes de cerrar esta página.",
+    "cleared": "Se borraron las respuestas locales y la evidencia capturada.",
+    "removeFailed": "No se pudo borrar el borrador guardado. Tus respuestas siguen aquí.",
+    "restoreFailed": "No se pudo leer el borrador guardado. Copia o imprime tu trabajo antes de recargar; bórralo solo si deseas descartarlo."
+  }
+}
 </script>
 <script id="classroom-draft-runtime">
 (() => {
@@ -5353,14 +5589,9 @@ init();
   const slug = window.APPLET_LEARNER_PROFILE?.slug;
   const key = original ? 'ai-playgrounds-lab-' + slug : 'ai-playgrounds-quick-assign:' + root.dataset.quickAssignId;
   const locale = () => document.documentElement.lang.toLowerCase().split('-')[0];
-  const COPY = {
-    en: {confirm:'Clear this lab’s saved answers and captured evidence? This cannot be undone.', failed:'Your draft could not be saved in this browser. Copy or print it before closing this page.', cleared:'Local answers and captured evidence cleared.', removeFailed:'The saved draft could not be cleared. Your answers are still here.', restoreFailed:'The saved draft could not be read. Copy or print your work before reloading; clear the draft only if you want to discard it.'},
-    zh: {confirm:'清除此实验已保存的答案和状态记录？此操作无法撤销。', failed:'无法在此浏览器中保存草稿。关闭页面前请复制或打印。', cleared:'已清除本地答案和状态记录。', removeFailed:'无法清除已保存的草稿。你的答案仍保留在这里。', restoreFailed:'无法读取已保存的草稿。重新加载前请复制或打印你的内容；只有确认要丢弃草稿时才清除它。'},
-    vi: {confirm:'Xóa câu trả lời đã lưu và bằng chứng đã chụp của bài này? Không thể hoàn tác.', failed:'Không thể lưu bản nháp trong trình duyệt này. Hãy sao chép hoặc in trước khi đóng trang.', cleared:'Đã xóa câu trả lời cục bộ và bằng chứng đã chụp.', removeFailed:'Không thể xóa bản nháp đã lưu. Câu trả lời của bạn vẫn còn ở đây.', restoreFailed:'Không thể đọc bản nháp đã lưu. Hãy sao chép hoặc in bài trước khi tải lại; chỉ xóa bản nháp nếu muốn bỏ nó.'},
-    es: {confirm:'¿Borrar las respuestas guardadas y la evidencia capturada de este laboratorio? No se puede deshacer.', failed:'No se pudo guardar el borrador en este navegador. Cópialo o imprímelo antes de cerrar esta página.', cleared:'Se borraron las respuestas locales y la evidencia capturada.', removeFailed:'No se pudo borrar el borrador guardado. Tus respuestas siguen aquí.', restoreFailed:'No se pudo leer el borrador guardado. Copia o imprime tu trabajo antes de recargar; bórralo solo si deseas descartarlo.'}
-  };
+  const COPY = JSON.parse(document.getElementById('classroom-draft-messages').textContent);
   const copy = () => COPY[locale()] || COPY.en;
-  const message = name => { if (status) { status.textContent = copy()[name]; status.dataset.draftError = ['failed','removeFailed','restoreFailed'].includes(name) ? name : ''; } };
+  const message = name => { if (status) { status.textContent = copy()[name]; status.dataset.draftError = ['failed','removeFailed','restoreFailed','recovered','localClear'].includes(name) ? name : ''; } };
   new MutationObserver(() => { if (status?.dataset.draftError) message(status.dataset.draftError); }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   const captured = () => !!state && !!state.textContent.trim() && (state.hasAttribute('data-r4-no-translate') || state.dataset.qaStateReady === '1');
   function retainCapture(text, lang) {
@@ -5375,17 +5606,85 @@ init();
   const fieldName = field => field.dataset.labAnswer || field.dataset.qaAnswer;
   const dirty = new Set();
   let captureDirty = false, unreadable = false;
-  function readDraft() {
-    const data = JSON.parse(localStorage.getItem(key) || '{}');
+  let expected = false, stored = false, transfer, recovered;
+  const marker = 'ap-reload:' + key;
+  if (location.protocol === 'file:') {
+    try {
+      const entry = window.navigation?.currentEntry;
+      if (entry?.key) {
+        const handoff = entry.getState();
+        if (handoff?.labDraft === key) navigation.updateCurrentEntry({state: null});
+        expected = sessionStorage.getItem(marker) === entry.key &&
+          performance.getEntriesByType('navigation')[0]?.type === 'reload';
+        sessionStorage.removeItem(marker);
+        if (expected && handoff?.labDraft === key && handoff.entry === entry.key &&
+            handoff.path === location.pathname) transfer = handoff;
+        if (!('onpageswap' in window)) window.addEventListener('pagehide', () => {
+          try {
+            if (expected || stored) sessionStorage.setItem(marker, navigation.currentEntry.key);
+          } catch {}
+        });
+        window.addEventListener('pageswap', event => {
+          try {
+            const current = navigation.currentEntry;
+            if (!event.isTrusted || event.activation?.navigationType !== 'reload' ||
+                event.activation.entry?.key !== current.key) return;
+            if (expected || stored) sessionStorage.setItem(marker, current.key);
+            else sessionStorage.removeItem(marker);
+            if (!stored || dirty.size || captureDirty || unreadable ||
+                current.getState() != null) return;
+            const packet = localStorage.getItem(key);
+            if (!packet) return;
+            localStorage.setItem(marker, '1');
+            navigation.updateCurrentEntry({state: {labDraft:key, packet,
+              entry:current.key, path:location.pathname, time:Date.now()}});
+          } catch {}
+        });
+      }
+    } catch {}
+  }
+  function recover() {
+    const handoff = transfer;
+    transfer = undefined;
+    if (localStorage[marker] === 'clear' && !(key in localStorage)) {
+      expected = false;
+      return true;
+    }
+    if (!handoff || dirty.size || captureDirty || unreadable || !Number.isFinite(handoff.time)) return false;
+    const age = Date.now() - handoff.time;
+    if (!(age >= 0 && age < 15000) || typeof handoff.packet !== 'string' ||
+        marker in localStorage || key in localStorage) return false;
+    recovered = parsePacket(handoff.packet);
+    applyDraft(recovered, true);
+    expected = false;
+    message('recovered');
+    return true;
+  }
+
+  function restoreFailed() { unreadable = true; message('restoreFailed'); }
+  function parsePacket(raw) {
+    const data = JSON.parse(raw || '{}');
     if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid draft');
     for (const field of fields) if (data[fieldName(field)] !== undefined && typeof data[fieldName(field)] !== 'string') throw new Error('Invalid answer');
     if (data.__capture !== undefined && typeof data.__capture?.text !== 'string') throw new Error('Invalid capture');
+    return data;
+  }
+  function readDraft(merging = false) {
+    const raw = localStorage.getItem(key);
+    if (merging && recovered && raw === null && !(marker in localStorage) && !(key in localStorage)) return recovered;
+    if (merging && raw === null && (expected || fields.some(field => !dirty.has(fieldName(field)) && field.value) || (!captureDirty && captured()))) throw new Error('Missing draft while merging');
+    const data = parsePacket(raw);
+    if (raw !== null) expected = false;
+    stored = raw !== null;
     unreadable = false;
     return data;
   }
-  function applyDraft(data) {
-    for (const field of fields) if (!dirty.has(fieldName(field))) field.value = data[fieldName(field)] || '';
-    if (!captureDirty) {
+  function applyDraft(data, fillGaps = false) {
+    for (const field of fields) {
+      const name = fieldName(field);
+      if (!dirty.has(name) && (!fillGaps || !field.value)) field.value = data[name] || '';
+    }
+    if (!captureDirty && (!fillGaps || !captured())) {
       if (data.__capture) retainCapture(data.__capture.text, data.__capture.lang);
       else if (captured()) retainCapture('', locale());
     }
@@ -5394,31 +5693,59 @@ init();
     if (field) dirty.add(fieldName(field));
     captureDirty ||= refresh;
     try {
-      // Merge only this tab's edits into the latest stored packet. A stale tab
-      // must not replace another tab's different answer or explicit capture.
-      const latest = readDraft();
+      const latest = readDraft(true);
       const data = Object.fromEntries(fields.map(field => {
         const name = fieldName(field);
         return [name, dirty.has(name) ? field.value : latest[name] || ''];
       }));
       if (captureDirty && captured()) data.__capture = {text:state.textContent, lang:state.lang};
       else if (!captureDirty && latest.__capture) data.__capture = latest.__capture;
-      localStorage.setItem(key, JSON.stringify(data));
+      const raw = JSON.stringify(data);
+      try { localStorage.setItem(key, raw); }
+      catch (err) {
+        if (err.name !== 'QuotaExceededError' || location.protocol !== 'file:' ||
+            !(marker in localStorage)) throw err;
+        const mark = localStorage[marker];
+        localStorage.removeItem(marker);
+        try { localStorage.setItem(key, raw); }
+        catch (e) { localStorage.setItem(marker, mark); throw e; }
+      }
+      stored = true;
+      applyDraft(data, !recovered);
+      recovered = undefined;
       dirty.clear(); captureDirty = false;
       if (status?.dataset.draftError || Object.values(COPY).some(value => status?.textContent === value.cleared)) { status.textContent=''; delete status.dataset.draftError; }
-    } catch (_) { message('failed'); }
+    } catch { message('failed'); }
   }
-  try { applyDraft(readDraft()); }
-  catch (_) { unreadable = true; message('restoreFailed'); }
+  const captureSave = new MutationObserver(() => {
+    captureSave.disconnect();
+    save(null, true);
+  });
+  try {
+    const initial = readDraft();
+    applyDraft(initial);
+    if (!expected) transfer = undefined;
+    if (!Object.keys(initial).length) {
+      window.addEventListener('pageshow', () => {
+        try {
+          applyDraft(readDraft(), true);
+          if (expected && !recover()) { restoreFailed(); }
+        }
+        catch { restoreFailed(); }
+      }, {once:true});
+    }
+  } catch { restoreFailed(); }
   window.addEventListener('storage', event => {
-    if (event.key !== key && event.key !== null) return;
+    const cleared = event.key === marker && event.newValue === 'clear';
+    if (!cleared && event.key !== key && event.key !== null) return;
     try {
       if (event.storageArea !== localStorage) return;
-      // Read the latest value, not a possibly superseded queued storage event.
+      if (cleared || event.newValue === null) expected = false;
+      transfer = recovered = undefined;
+      if (status?.dataset.draftError === 'recovered') { status.textContent=''; delete status.dataset.draftError; }
       applyDraft(readDraft());
-    } catch (_) { unreadable = true; message('restoreFailed'); }
+    } catch { restoreFailed(); }
   });
-  // One owner saves the complete packet before legacy answer-only handlers run.
   document.addEventListener('input', event => {
     if (!fields.includes(event.target)) return;
     event.stopImmediatePropagation();
@@ -5429,24 +5756,29 @@ init();
     if (!button || !root.contains(button)) return;
     const action = button.dataset.labAction || button.dataset.qaAction;
     if (action === 'refresh' || action === 'refresh-state') {
-      // Capture is synchronous in each native packet; persist its finished result.
-      queueMicrotask(() => save(null, true));
+      if (state) captureSave.observe(state,{childList:true});
       return;
     }
     if (action !== 'clear') return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    if (!fields.some(field => field.value) && !captured() && !unreadable) return;
+    if (!fields.some(field => field.value) && !captured() && !unreadable && !transfer) return;
     if (!window.confirm(copy().confirm)) return;
-    try { localStorage.removeItem(key); }
-    catch (_) { message('removeFailed'); return; }
-    dirty.clear(); captureDirty = false; unreadable = false;
-    for (const field of fields) field.value = '';
-    if (state) {
-      // An empty capture is intentional; do not restore or recapture live results.
-      retainCapture('', locale());
+    let retry = false;
+    try {
+      if (location.protocol === 'file:') {
+        try { localStorage.setItem(marker, 'clear'); } catch { retry = true; }
+      }
+      localStorage.removeItem(key);
+      if (retry) try { localStorage.setItem(marker, 'clear'); retry = false; } catch {}
+      transfer = recovered = undefined;
     }
-    message('cleared');
+    catch { message('removeFailed'); return; }
+    captureSave.disconnect();
+    dirty.clear(); captureDirty = false; unreadable = expected = stored = false;
+    for (const field of fields) field.value = '';
+    if (state) retainCapture('', locale());
+    message(retry ? 'localClear' : 'cleared');
     fields[0]?.focus();
   }, true);
 })();

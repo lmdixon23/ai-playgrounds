@@ -1,6 +1,6 @@
 # AI Playgrounds Teacher Pack
 
-**Purpose.** This pack turns AI Playgrounds into ready-to-run classroom activities. The current suite contains **15 learner applets: 13 Foundations/course-track labs plus 2 Modern AI extensions**. It is designed for introductory AI, high-school computer science, early undergraduate survey courses, teacher training, and self-study.
+**Start with a question.** Which model would you keep? Ask students to predict which of three degrees will fit the training points best. Keep the points fixed, compare both errors, and ask whether the validation results support their choice. The current suite contains **15 learner applets: 13 Foundations/course-track labs plus 2 Modern AI extensions**. It is designed for introductory AI, high-school computer science, early undergraduate survey courses, teacher training, and self-study.
 
 **Language scope.** All 15 learner applets and Quick Assigns support English, Simplified Chinese, Vietnamese, and Spanish. The website Teacher Pack and Curriculum Map use English and Simplified Chinese; this text guide and the NN-1/CNN-1 Activity Pack pilot are English-only. Do not infer site-wide four-language coverage from the applet boundary.
 

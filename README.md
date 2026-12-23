@@ -1,8 +1,8 @@
 # AI Playgrounds
 
-> **Start in five minutes:** open the live site, choose one applet, make a prediction, change one variable, and explain the trace. [Live suite](https://lmdixon23.github.io/ai-playgrounds/) · [Teacher Pack](https://lmdixon23.github.io/ai-playgrounds/teacher-pack.html) · [Activity Packs](https://lmdixon23.github.io/ai-playgrounds/activities/) · [Analytics and privacy](docs/ANALYTICS_AND_PRIVACY.md)
+> **Try a lab in five minutes.** Open the [Overfitting Explorer](https://lmdixon23.github.io/ai-playgrounds/playgrounds/overfitting/). Which model would you keep? Try three degrees on the same points. Compare both errors before you decide. [Live suite](https://lmdixon23.github.io/ai-playgrounds/) · [Teacher Pack](https://lmdixon23.github.io/ai-playgrounds/teacher-pack.html) · [Activity Packs](https://lmdixon23.github.io/ai-playgrounds/activities/) · [Analytics and privacy](docs/ANALYTICS_AND_PRIVACY.md)
 
-[Public v1.9.6 release](https://github.com/lmdixon23/ai-playgrounds/releases/tag/v1.9.6)
+[v1.9.7 release notes](RELEASE_NOTES.md) · [Earlier versions](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Archived v1.0.1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21854217.svg)](https://doi.org/10.5281/zenodo.21854217)
 
@@ -14,15 +14,17 @@ Each learner applet runs without an account or backend. Learner-facing support i
 
 **Classroom downloads:** [Download any of the fifteen standalone HTML files or their ZIP](https://lmdixon23.github.io/ai-playgrounds/downloads.html). Each downloaded lab works independently, including its four learner languages and Quick Assign.
 
-**Current release:** v1.9.6 improves classroom draft recovery, keyboard navigation, translated assignments, enlarged-text readability, and offline downloads. It corrects educational explanations, Minimax prediction/reveal behavior, reinforcement-learning updates and Bayesian preset inference. Featured experiments lead directly to the native controls in all fifteen labs. See [release notes](RELEASE_NOTES.md) for changes and limitations.
+**What changed in v1.9.7?** Students can compare models on fixed data, inspect KNN results with the keyboard, and switch languages without losing the values in their feedback. The [release notes](RELEASE_NOTES.md) explain how to protect drafts when working offline.
 
-**Archived v1.0.1 DOI:** [10.5281/zenodo.21854217](https://doi.org/10.5281/zenodo.21854217) · **All-versions DOI:** [10.5281/zenodo.21854216](https://doi.org/10.5281/zenodo.21854216). The archived DOI identifies v1.0.1, not v1.9.6.
+**Archived v1.0.1 DOI:** [10.5281/zenodo.21854217](https://doi.org/10.5281/zenodo.21854217) · **All-versions DOI:** [10.5281/zenodo.21854216](https://doi.org/10.5281/zenodo.21854216). The archived DOI identifies v1.0.1, not v1.9.7 or the published v1.9.6.
 
-### 15-second demo
+### 15-second demo · archived v1.0.1
 
-[![AI Playgrounds demo showing the interactive suite in use](media/AI_Playgrounds_Demo_15s.gif)](https://lmdixon23.github.io/ai-playgrounds/media/AI_Playgrounds_Demo_15s.mp4)
+Preserved v1.0.1 footage (about 14 seconds) shows Pathfinding, Overfitting and Q-Learning from the original twelve-lab, English/Chinese suite. It is not a preview of all fifteen current labs or their current interfaces; the media remains unchanged as release history.
 
-**[▶ Open the full-resolution demo](https://lmdixon23.github.io/ai-playgrounds/media/AI_Playgrounds_Demo_15s.mp4)**
+[![Historical v1.0.1 demo of Pathfinding, Overfitting and Q-Learning](media/AI_Playgrounds_Demo_15s.gif)](https://lmdixon23.github.io/ai-playgrounds/media/AI_Playgrounds_Demo_15s.mp4)
+
+**[▶ Open the full-resolution historical demo](https://lmdixon23.github.io/ai-playgrounds/media/AI_Playgrounds_Demo_15s.mp4)**
 
 ## How learners use the suite
 

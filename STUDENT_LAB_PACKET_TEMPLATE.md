@@ -28,7 +28,7 @@ When using the lab's response packet, select **Refresh state** after the result 
 
 ## 3. Explain
 
-Explain how the mechanism produced that result. Use relevant course terms accurately; explain the connection rather than only listing terms.
+Which step caused the result? Name the rule the algorithm used. Explain how it led from the change you made to the evidence you recorded.
 
 ## 4. Transfer
 
