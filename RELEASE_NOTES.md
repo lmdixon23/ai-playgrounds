@@ -1,4 +1,17 @@
-# AI Playgrounds v1.9.7
+# AI Playgrounds v1.9.8
+
+## Choose a model before you see the validation scores
+
+In [Which model would you keep?](https://lmdixon23.github.io/ai-playgrounds/lessons/which-model-would-you-keep/) students predict which curve will work best for a new reading. They reveal the scores, reconsider their choice on a second sample, and decide what data a final test would need.
+
+- **On screen** · Use the recorded comparison or try the [Overfitting Explorer](https://lmdixon23.github.io/ai-playgrounds/playgrounds/overfitting/index.html?mode=classroom#quick-assign-qa-overfit-01). If you print from the lesson, each printout includes only the selected step.
+- **On paper** · Print the [four A4 sheets (PDF)](https://lmdixon23.github.io/ai-playgrounds/lessons/which-model-would-you-keep/which-model-would-you-keep.pdf) single-sided at actual size. Give out one sheet at a time. Students can complete the activity without a device.
+
+Both editions are in English and available separately from the [15-lab offline ZIP](https://lmdixon23.github.io/ai-playgrounds/downloads.html). The examples were recorded with v1.9.6 and the activity was tested with v1.9.7. See the [citation and reuse guidance](https://lmdixon23.github.io/ai-playgrounds/research-and-citation.html) for the lesson’s CC BY 4.0 terms and the separate MIT software license.
+
+Human learner, educator, and screen-reader studies remain deferred. Release checks do not establish learning gains or accessibility conformance.
+
+## Published v1.9.7 notes (historical)
 
 ## Which model would you keep?
 

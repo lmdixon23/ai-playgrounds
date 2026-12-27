@@ -14,6 +14,7 @@ A passing learner-language check does not mean that every page in the website or
 | Curriculum Map | yes | yes | no | no |
 | Research and citation page | yes | yes | no | no |
 | NN-1 and CNN-1 Activity Packs and their index | yes | no | no | no |
+| Which model would you keep? (lesson and four A4 sheets) | yes | no | no | no |
 | Download instructions and repository Markdown guides | yes | no | no | no |
 
 Other support pages must be inspected individually; a link to a four-language lab does not make the linking page four-language. An isolated bilingual download notice also does not establish complete page coverage.

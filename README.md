@@ -2,8 +2,8 @@
 
 > **Try a lab in five minutes.** Open the [Overfitting Explorer](https://lmdixon23.github.io/ai-playgrounds/playgrounds/overfitting/). Which model would you keep? Try three degrees on the same points. Compare both errors before you decide. [Live suite](https://lmdixon23.github.io/ai-playgrounds/) · [Teacher Pack](https://lmdixon23.github.io/ai-playgrounds/teacher-pack.html) · [Activity Packs](https://lmdixon23.github.io/ai-playgrounds/activities/) · [Analytics and privacy](docs/ANALYTICS_AND_PRIVACY.md)
 
-[v1.9.7 release notes](RELEASE_NOTES.md) · [Earlier versions](CHANGELOG.md)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[v1.9.8 release notes](RELEASE_NOTES.md) · [Earlier versions](CHANGELOG.md)
+[![Software license: MIT](https://img.shields.io/badge/software-MIT-blue.svg)](LICENSE)
 [![Archived v1.0.1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21854217.svg)](https://doi.org/10.5281/zenodo.21854217)
 
 AI Playgrounds is a suite of **15 multilingual, offline-ready applets** for inspecting artificial-intelligence mechanisms through controlled experiments rather than passive animations. The catalogue contains **13 Foundations/course-track labs** and **2 Modern AI extensions**, spanning search, logic, probability, machine learning, neural networks, computer vision, reinforcement learning, adversarial search, Transformer language modeling, and agent tool use.
@@ -14,9 +14,9 @@ Each learner applet runs without an account or backend. Learner-facing support i
 
 **Classroom downloads:** [Download any of the fifteen standalone HTML files or their ZIP](https://lmdixon23.github.io/ai-playgrounds/downloads.html). Each downloaded lab works independently, including its four learner languages and Quick Assign.
 
-**What changed in v1.9.7?** Students can compare models on fixed data, inspect KNN results with the keyboard, and switch languages without losing the values in their feedback. The [release notes](RELEASE_NOTES.md) explain how to protect drafts when working offline.
+**New in v1.9.8** · [Which model would you keep?](https://lmdixon23.github.io/ai-playgrounds/lessons/which-model-would-you-keep/) Predict which curve will work best on new data before you reveal the scores. Use the English lesson on screen or print the [four A4 sheets (PDF)](https://lmdixon23.github.io/ai-playgrounds/lessons/which-model-would-you-keep/which-model-would-you-keep.pdf) for a paper-only activity.
 
-**Archived v1.0.1 DOI:** [10.5281/zenodo.21854217](https://doi.org/10.5281/zenodo.21854217) · **All-versions DOI:** [10.5281/zenodo.21854216](https://doi.org/10.5281/zenodo.21854216). The archived DOI identifies v1.0.1, not v1.9.7 or the published v1.9.6.
+**Archived v1.0.1 DOI:** [10.5281/zenodo.21854217](https://doi.org/10.5281/zenodo.21854217) · **All-versions DOI:** [10.5281/zenodo.21854216](https://doi.org/10.5281/zenodo.21854216). The archived DOI identifies v1.0.1, not v1.9.8.
 
 ### 15-second demo · archived v1.0.1
 
@@ -89,7 +89,9 @@ Historical releases and their original bytes remain unchanged. [Release history]
 
 ## Reuse and citation
 
-The project is released under the [MIT License](LICENSE).
+The software uses the [MIT License](LICENSE). For the teaching activity, cite AI Playgrounds, [Which model would you keep?](https://lmdixon23.github.io/ai-playgrounds/lessons/which-model-would-you-keep/), and the lesson URL. The lesson text, questions, and arrangement use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit AI Playgrounds and Logan M. Dixon, keep the notices, link to the source and license, and describe changes. The HTML code, CSS, and JavaScript carry separate MIT terms in the lesson.
+
+Logan M. Dixon developed the software with AI assistance. OpenAI Codex assisted with lesson writing, design, implementation, and verification. The recorded synthetic examples come from v1.9.6. The lesson was tested with v1.9.7 and first distributed with v1.9.8.
 
 - [Architecture](ARCHITECTURE.md)
 - [Applet design-system contract](docs/APPLET_DESIGN_SYSTEM_CONTRACT.md)

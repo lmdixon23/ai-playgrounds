@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Choose a curve for a sensor reading, compare it on new points, and decide how to test your recommendation. A four-step AI Playgrounds lesson.">
+<title>Which model would you keep? | AI Playgrounds</title>
+<style>
+:root{color-scheme:light dark;--bg:#fefdf8;--paper:#fff;--ink:#192b3a;--quiet:#43596b;--green:#00624d;--tint:#ecf7f1;--line:#79928c;--saffron:#914112;--wash:#fff3df;--focus:#823cac;--small:#f1f5f7}
+@media(prefers-color-scheme:dark){:root{--bg:#101a22;--paper:#162631;--ink:#f2f6f7;--quiet:#c2d5df;--green:#88e5c4;--tint:#153d37;--line:#93b7ae;--saffron:#ffd090;--wash:#3e3023;--focus:#ffe678;--small:#223742}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1.12rem/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}main,.top,footer{max-width:46rem;margin:auto;padding:0 1.45rem}
+[hidden]{display:none!important}.top{padding-top:1.35rem}.brand,.pager,.routes{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem}.brand{font-size:.96rem;color:var(--green);font-weight:700}.brand span:first-child{display:flex;align-items:center;gap:.6em}.brand span:first-child:before{content:"";width:1.45em;height:.72em;border-top:.25em solid;border-bottom:.25em solid;transform:skew(-27deg)}
+a{color:var(--green);font-weight:650;text-decoration:underline;text-underline-offset:.19em;text-decoration-thickness:.09em}a:hover{text-decoration-thickness:.17em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:.2em}label:focus-within{outline:3px solid var(--focus);outline-offset:3px}
+a,summary,input,label,h1,h2,section{scroll-margin-block:1.2rem}
+nav ol{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;gap:.42rem;padding:0;margin:1.18rem 0 1.95rem}
+nav a{display:block;text-decoration:none;color:var(--quiet);font-size:.92rem;line-height:1.34;min-height:44px;padding:.55em .1em;border-top:3px solid var(--line)}
+nav a[aria-current]{font-weight:750;color:var(--green);border-color:var(--green);background:var(--tint)}
+nav a:hover{text-decoration:underline}
+h1,h2,p,li,legend,blockquote,caption{text-wrap:pretty}
+h1,h2{line-height:1.17;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(1.85rem,5.3vw,2.72rem);margin:.4rem 0 1rem}
+h2,legend{font-size:1.21em;font-weight:700;margin:1.4em 0 .5em;line-height:1.28}
+p{margin:.7em 0}.intro{font-size:1.13em;line-height:1.43}.eyebrow{font-size:.85em;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--saffron)}
+p.hint,footer{font-size:.92em;color:var(--quiet)}.restart{font-size:.92em}
+aside,blockquote{margin:1.2em 0;border-left:.25rem solid var(--green);background:var(--tint);padding:.8em 1em}aside>*:first-child{margin-top:0}aside>*:last-child{margin-bottom:0}
+blockquote{font-weight:600;font-size:1.15em}.trouble{background:var(--wash);border-color:var(--saffron)}.trouble strong{color:var(--saffron)}
+table{border-spacing:0;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums;text-align:right;margin:1.22rem 0 1rem;background:var(--paper);border-bottom:1px solid var(--line)}
+caption{color:var(--green);text-align:left;font-size:.94em;font-weight:700;line-height:1.4;margin-bottom:.56em}
+td,th{padding:.62em .83em;line-height:1.32}th{background:var(--small)}
+thead th{background:var(--tint);border-bottom:1px solid var(--green)}
+th:first-child{text-align:left;width:26%}tbody tr+tr>*{border-top:1px solid var(--line)}td{white-space:nowrap;font-weight:600}
+fieldset{border:0;padding:0;margin:1.5em 0 .9em;min-width:0}legend{padding:0}.choices{display:grid;grid-template-columns:auto auto 1fr;gap:.62rem}label{display:flex;align-items:center;gap:.55em;min-height:48px;border:1px solid var(--line);border-radius:.5em;background:var(--paper);padding:.54em .7em;font-weight:600;cursor:pointer}
+input{width:1.17em;height:1.17em;accent-color:var(--green);margin:0;flex:none;font:inherit}label:has(:checked){box-shadow:inset 0 0 0 2px var(--green);background:var(--tint)}
+details{border:1px solid var(--line);border-radius:.62em;background:var(--paper);padding:0 1.05em;margin:1.05em 0}
+summary{cursor:pointer;color:var(--green);font-weight:700;line-height:1.35;padding:.84em 0;min-height:46px}
+details[open]{padding-bottom:.72em}details[open]>summary{border-bottom:1px solid var(--line);margin-bottom:1em}
+details[open] h2:first-of-type{margin-top:.78em}
+summary span{display:block;margin-top:.4em;color:var(--quiet);font-weight:400;font-size:.94em}
+ol{padding-left:1.5em}ol li{margin:0}section li{margin:.64em 0;padding-left:.22em}section li::marker{color:var(--green);font-weight:700}
+.pager{border-top:1px solid var(--line);padding:1rem 0;margin-top:1.55em}
+.pager a,.routes a{display:inline-flex;align-items:center;min-height:46px;padding:.55em .76em;border-radius:.48em}
+a.go{color:var(--paper);background:var(--green);text-decoration:none;margin-left:auto}a.go:hover{text-decoration:underline}
+footer{font-size:.86rem;line-height:1.55;padding-bottom:2rem}footer p{border-top:1px solid var(--line);padding-top:1em}
+@media(max-width:39rem){main,.top,footer{padding-left:1rem;padding-right:1rem}body{font-size:1.03rem}.choices{grid-template-columns:1fr}
+nav ol{grid-template-columns:1fr 1fr;margin-bottom:1.15em}
+td,th{padding:.55em .16em}table{font-size:1rem}details{padding:0 .76em}aside{padding:.76em}.pager a,.routes a{justify-content:center;width:100%}}
+@media(max-width:24rem){details details{padding-inline:.38em}td,th{padding-inline:.08em}th:first-child{width:25%}thead th{hyphens:auto}details{padding-inline:.56em}}
+@media(forced-colors:active){a.go,nav a[aria-current]{outline:1px solid}nav a[aria-current]:focus-visible,a.go:focus-visible,:focus-visible,label:focus-within{outline:3px solid Highlight;outline-offset:3px}}
+@media print{:root{--bg:white;--paper:white;--ink:black;--green:#00483a;--quiet:#203040;--small:#eee;--tint:#eee;--wash:#eee;--saffron:#602400}.top nav,.pager,.restart{display:none}table,blockquote,aside{break-inside:avoid}}
+main section,details{container-type:inline-size}
+tbody span{display:none}
+@container (max-width:19em){
+table,caption,tbody,tr,th,td{display:block;width:100%}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+thead th{width:auto}
+tbody th:first-child{width:100%;padding:.4em .35em}
+tbody span{display:inline}
+td{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:.1em .4em;padding:.4em .35em}
+td span{white-space:normal;text-align:left;font-weight:400}
+tbody tr+tr>td{border-top:none}
+}
+
+.print-help{color:var(--quiet);font-size:.9em;line-height:1.38;margin:.3rem 0 .55rem}
+.print-help details{background:transparent;border:0;margin:0;padding:0}
+.print-help summary{font-size:1em;min-height:32px;padding:.28em 0}
+.scope{margin-bottom:0}
+.paper-scope{display:none}
+#handout a{display:inline-block;padding:.35em 0}
+#recall{padding:.65em .9em;border-left:4px solid var(--green);background:var(--tint);font-weight:600}
+#license p{overflow-wrap:anywhere}
+@media print{
+ @page{size:auto;margin:15mm}
+ .top,main,footer{max-width:none;padding:0}
+ body{font-size:12pt;line-height:1.3}
+ .paper-scope{display:block;border-bottom:1pt solid;font-weight:700;padding-bottom:5pt}
+ .print-help,.brand,.pager,nav,.restart,details:not([open]){display:none!important}
+ main section{display:none}
+ main section:target,main:not(:has(section:target)) section:first-child{display:block}
+ h1{font-size:23pt}h2{font-size:15pt}h1,h2,summary{break-after:avoid}
+ details{border:0;padding:0;margin:1em 0}
+ table,fieldset{break-inside:avoid}
+ footer{font-size:9pt;break-inside:auto}
+ footer p{margin:.4em 0;padding-top:.5em}footer p:first-child{margin-top:1em}
+ .choices{grid-template-columns:1fr 1fr 2fr}
+ label{min-height:0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="brand"><span>AI Playgrounds / Model selection</span><span id="handout" data-pdf="which-model-would-you-keep.pdf"></span></div>
+<div class="print-help">
+<p class="scope">Browser printing covers only the selected step. Open the sections you want to include.</p>
+<noscript>Select a step below before printing. Step 1 prints by default.</noscript>
+<details><summary>Printing offline or without the PDF</summary>
+<p>For the four A4 sheets, open <strong>which-model-would-you-keep.pdf</strong> if you saved it. Print it single-sided at actual size. With only this HTML file, print each step separately. Keep later sheets out of sight until you’ve made each choice.</p>
+</details></div>
+<p class="paper-scope">Which model would you keep? · Selected step only</p>
+<nav aria-label="Lesson steps"><ol>
+<li><a href="#predict">1. Predict</a></li><li><a href="#compare">2. Compare</a></li>
+<li><a href="#try-again">3. Try again</a></li><li><a href="#transfer">4. Transfer</a></li>
+</ol></nav>
+</header>
+<main>
+<section id="predict" aria-labelledby="p1">
+<p class="eyebrow">Step 1 of 4 · Predict</p>
+<h1 id="p1" tabindex="-1">Which model would you keep?</h1>
+<p class="intro">A sensor moves along a track. Tomorrow it will stop at a position you haven’t measured. Which curve would you use to predict the reading there?</p>
+<p>You can finish all four steps here. Keep paper handy for notes. The live lab in Step 3 is optional. You’ll need to compare decimals, but you won’t need to code.</p>
+<p>Your team fitted two curves to the same <strong>20 readings</strong>. These are the training points. Each curve is a polynomial model. A higher degree gives it more freedom to bend.</p>
+<table role="table"><caption>Sample A · The 20 training points</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Degree</th><th role="columnheader" scope="col">Train MSE</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row"><span aria-hidden="true">Degree </span>5</th><td role="cell"><span aria-hidden="true">Train MSE </span>0.0091</td></tr><tr role="row"><th role="rowheader" scope="row"><span aria-hidden="true">Degree </span>8</th><td role="cell"><span aria-hidden="true">Train MSE </span>0.0047</td></tr></tbody></table>
+<details><summary>How do I read the score?</summary>
+<p>For each point, subtract the reading from the prediction. Square that difference, then average all the squares. That’s the <strong>mean squared error (MSE)</strong>.</p>
+<p>Squaring keeps misses on opposite sides from canceling. If one prediction is 2 units high and another is 2 units low, each contributes 4 to the average.</p></details>
+<p>Smaller mean squared error (MSE) means a closer fit on the points scored. <strong>Which curve fits the 20 readings better?</strong> Use both scores.</p>
+<fieldset><legend>Which would you trust tomorrow?</legend>
+<div class="choices">
+<label><input type="radio" name="pick" value="Degree 5" autocomplete="off">Degree 5</label>
+<label><input type="radio" name="pick" value="Degree 8" autocomplete="off">Degree 8</label>
+<label><input type="radio" name="pick" value="I need more information" autocomplete="off">I need more information</label>
+</div></fieldset>
+<p>Write down one reason for your choice before going on. If you’re undecided, name the comparison you’d like to see and explain why it would help.</p>
+<p class="hint">Keep your own notes. The page sends no answers. If Tab skips links, enable full keyboard navigation in your browser or device settings.</p>
+<div class="pager"><a class="go" href="#compare">Compare my prediction</a></div>
+</section>
+<section id="compare" aria-labelledby="p2">
+<p class="eyebrow">Step 2 of 4 · Compare</p>
+<h1 id="p2" tabindex="-1">Would you change your mind?</h1>
+<p class="restart">Need the original scores? <a href="#predict">Make your prediction in Step 1</a>.</p>
+<p id="recall" hidden></p>
+<p class="intro">Before fitting either curve, the team set aside 200 other readings. The two models now predict those same readings. These are the <strong>validation points</strong>.</p>
+<details id="reveal"><summary>Reveal both sets of scores</summary>
+<table role="table"><caption>Sample A · The same two curves</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Degree</th><th role="columnheader" scope="col">Train MSE</th><th role="columnheader" scope="col">Validation MSE</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row"><span aria-hidden="true">Degree </span>5</th><td role="cell"><span aria-hidden="true">Train MSE </span>0.0091</td><td role="cell"><span aria-hidden="true">Validation MSE </span>0.0608</td></tr><tr role="row"><th role="rowheader" scope="row"><span aria-hidden="true">Degree </span>8</th><td role="cell"><span aria-hidden="true">Train MSE </span>0.0047</td><td role="cell"><span aria-hidden="true">Validation MSE </span>0.1477</td></tr></tbody></table>
+<p>Compare the two numbers in each column. Lower mean squared error (MSE) is better. As the degree rises from 5 to 8, what happens to each error?</p>
+</details>
+<h2>Make a recommendation</h2>
+<p>Choose a curve for a new reading from the same process. Use both validation scores. Why do those readings matter? What are you still unsure about?</p>
+<p>A teammate guessed the same curve. What does your explanation add?</p>
+<details><summary>After you decide · What could cause a change?</summary>
+<p>Think of a bump in the curve. It might follow a real feature of the track. Or a single noisy reading might have pulled the curve toward it. In the second case, what happens if the noise doesn’t repeat?</p>
+<p>When a model fits chance variation so closely that it predicts new points less well, it has <strong>overfit</strong>. Which two changes in the table would make you suspect this?</p></details>
+<aside><strong>Before the next draw</strong><p>Suppose you fit both curves again on 20 fresh readings. Would you expect the same degree to predict new readings better? Write down your reason.</p></aside>
+<div class="pager"><a href="#predict">Back to Step 1</a><a class="go" href="#try-again">Try another sample</a></div>
+</section>
+<section id="try-again" aria-labelledby="p3">
+<p class="eyebrow">Step 3 of 4 · Try again</p>
+<h1 id="p3" tabindex="-1">Choose one route</h1>
+<p class="restart">Starting here? <a href="#predict">Make your first prediction</a> or <a href="#compare">revisit Sample A</a>.</p>
+<p>Without the lab, choose the recorded comparison. For a fresh sample, choose Quick Assign. Compare only scores from the same draw. Both routes lead to Step 4.</p>
+<details id="recorded"><summary>Recorded comparison · Two degrees<span>Predict, then open Sample B. No software or connection needed.</span></summary>
+<p>You have 20 new training points and 200 new validation points. Which degree do you expect to predict better, 5 or 8?</p>
+<details id="second"><summary>Show Sample B</summary>
+<table role="table"><caption>Sample B · A different draw</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Degree</th><th role="columnheader" scope="col">Train MSE</th><th role="columnheader" scope="col">Validation MSE</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row"><span aria-hidden="true">Degree </span>5</th><td role="cell"><span aria-hidden="true">Train MSE </span>0.0279</td><td role="cell"><span aria-hidden="true">Validation MSE </span>0.0559</td></tr><tr role="row"><th role="rowheader" scope="row"><span aria-hidden="true">Degree </span>8</th><td role="cell"><span aria-hidden="true">Train MSE </span>0.0278</td><td role="cell"><span aria-hidden="true">Validation MSE </span>0.0538</td></tr></tbody></table>
+<p>Which degree would you keep this time? Subtract the smaller validation score from the larger one. Keep four decimal places. Is the gap as large as it was in Step 2?</p>
+<p>We chose this example to test a rule. What can this one selected comparison tell you? What else would you need to estimate how often each degree wins?</p></details>
+<p>Write down your reason. You can skip the live lab.</p><p><a href="#transfer">Take your comparison to Step 4</a></p>
+</details>
+<details id="live"><summary>Full Quick Assign · Three degrees<span>Use Overfitting Explorer online or open the standalone file you saved earlier.</span></summary>
+<h2>Predict on paper first</h2>
+<p>Consider Degrees 1, 5, and 8. Which will fit the training points best? Which would you trust for a new point? Give a reason for each prediction.</p>
+<div class="routes"><a href="https://lmdixon23.github.io/ai-playgrounds/playgrounds/overfitting/index.html?mode=classroom#quick-assign-qa-overfit-01" target="_blank" rel="noopener noreferrer">Open the classroom lab</a><a href="https://lmdixon23.github.io/ai-playgrounds/downloads/overfitting.html" target="_blank" rel="noopener noreferrer">Standalone lab</a></div>
+<p class="hint">Both links open a new tab. The lab can retain draft answers in your browser. Use only practice responses on a shared device and select <strong>Clear local draft</strong> when you’re done. To work offline, save the standalone link as an HTML file in advance, then open that file. If you’re offline without it, use the recorded comparison above.</p>
+<aside class="trouble"><strong>Wait for the degree to settle at 1.</strong><p>Let the first scenario finish loading. It can undo an early change. Keep this lesson open. Use one lab tab and the same points for all three degrees.</p></aside>
+<h2>Set up one sample</h2>
+<ol><li>Below the graphs, choose <strong>Use in class</strong>. Open <strong>Quick Assign</strong> if it’s closed. Put both predictions and your reasons in <strong>Predict</strong>.</li>
+<li>Find <strong>Polynomial degree</strong> in the controls. Check <strong>Train points</strong> 20, <strong>Noise</strong> 0.20, <strong>True function</strong> sin(2πx), <strong>Ridge (L2)</strong>, and <strong>Reg. λ</strong> 0.000. Finish any corrections before you record a score.</li></ol>
+<details id="keys"><summary>Keyboard help · Moving between the slider and your answers</summary>
+<p>Use Tab to move forward and Shift+Tab to go back. If the first Tab takes you to the step-by-step explanation, press Shift+Tab to reach Quick Assign. In the saved lab, Tab to the mode tabs below the graphs and use the arrow keys to reach <strong>Use in class</strong>.</p>
+<p>Press Enter on the Quick Assign heading if it’s closed. Tab moves through Predict, Observe, Explain, and Transfer to Refresh state. Press Enter to update the readout.</p>
+<p>From Quick Assign, use Shift+Tab to get back to Polynomial degree. You’ll pass the graph points along the way. On the slider, press <strong>Home</strong> for 1. Press <strong>Right Arrow</strong> four times for 5, then three more for 8. Check the degree whenever you return to the slider.</p>
+<p><strong>Using the score cards?</strong> Stay on the slider and write all three rows before you Tab to Observe. That saves two trips through the graph.</p>
+<p><strong>Using the text readout?</strong> Allow about 40 Tab presses from the slider to Refresh state. Press Enter there for each row. Read the degree and both scores above the button. Use Shift+Tab to return to the slider.</p>
+</details>
+<h2>Observe · Change only the degree</h2>
+<p>Make three rows on paper for 1, 5, and 8. At each degree, copy <strong>Train MSE</strong> and <strong>Validation MSE</strong> into that row. Enter all three rows in <strong>Observe</strong>.</p>
+<p>For the text readout, select <strong>Refresh state</strong> in Quick Assign each time. Check the degree in the text above the button before you copy either score.</p>
+
+<aside class="trouble"><strong>Did the points change?</strong>
+<p>Reloading, selecting <strong>Resample noise</strong>, or pressing Space on the page can redraw the points. Use Page Down to scroll. A space inside an answer types normally.</p>
+<p>Old answers may still be visible. Cross out the mixed rows, replace the old readings in Observe, and repeat all three degrees on one fresh sample.</p></aside>
+<h2>Explain your choice</h2>
+<p>Your numbers may differ from the recorded examples. Keep your own readings. In <strong>Explain</strong>, recommend a degree and compare both errors. As training error falls, does validation error fall too? If the rankings agree, would you expect them to agree on every draw? If they differ, what could account for that?</p>
+<p>Return to this lesson tab for Step 4. Leave Quick Assign open for <strong>Transfer</strong>.</p>
+<p><a href="#transfer">Continue to Step 4</a></p>
+</details>
+<div class="pager"><a href="#compare">Back to Step 2</a><a class="go" href="#transfer">Continue to Step 4</a></div>
+</section>
+<section id="transfer" aria-labelledby="p4">
+<p class="eyebrow">Step 4 of 4 · Transfer</p>
+<h1 id="p4" tabindex="-1">Does simpler always win?</h1>
+<p class="restart">New to the problem? <a href="#predict">Begin with the sensor in Step 1</a>.</p>
+<blockquote>“Why compare all these curves? Let’s always use the simplest one.”</blockquote>
+<p>Try your teammate’s rule on two more curves fitted to Sample A. The smaller degree is simpler. Both curves faced the same 200 validation points.</p>
+<table role="table"><caption>Sample A · Two other degrees</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Degree</th><th role="columnheader" scope="col">Train MSE</th><th role="columnheader" scope="col">Validation MSE</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row"><span aria-hidden="true">Degree </span>1</th><td role="cell"><span aria-hidden="true">Train MSE </span>0.2534</td><td role="cell"><span aria-hidden="true">Validation MSE </span>0.2461</td></tr><tr role="row"><th role="rowheader" scope="row"><span aria-hidden="true">Degree </span>3</th><td role="cell"><span aria-hidden="true">Train MSE </span>0.0122</td><td role="cell"><span aria-hidden="true">Validation MSE </span>0.0620</td></tr></tbody></table>
+<h2>Reply to your teammate</h2>
+<p>Which of these two degrees would you keep for a similar new reading? Use both validation scores. Would always choosing the higher degree work for the pair in <a href="#compare">Step 2</a>?</p>
+<p>Give a rule that explains both decisions. Name a result that would change your mind.</p>
+<h2>Design the final check</h2>
+<p>The team used the 200 validation readings to choose a curve. Now it wants to estimate how well the chosen curve will predict new readings. Which data would you use for that estimate, when would you use them, and why?</p>
+<details id="final-check"><summary>After you answer · Check your plan</summary>
+<p>A model can look unusually good on the very points that helped it win. Keep a separate, representative <strong>test set</strong> untouched until you’ve fixed the model and all your choices. Then use it for the final estimate.</p>
+<p>If you change the model because of those results, what evidence will you need next? Even a fair test on a finite sample leaves uncertainty.</p></details>
+<p>If you used the lab, return to Quick Assign and put your plan in <strong>Transfer</strong>. Keep your own copy of the reasoning.</p>
+<div class="pager"><a href="#try-again">Back to Step 3</a><a class="go" href="#predict">Revisit my prediction</a></div>
+</section>
+</main>
+<footer>
+<p><strong>Which model would you keep?</strong> · An AI Playgrounds teaching activity.<br>
+AI Playgrounds v1.9.7 software by Logan M. Dixon with AI assistance (MIT). Recorded synthetic examples from v1.9.6.</p>
+<p>OpenAI Codex assisted with lesson writing, design, implementation, and verification.</p>
+<p>© 2026 Logan M. Dixon. Lesson text, questions, and arrangement are licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. You may share, translate, and adapt the lesson, including commercially. Credit AI Playgrounds and Logan M. Dixon, keep the notices, link to the source and license, and describe changes.</p>
+<p>Project source · <a href="https://lmdixon23.github.io/ai-playgrounds/">lmdixon23.github.io/ai-playgrounds/</a></p>
+<details id="license"><summary>MIT license for the HTML code, CSS, and JavaScript</summary>
+<p>This license covers the technical implementation. The teaching content has the separate license above.</p>
+<p>MIT License</p><p>Copyright (c) 2026 Logan M. Dixon</p><p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p><p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p><p>THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p></details>
+</footer>
+<script>
+'use strict';
+{
+  const items = [...document.querySelectorAll('main section')];
+  const navigation = document.querySelector('nav');
+  const memory = document.getElementById('recall');
+  const slot = document.getElementById('handout');
+
+  if (slot && ['https:', 'http:'].includes(location.protocol)) {
+    const button = document.createElement('a');
+    button.href = slot.dataset.pdf;
+    button.textContent = 'All four A4 sheets · PDF (new tab)';
+    button.target = '_blank';
+    button.rel = 'noopener noreferrer';
+    slot.append(button);
+  }
+
+  function displayStep(moveFocus) {
+    const id = location.hash.slice(1);
+    const chosen = items.find(item => item.id === id) ?? items[0];
+    for (const item of items) item.hidden = item !== chosen;
+    for (const a of navigation.querySelectorAll('a')) {
+      if (a.hash.slice(1) === chosen.id) a.setAttribute('aria-current', 'step');
+      else a.removeAttribute('aria-current');
+    }
+    const prediction = document.querySelector('input[name="pick"]:checked');
+    memory.hidden = !prediction;
+    memory.textContent = !prediction ? '' : (prediction.value.startsWith('Degree')
+      ? 'You chose ' + prediction.value + ' in Step 1.'
+      : 'In Step 1, you asked for more information.');
+    document.title = chosen.querySelector('.eyebrow').textContent + ' | Which model would you keep?';
+    if (moveFocus) {
+      chosen.querySelector('h1').focus({preventScroll:true});
+      window.scrollTo(0,0);
+    }
+  }
+  navigation.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (link && link.hash === location.hash) {
+      event.preventDefault();
+      displayStep(true);
+    }
+  });
+  window.addEventListener('hashchange', () => displayStep(true));
+  window.addEventListener('pageshow', e => displayStep(!e.persisted && Boolean(location.hash)));
+  displayStep(false);
+}
+</script>
+</body>
+</html>

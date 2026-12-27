@@ -1,5 +1,7 @@
 # AI Playgrounds Teacher Pack
 
+**English lesson** · [Which model would you keep?](https://lmdixon23.github.io/ai-playgrounds/lessons/which-model-would-you-keep/) Or print the [four A4 sheets (PDF)](https://lmdixon23.github.io/ai-playgrounds/lessons/which-model-would-you-keep/which-model-would-you-keep.pdf). Ask students to choose a curve before they see validation errors. Reveal the scores, invite a change of mind, and ask which data they would save for a final test. For a paper-only class, give out one sheet at a time.
+
 **Start with a question.** Which model would you keep? Ask students to predict which of three degrees will fit the training points best. Keep the points fixed, compare both errors, and ask whether the validation results support their choice. The current suite contains **15 learner applets: 13 Foundations/course-track labs plus 2 Modern AI extensions**. It is designed for introductory AI, high-school computer science, early undergraduate survey courses, teacher training, and self-study.
 
 **Language scope.** All 15 learner applets and Quick Assigns support English, Simplified Chinese, Vietnamese, and Spanish. The website Teacher Pack and Curriculum Map use English and Simplified Chinese; this text guide and the NN-1/CNN-1 Activity Pack pilot are English-only. Do not infer site-wide four-language coverage from the applet boundary.

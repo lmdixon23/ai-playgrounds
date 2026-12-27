@@ -1,5 +1,7 @@
 # Curriculum guide
 
+**English lesson** · [Which model would you keep?](https://lmdixon23.github.io/ai-playgrounds/lessons/which-model-would-you-keep/) Or print the [four A4 sheets (PDF)](https://lmdixon23.github.io/ai-playgrounds/lessons/which-model-would-you-keep/which-model-would-you-keep.pdf). Use this after students can read a training error. Have them compare validation scores on two samples, justify a choice, and design a separate final test.
+
 AI Playgrounds has **15 applets: 13 Foundations/course-track labs and 2 Modern AI extensions**. The [interactive Curriculum Map](https://lmdixon23.github.io/ai-playgrounds/curriculum.html) and [Teacher Pack](https://lmdixon23.github.io/ai-playgrounds/teacher-pack.html) provide topic navigation and classroom links.
 
 ## Foundations and modern extensions
